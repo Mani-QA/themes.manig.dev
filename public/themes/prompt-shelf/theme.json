@@ -1,0 +1,18 @@
+{
+  "slug": "prompt-shelf",
+  "name": "Prompt Shelf",
+  "description": "A quiet light-mode app-shell directory for coding-agent prompts with a collapsible sidebar, copyable starter rules, live search, topic and agent filtering, saved bookmarks, and a native detail modal.",
+  "category": "Directory",
+  "tags": [
+    "prompt directory",
+    "app shell",
+    "sidebar navigation",
+    "copy to clipboard",
+    "local storage",
+    "no dependencies"
+  ],
+  "preview": "themes/prompt-shelf/img/preview.png",
+  "path": "themes/prompt-shelf/",
+  "sourceNote": "Original self-contained theme created for coding-agent workflow prompt libraries. All starter rules, prompt entries, notes, and setup guides are original placeholder content.",
+  "createdAt": "2026-11-28"
+}
