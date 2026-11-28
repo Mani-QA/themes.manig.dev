@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kick Search — Sneaker &amp; Streetwear Storefront</title>
+  <meta name="description" content="Original high-contrast sneaker and streetwear search storefront theme with live filtering, quick view, and persistent cart drawer.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to catalog</a>
+
+  <div class="site-chrome">
+    <header class="site-header">
+      <div class="header-inner container">
+        <div class="header-left">
+          <button
+            type="button"
+            class="icon-btn"
+            id="header-search-btn"
+            aria-label="Focus product search"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+
+        <a href="#top" class="brand-logo" id="brand-logo" aria-label="Kick Search Home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">KICK SEARCH</span>
+        </a>
+
+        <div class="header-right">
+          <button
+            type="button"
+            class="icon-btn account-btn"
+            id="account-btn"
+            aria-label="Open member account and saved items"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span class="badge-dot" id="wishlist-header-badge" hidden>0</span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn cart-btn"
+            id="cart-open-btn"
+            aria-label="Open shopping cart"
+            aria-controls="cart-drawer"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-badge" id="cart-count-badge" aria-live="polite">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="category-nav" aria-label="Product categories">
+      <div class="category-nav-inner container" id="category-nav-list">
+        <button type="button" class="cat-link" data-category="Instant Ship" aria-pressed="false">Instant Ship</button>
+        <button type="button" class="cat-link cat-link--deal" data-category="Deals" aria-pressed="false">Deals</button>
+        <button type="button" class="cat-link" data-category="Sneakers" aria-pressed="false">Sneakers</button>
+        <button type="button" class="cat-link" data-category="Running" aria-pressed="false">Running</button>
+        <button type="button" class="cat-link" data-category="Apparel" aria-pressed="false">Apparel</button>
+        <button type="button" class="cat-link" data-category="Gadgets" aria-pressed="false">Gadgets</button>
+        <button type="button" class="cat-link" data-category="Beauty" aria-pressed="false">Beauty</button>
+        <button type="button" class="cat-link" data-category="Collectibles" aria-pressed="false">Collectibles</button>
+        <button type="button" class="cat-link" data-category="Bags" aria-pressed="false">Bags</button>
+        <button type="button" class="cat-link" data-category="Gift Sets" aria-pressed="false">Gift Sets</button>
+        <button type="button" class="cat-link" data-category="Accessories" aria-pressed="false">Accessories</button>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <section class="search-section" id="top" aria-label="Catalog search">
+      <div class="container">
+        <div class="search-hero-header">
+          <p class="eyebrow">CURATED ARCHIVE &amp; DAILY DROPS</p>
+          <h1 class="search-heading">Search Footwear, Apparel &amp; Objects</h1>
+        </div>
+
+        <form class="search-bar-wrap" id="search-form" role="search">
+          <label for="catalog-search" class="sr-only">Search sneakers, apparel, gadgets, and accessories</label>
+          <span class="search-input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="catalog-search"
+            class="search-input"
+            placeholder="Search silhouettes, colorways, categories (e.g. Low, Carbon, Hoodie, Sling)..."
+            autocomplete="off"
+          >
+          <button
+            type="button"
+            id="search-clear-btn"
+            class="search-clear-btn"
+            aria-label="Clear search text"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </form>
+
+        <div class="popular-searches" aria-label="Popular searches">
+          <span class="popular-label">Popular:</span>
+          <div class="popular-chips" id="popular-search-chips">
+            <button type="button" class="popular-chip" data-query="Low">Court Low</button>
+            <button type="button" class="popular-chip" data-query="Carbon">Carbon Runner</button>
+            <button type="button" class="popular-chip" data-query="Hoodie">Boxy Hoodie</button>
+            <button type="button" class="popular-chip" data-query="Sling">Ripstop Sling</button>
+            <button type="button" class="popular-chip" data-query="Pods">Audio Pods</button>
+            <button type="button" class="popular-chip popular-chip--deal" data-category-shortcut="Deals">Markdown Deals</button>
+          </div>
+        </div>
+
+        <div class="results-toolbar">
+          <p class="result-count" id="result-count" aria-live="polite">Showing 16 of 16 products</p>
+          <div class="sort-control">
+            <label for="sort-select" class="sort-label">Sort by</label>
+            <select id="sort-select" class="select-input">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price low to high</option>
+              <option value="price-desc">Price high to low</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters-section" aria-label="Catalog filters">
+      <div class="container">
+        <div class="filters-panel">
+          <div class="filter-group filter-group--select">
+            <label for="filter-category" class="filter-label">Category</label>
+            <select id="filter-category" class="select-input">
+              <option value="All">All Categories</option>
+              <option value="Instant Ship">Instant Ship</option>
+              <option value="Deals">Deals</option>
+              <option value="Sneakers">Sneakers</option>
+              <option value="Running">Running</option>
+              <option value="Apparel">Apparel</option>
+              <option value="Gadgets">Gadgets</option>
+              <option value="Beauty">Beauty</option>
+              <option value="Collectibles">Collectibles</option>
+              <option value="Bags">Bags</option>
+              <option value="Gift Sets">Gift Sets</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+
+          <div class="filter-group filter-group--select">
+            <label for="filter-price" class="filter-label">Price Range</label>
+            <select id="filter-price" class="select-input">
+              <option value="all">All Prices</option>
+              <option value="0-5000">Under ₹5,000</option>
+              <option value="5000-10000">₹5,000 – ₹10,000</option>
+              <option value="10000-15000">₹10,000 – ₹15,000</option>
+              <option value="15000-999999">Over ₹15,000</option>
+            </select>
+          </div>
+
+          <div class="filter-group filter-group--sizes">
+            <span class="filter-label" id="size-filter-label">Size</span>
+            <div class="size-buttons" id="size-filter-buttons" role="group" aria-labelledby="size-filter-label">
+              <button type="button" class="size-btn" data-size="UK 6" aria-pressed="false">UK 6</button>
+              <button type="button" class="size-btn" data-size="UK 7" aria-pressed="false">UK 7</button>
+              <button type="button" class="size-btn" data-size="UK 8" aria-pressed="false">UK 8</button>
+              <button type="button" class="size-btn" data-size="UK 9" aria-pressed="false">UK 9</button>
+              <button type="button" class="size-btn" data-size="UK 10" aria-pressed="false">UK 10</button>
+              <button type="button" class="size-btn" data-size="UK 11" aria-pressed="false">UK 11</button>
+              <button type="button" class="size-btn" data-size="S" aria-pressed="false">S</button>
+              <button type="button" class="size-btn" data-size="M" aria-pressed="false">M</button>
+              <button type="button" class="size-btn" data-size="L" aria-pressed="false">L</button>
+              <button type="button" class="size-btn" data-size="OS" aria-pressed="false">OS</button>
+            </div>
+          </div>
+
+          <div class="filter-group filter-group--actions">
+            <label class="toggle-control" for="filter-availability">
+              <input type="checkbox" id="filter-availability" class="toggle-input">
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span class="toggle-text">In stock only</span>
+            </label>
+
+            <button type="button" class="clear-filters-btn" id="clear-filters-btn">
+              Clear filters
+            </button>
+          </div>
+        </div>
+
+        <div class="active-filters" id="active-filters" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section class="catalog-section" aria-label="Product catalog">
+      <div class="container">
+        <div class="product-grid" id="product-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="21" cy="21" r="13"></circle>
+              <line x1="31" y1="31" x2="42" y2="42"></line>
+              <line x1="16" y1="21" x2="26" y2="21"></line>
+            </svg>
+          </div>
+          <h2 class="empty-title">No matching pieces found</h2>
+          <p class="empty-copy">Try adjusting your search query, selecting another size, or clearing active filters.</p>
+          <button type="button" class="btn btn--primary" id="empty-reset-btn">Clear all filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-logo">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>KICK SEARCH</span>
+          </div>
+          <p class="footer-summary">
+            An original monochrome sneaker and streetwear catalog theme. Curated silhouettes, verified-style dispatch tags, and fast search built with zero external dependencies.
+          </p>
+          <p class="footer-note">Demo storefront using fictional products and INR placeholder pricing.</p>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Quick Links</h2>
+          <ul class="footer-list">
+            <li><a href="#" data-footer-category="Instant Ship">Instant Ship Catalog</a></li>
+            <li><a href="#" class="footer-deal-link" data-footer-category="Deals">Archive Deals</a></li>
+            <li><a href="#" data-footer-category="Sneakers">Sneakers</a></li>
+            <li><a href="#" data-footer-category="Running">Performance Running</a></li>
+            <li><a href="#" data-footer-category="Apparel">Streetwear Apparel</a></li>
+            <li><a href="#" data-footer-category="Gift Sets">Curated Gift Sets</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Popular Searches</h2>
+          <ul class="footer-list">
+            <li><a href="#" data-footer-query="Low">Aero Court Low-Top</a></li>
+            <li><a href="#" data-footer-query="Carbon">Carbon Plate Runners</a></li>
+            <li><a href="#" data-footer-query="Hoodie">Heavyweight Hoodies</a></li>
+            <li><a href="#" data-footer-query="Sling">Ripstop Crossbody Bags</a></li>
+            <li><a href="#" data-footer-query="Care">Footwear Care Kits</a></li>
+            <li><a href="#" data-footer-query="Vinyl">Designer Vinyl Figures</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Support</h2>
+          <ul class="footer-list">
+            <li><a href="#">Shipping &amp; Instant Dispatch</a></li>
+            <li><a href="#">Returns &amp; Size Exchanges</a></li>
+            <li><a href="#">Footwear Sizing Guide</a></li>
+            <li><a href="#">Authenticity Inspection</a></li>
+            <li><a href="#">Contact Support Desk</a></li>
+            <li><a href="#">Terms &amp; Privacy Notice</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Kick Search Theme. All product names, graphics, and prices are original placeholder data.</p>
+        <p class="footer-meta">INR (₹) &middot; SELF-CONTAINED STATIC THEME</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <dialog id="quick-view-modal" class="modal-dialog" closedby="any" aria-labelledby="qv-title">
+    <div class="qv-shell">
+      <button type="button" class="modal-close-btn" id="qv-close-btn" aria-label="Close quick view" autofocus>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="qv-media">
+        <div class="qv-art" id="qv-art"></div>
+        <span class="qv-badge" id="qv-badge" hidden></span>
+      </div>
+
+      <div class="qv-body">
+        <p class="qv-meta" id="qv-meta"></p>
+        <h1 class="qv-title" id="qv-title">Product Name</h1>
+
+        <div class="qv-price-row">
+          <span class="qv-price" id="qv-price">₹0</span>
+          <span class="qv-compare" id="qv-compare" hidden></span>
+          <span class="qv-stock-pill" id="qv-stock-pill">In stock</span>
+        </div>
+
+        <p class="qv-description" id="qv-description"></p>
+
+        <div class="qv-specs" id="qv-specs"></div>
+
+        <div class="qv-control-block">
+          <div class="qv-control-head">
+            <span class="qv-control-label">Select Size</span>
+            <span class="qv-selected-size" id="qv-selected-size-label"></span>
+          </div>
+          <div class="qv-sizes" id="qv-sizes" role="radiogroup" aria-label="Select size"></div>
+        </div>
+
+        <div class="qv-purchase-row">
+          <div class="qty-stepper" aria-label="Quantity">
+            <button type="button" class="qty-btn" id="qv-qty-dec" aria-label="Decrease quantity">&minus;</button>
+            <span class="qty-value" id="qv-qty-value" aria-live="polite">1</span>
+            <button type="button" class="qty-btn" id="qv-qty-inc" aria-label="Increase quantity">+</button>
+          </div>
+
+          <button type="button" class="btn btn--primary qv-add-btn" id="qv-add-btn">
+            Add to Cart
+          </button>
+
+          <button type="button" class="icon-outline-btn qv-wish-btn" id="qv-wish-btn" aria-label="Toggle wishlist" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Cart Drawer -->
+  <dialog id="cart-drawer" class="drawer-dialog" closedby="any" aria-labelledby="cart-title">
+    <div class="drawer-sheet">
+      <div class="drawer-header">
+        <div>
+          <h1 class="drawer-title" id="cart-title">Shopping Bag</h1>
+          <p class="drawer-subtitle" id="cart-subtitle">0 items</p>
+        </div>
+        <button type="button" class="modal-close-btn modal-close-btn--inline" id="cart-close-btn" aria-label="Close shopping cart" autofocus>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body" id="cart-body">
+        <div class="cart-empty" id="cart-empty">
+          <div class="cart-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <p class="cart-empty-title">Your bag is empty</p>
+          <p class="cart-empty-copy">Select a size in Quick View to add sneakers, apparel, or accessories to your bag.</p>
+          <button type="button" class="btn btn--primary" id="cart-browse-btn">Browse Catalog</button>
+        </div>
+
+        <ul class="cart-items" id="cart-items" hidden></ul>
+      </div>
+
+      <div class="drawer-footer" id="cart-footer" hidden>
+        <div class="cart-shipping-note" id="cart-shipping-note"></div>
+        <div class="cart-subtotal-row">
+          <span class="cart-subtotal-label">Subtotal</span>
+          <span class="cart-subtotal-value" id="cart-subtotal">₹0</span>
+        </div>
+        <p class="cart-checkout-status" id="cart-checkout-status" role="status" hidden></p>
+        <div class="cart-footer-actions">
+          <button type="button" class="btn btn--primary btn--full" id="cart-checkout-btn">Checkout (Demo)</button>
+          <button type="button" class="btn btn--ghost btn--full" id="cart-clear-btn">Clear Bag</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Account & Saved Wishlist Modal -->
+  <dialog id="account-modal" class="modal-dialog modal-dialog--compact" closedby="any" aria-labelledby="account-title">
+    <div class="account-shell">
+      <div class="drawer-header">
+        <div>
+          <h1 class="drawer-title" id="account-title">Member Overview</h1>
+          <p class="drawer-subtitle">Local browser session</p>
+        </div>
+        <button type="button" class="modal-close-btn modal-close-btn--inline" id="account-close-btn" aria-label="Close member overview" autofocus>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="account-body">
+        <div class="account-stats">
+          <div class="stat-box">
+            <span class="stat-label">Saved Wishlist</span>
+            <strong class="stat-value" id="account-wish-count">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Bag Items</span>
+            <strong class="stat-value" id="account-cart-count">0</strong>
+          </div>
+        </div>
+
+        <h2 class="account-section-title">Saved Items</h2>
+        <div id="account-wishlist-list" class="account-wishlist-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Subtle Status Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-text" id="toast-text"></span>
+    <button type="button" class="toast-action" id="toast-action-btn" hidden>View Bag</button>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "slug": "kick-search",
+  "name": "Kick Search",
+  "description": "An original monochrome sneaker and streetwear search storefront theme featuring a black header, horizontally scrollable uppercase category navigation, live search and multi-facet filters, inline SVG product artwork, a native quick view modal, and a persistent cart drawer.",
+  "category": "Storefront",
+  "tags": [
+    "storefront",
+    "sneakers",
+    "streetwear",
+    "live search",
+    "cart drawer",
+    "quick view",
+    "local storage",
+    "no dependencies"
+  ],
+  "preview": "themes/kick-search/img/preview.png",
+  "path": "themes/kick-search/",
+  "sourceNote": "Original self-contained sneaker and streetwear search theme built with plain HTML, CSS, inline SVG artwork, and vanilla JavaScript. All product names, descriptions, pricing, and brand text are fictional placeholder data.",
+  "createdAt": "2026-11-28"
+}
