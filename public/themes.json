@@ -1,11 +1,31 @@
 {
-  "count": 3,
+  "count": 4,
   "categories": [
     "Archive",
     "Directory",
-    "Documentation"
+    "Documentation",
+    "Portfolio"
   ],
   "themes": [
+    {
+      "slug": "clay-portfolio",
+      "name": "Clay Portfolio",
+      "description": "An original full-stack developer portfolio theme with a warm cream base, playful clay-style CSS desk and mailbox artwork, a scroll-driven dark navy blueprint about scene, hash-routed project detail views, and an EN/ES toggleable footer.",
+      "category": "Portfolio",
+      "tags": [
+        "portfolio",
+        "claymorphism",
+        "css art",
+        "scroll-driven",
+        "hash routing",
+        "bilingual",
+        "no dependencies"
+      ],
+      "preview": "themes/clay-portfolio/img/preview.png",
+      "path": "themes/clay-portfolio/",
+      "sourceNote": "Original self-contained developer portfolio theme built with plain HTML, CSS shapes, inline SVG, and vanilla JavaScript. All persona details, projects, artwork, and copy are original placeholder content.",
+      "createdAt": "2026-11-28"
+    },
     {
       "slug": "prompt-shelf",
       "name": "Prompt Shelf",
