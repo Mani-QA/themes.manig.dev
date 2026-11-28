@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vellum — Classical Literary Archive</title>
+  <meta name="description" content="A self-contained literary archive template for browsing historical eras, poetic collections, work indices, and parallel-text poem readings.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =========================================================================
+       SITE HEADER
+       ========================================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner" id="header-inner">
+      <a class="site-logo" href="#home" data-nav="home">
+        <span class="logo-mark" aria-hidden="true">V</span>
+        <span class="logo-wordmark">Vellum</span>
+        <span class="logo-sub">Literary Archive</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          id="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#home" data-nav="home" aria-current="page">Explore</a></li>
+          <li><a href="#search" data-nav="search">Search</a></li>
+          <li><a href="#collections" data-nav="collections">Collections</a></li>
+          <li><a href="#culture" data-nav="culture">Culture</a></li>
+          <li><a href="#about" data-nav="about">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <button class="icon-btn" id="header-search-btn" type="button" aria-label="Focus archive search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button">
+          <span class="icon-moon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+          <span class="icon-sun">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <line x1="12" y1="2" x2="12" y2="5"></line>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+              <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+              <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+              <line x1="2" y1="12" x2="5" y2="12"></line>
+              <line x1="19" y1="12" x2="22" y2="12"></line>
+              <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+              <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact View Switcher Bar for Direct Navigation Between All 4 Views -->
+  <div class="view-bar" aria-label="Archive views">
+    <div class="container view-bar-inner">
+      <div class="view-tabs" role="group" aria-label="Switch view">
+        <button class="view-tab" type="button" data-switch-view="home" aria-pressed="true">Home</button>
+        <button class="view-tab" type="button" data-switch-view="collections" aria-pressed="false">Collections</button>
+        <button class="view-tab" type="button" data-switch-view="work" aria-pressed="false">Work Index</button>
+        <button class="view-tab" type="button" data-switch-view="reader" aria-pressed="false">Poem Reader</button>
+      </div>
+      <div class="view-crumb" id="view-crumb">Home · Overview</div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- =======================================================================
+         VIEW 1: HOME
+         ======================================================================= -->
+    <div id="view-home" data-view="home">
+      <!-- Hero -->
+      <section class="hero" id="search">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <p class="eyebrow">Open Literary Archive</p>
+              <h1 class="hero-title">
+                Two millennia of verse,
+                <span class="accent-italic">preserved for quiet reading.</span>
+              </h1>
+              <p class="hero-intro">
+                Explore classical poetry across seven historical eras with original script,
+                diacritic transliteration, phrase-by-phrase glosses, and editorial English translations.
+              </p>
+
+              <form class="search-form" id="hero-search-form" role="search" aria-label="Search literary archive">
+                <label class="sr-only" for="hero-scope">Search scope</label>
+                <select class="search-scope" id="hero-scope" name="scope">
+                  <option value="all">All works</option>
+                  <option value="title">Titles only</option>
+                  <option value="translated">Translated</option>
+                  <option value="ai">AI draft</option>
+                </select>
+
+                <div class="search-input-wrap">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <label class="sr-only" for="hero-search-input">Filter works by title or description</label>
+                  <input
+                    class="search-input"
+                    id="hero-search-input"
+                    type="search"
+                    placeholder="Search works, themes, or motifs..."
+                    autocomplete="off"
+                  >
+                </div>
+
+                <button class="btn btn-primary" type="submit">Browse</button>
+              </form>
+
+              <div class="chip-row" aria-label="Popular searches">
+                <span class="chip-label">Popular:</span>
+                <button class="chip" type="button" data-chip="harbor">Harbor</button>
+                <button class="chip" type="button" data-chip="dawn">Dawn</button>
+                <button class="chip" type="button" data-chip="civic">Civic</button>
+                <button class="chip" type="button" data-chip="lantern">Lantern</button>
+                <button class="chip" type="button" data-chip="pilgrim">Pilgrim</button>
+                <button class="chip" type="button" data-chip="meter">Meter</button>
+              </div>
+            </div>
+
+            <!-- Pure CSS side artwork panel -->
+            <aside class="hero-artwork" aria-hidden="true">
+              <div class="art-header">
+                <span>FOLIO MS. IV · 014</span>
+                <span>ARCHIVAL SPECIMEN</span>
+              </div>
+
+              <div class="art-folia">
+                <div class="art-leaf">
+                  <span class="art-pin"></span>
+                  <div class="art-lines">
+                    <span class="art-line"></span>
+                    <span class="art-line short"></span>
+                  </div>
+                  <span class="art-script">Πρώτη Ὠδή</span>
+                </div>
+                <div class="art-leaf">
+                  <span class="art-pin"></span>
+                  <div class="art-lines">
+                    <span class="art-line"></span>
+                    <span class="art-line short"></span>
+                  </div>
+                  <span class="art-script">Ναυτικὰ Ἔπη</span>
+                </div>
+                <div class="art-leaf">
+                  <span class="art-pin"></span>
+                  <div class="art-lines">
+                    <span class="art-line"></span>
+                    <span class="art-line short"></span>
+                  </div>
+                  <span class="art-script">Αὐλικὴ Λύρα</span>
+                </div>
+              </div>
+
+              <div class="art-footer">
+                <div class="art-caption">
+                  <strong>Bound Palm &amp; Rag-Paper Edition</strong>
+                  Parallel script, transliteration, lexical gloss, and commentary.
+                </div>
+                <div class="art-seal">VII</div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Instant filtered work matches when typing in hero search -->
+          <div class="home-search-results" id="home-search-results" hidden>
+            <div class="home-search-results-head">
+              <div>
+                <h2 style="font-size: 1.15rem;" id="home-search-summary">Matching works</h2>
+              </div>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button class="btn" type="button" id="home-search-open-catalogue">Open in Collections</button>
+                <button class="btn" type="button" id="home-search-clear">Clear</button>
+              </div>
+            </div>
+            <div class="work-grid" id="home-search-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Strip -->
+      <section class="stats-strip" aria-label="Archive statistics">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-cell">
+              <div class="stat-value">48</div>
+              <div class="stat-label">Works</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-value">12,480</div>
+              <div class="stat-label">Poems</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-value">2,400+</div>
+              <div class="stat-label">Years</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-value">8,940</div>
+              <div class="stat-label">Translated Poems</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Collections (6 cards) -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head section-head-row">
+            <div>
+              <p class="eyebrow">Curated Anthologies</p>
+              <h2 class="section-title">Featured collections</h2>
+              <p class="section-lead">Six entry points across oral dawn songs, coastal voyages, civic ethics, courtly verse, and late print revivals.</p>
+            </div>
+            <button class="btn" type="button" data-switch-view="collections">View full catalogue</button>
+          </div>
+
+          <div class="collections-grid" id="featured-collections-grid"></div>
+        </div>
+      </section>
+
+      <!-- Quote Band -->
+      <section class="quote-band" aria-label="Featured verse quotation">
+        <div class="container">
+          <div class="quote-box">
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+            <blockquote class="quote-text" style="margin: 0 0 1.15rem;">
+              Keep one lamp trimmed upon the harbor wall, and one ink-stone wet for the traveler whose name the salt wind erased.
+            </blockquote>
+            <div class="quote-meta">
+              <span><strong>Harbor Lanterns</strong> · Verse 14 · Maritime League (c. 120 BCE)</span>
+              <span class="status-badge status-ai" title="Draft English rendering produced with AI assistance and marked for editorial review">AI translation</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Era Timeline (7 stops) -->
+      <section class="section" id="era-timeline-section">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Chronological Arc</p>
+            <h2 class="section-title">Seven eras of the archive</h2>
+            <p class="section-lead">Select any era stop below to jump directly to its subcollections and works in the catalogue.</p>
+          </div>
+
+          <ol class="timeline-track" id="era-timeline" aria-label="Historical era timeline"></ol>
+        </div>
+      </section>
+
+      <!-- Culture & Reading Traditions -->
+      <section class="section section-divider" id="culture">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Culture &amp; Context</p>
+            <h2 class="section-title">How texts move from voice to folio</h2>
+            <p class="section-lead">Placeholder essays illustrating the editorial notes, prosody guides, and regional contexts that accompany archival works.</p>
+          </div>
+
+          <div class="culture-grid">
+            <article class="culture-card">
+              <h3>Meter &amp; Oral Cadence</h3>
+              <p>Early coastal anthologies balanced paired breath-units so reciters could preserve stanza order across generations without written scores.</p>
+            </article>
+            <article class="culture-card">
+              <h3>Scribal Marginalia</h3>
+              <p>Commentators framed each folio leaf with glosses on rare idioms, linking seasonal landscapes with civic customs and craft terminology.</p>
+            </article>
+            <article class="culture-card">
+              <h3>Transparent Translations</h3>
+              <p>Every poem distinguishes reviewed editorial English from draft AI translations, keeping original lines and word-by-word meanings side by side.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =======================================================================
+         VIEW 2: COLLECTIONS CATALOGUE
+         ======================================================================= -->
+    <div id="view-collections" data-view="collections" hidden>
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Archive Catalogue</p>
+            <h1 class="section-title">Collections by historical era</h1>
+            <p class="section-lead">Browse works grouped into seven eras and thematic subcollections, or filter live by title, transliteration, and description.</p>
+          </div>
+
+          <div class="catalogue-controls">
+            <div class="catalogue-search-box">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label class="sr-only" for="catalogue-search-input">Filter catalogue works</label>
+              <input
+                class="search-input"
+                id="catalogue-search-input"
+                type="search"
+                placeholder="Filter works by title, transliteration, or description..."
+                autocomplete="off"
+              >
+            </div>
+
+            <label class="sr-only" for="catalogue-status-filter">Translation status filter</label>
+            <select class="search-scope" id="catalogue-status-filter">
+              <option value="all">All statuses</option>
+              <option value="complete">Translated</option>
+              <option value="ai">AI draft</option>
+              <option value="pending">In progress</option>
+            </select>
+
+            <button class="btn" type="button" id="catalogue-reset-btn">Reset filters</button>
+          </div>
+
+          <div class="era-jump-row" id="catalogue-era-jumps" aria-label="Jump to era"></div>
+
+          <div id="catalogue-match-count" style="font-size: 0.88rem; color: var(--ink-muted); margin-block-end: 1.5rem;"></div>
+
+          <div id="catalogue-sections"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =======================================================================
+         VIEW 3: WORK INDEX
+         ======================================================================= -->
+    <div id="view-work" data-view="work" hidden>
+      <section class="section">
+        <div class="container">
+          <div style="margin-block-end: 1rem;">
+            <button class="btn" type="button" data-switch-view="collections">&larr; Back to Collections</button>
+          </div>
+
+          <div class="work-banner" id="work-banner"></div>
+
+          <div class="section-selector">
+            <div class="section-pills" id="work-section-pills" role="group" aria-label="Filter verses by section"></div>
+            <div style="font-size: 0.85rem; color: var(--ink-muted);" id="work-table-count"></div>
+          </div>
+
+          <div class="table-card">
+            <table class="poem-table" aria-label="Work verse index">
+              <thead>
+                <tr>
+                  <th scope="col">No.</th>
+                  <th scope="col">First line</th>
+                  <th scope="col">Theme</th>
+                  <th scope="col">English status</th>
+                </tr>
+              </thead>
+              <tbody id="work-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =======================================================================
+         VIEW 4: POEM READER
+         ======================================================================= -->
+    <div id="view-reader" data-view="reader" hidden>
+      <section class="section">
+        <div class="container">
+          <div class="reader-shell">
+            <div class="reader-topbar">
+              <button class="btn" type="button" id="reader-back-work">&larr; Work Index</button>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <label for="reader-jump-select" style="font-size: 0.82rem; color: var(--ink-muted); font-weight: 600;">Jump to verse:</label>
+                <select class="search-scope" id="reader-jump-select"></select>
+              </div>
+            </div>
+
+            <header class="reader-heading" id="reader-heading"></header>
+
+            <article class="reader-panel reader-panel-original" aria-labelledby="panel-orig-lbl">
+              <div class="panel-label">
+                <span id="panel-orig-lbl">Original Text</span>
+                <span class="native-label" id="reader-script-tag"></span>
+              </div>
+              <div class="original-verse" id="reader-original"></div>
+            </article>
+
+            <section class="reader-panel" aria-labelledby="panel-translit-lbl">
+              <div class="panel-label">
+                <span id="panel-translit-lbl">Transliteration</span>
+              </div>
+              <div class="translit-verse" id="reader-transliteration"></div>
+            </section>
+
+            <section class="reader-panel" aria-labelledby="panel-meaning-lbl">
+              <div class="panel-label">
+                <span id="panel-meaning-lbl">Word &amp; Phrase Meaning</span>
+              </div>
+              <ul class="meaning-list" id="reader-meaning"></ul>
+            </section>
+
+            <section class="reader-panel" aria-labelledby="panel-translation-lbl">
+              <div class="panel-label">
+                <span id="panel-translation-lbl">English Translation</span>
+                <span id="reader-translation-badge"></span>
+              </div>
+              <div class="translation-text" id="reader-translation"></div>
+            </section>
+
+            <section class="reader-panel" aria-labelledby="panel-explanation-lbl">
+              <div class="panel-label">
+                <span id="panel-explanation-lbl">Commentary &amp; Explanation</span>
+              </div>
+              <p class="explanation-text" id="reader-explanation"></p>
+            </section>
+
+            <nav class="reader-pager" aria-label="Poem navigation">
+              <button class="pager-btn" type="button" id="reader-prev-btn">
+                <span class="pager-dir">&larr; Previous poem</span>
+                <span class="pager-label" id="reader-prev-label">—</span>
+              </button>
+              <button class="pager-btn pager-next" type="button" id="reader-next-btn">
+                <span class="pager-dir">Next poem &rarr;</span>
+                <span class="pager-label" id="reader-next-label">—</span>
+              </button>
+            </nav>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       ABOUT & FOOTER
+       ========================================================================= -->
+  <footer class="site-footer" id="about">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="site-logo">
+            <span class="logo-mark" aria-hidden="true">V</span>
+            <span class="logo-wordmark">Vellum</span>
+          </div>
+          <p class="footer-text">
+            Vellum is a reusable, single-file literary archive template designed for classical
+            poetry corpora, bilingual reading rooms, and digital humanities editions. Replace
+            the placeholder data object in this file to publish your own collection.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Source &amp; Edition Note</h2>
+          <p class="footer-text">
+            All titles, era names, script labels, verses, glosses, and commentaries in this
+            template are original placeholder copy created solely to demonstrate structure and
+            typography. Insert manuscript shelfmarks, critical edition citations, and open
+            licensing notices here.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Archive Links</h2>
+          <ul class="footer-links">
+            <li><a href="#home" data-nav="home">Explore Home</a></li>
+            <li><a href="#collections" data-nav="collections">Collections Catalogue</a></li>
+            <li><a href="#era-timeline-section" data-nav="timeline">Era Timeline</a></li>
+            <li><a href="#work/harbor-lanterns" data-open-work="harbor-lanterns">Sample Work Index</a></li>
+            <li><a href="#reader/harbor-lanterns/1" data-open-reader="harbor-lanterns:1">Sample Poem Reader</a></li>
+            <li><a href="#culture" data-nav="culture">Culture &amp; Context</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Vellum Literary Archive Template · Self-contained HTML/CSS/JS</span>
+        <span>Placeholder corpus · No external assets</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

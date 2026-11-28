@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>themes.manig.dev — Static Web Themes</title>
+  <meta name="description" content="A curated collection of self-contained HTML, CSS, and JavaScript web themes with zero external dependencies.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://themes.manig.dev/">
+  <link rel="stylesheet" href="./assets/portfolio.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to themes</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="./">themes.manig.dev</a>
+      <p class="header-note">Self-contained HTML, CSS &amp; JS</p>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="intro">
+      <div class="container">
+        <h1 class="intro-title">Static web themes</h1>
+        <p class="intro-lead">
+          Each theme lives in its own folder with plain HTML, CSS, JavaScript, and local assets.
+          Browse the collection below, open a live demo, or drop a theme directory directly into a project.
+        </p>
+      </div>
+    </section>
+
+    <section class="catalogue" aria-labelledby="catalogue-heading">
+      <div class="container">
+        <h2 id="catalogue-heading" class="sr-only">Theme catalogue</h2>
+
+        <form class="filter-bar" id="filter-form" role="search" aria-label="Filter themes">
+          <div class="field field-search">
+            <label for="theme-search">Search themes</label>
+            <input
+              id="theme-search"
+              name="q"
+              type="search"
+              placeholder="Filter by name, description, or tag..."
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="field field-category">
+            <label for="theme-category">Category</label>
+            <select id="theme-category" name="category">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="catalogue-meta">
+          <p class="result-count" id="result-count" role="status" aria-live="polite">Loading themes...</p>
+          <button class="reset-link" id="reset-filters-inline" type="button" hidden>Clear filters</button>
+        </div>
+
+        <div class="theme-grid" id="theme-grid"></div>
+
+        <section class="empty-state" id="empty-state" hidden aria-live="polite">
+          <h3 id="empty-heading">No matching themes</h3>
+          <p id="empty-message">
+            Nothing in the collection matches your current search or category filter. Try broader terms or reset the filters.
+          </p>
+          <button class="btn" id="empty-reset" type="button">Show all themes</button>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>themes.manig.dev — static theme archive</p>
+      <p>Registry built from local theme metadata · No external CDNs</p>
+    </div>
+  </footer>
+
+  <script src="./assets/portfolio.js" defer></script>
+</body>
+</html>

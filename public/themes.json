@@ -1,0 +1,25 @@
+{
+  "count": 1,
+  "categories": [
+    "Archive"
+  ],
+  "themes": [
+    {
+      "slug": "vellum-literary-archive",
+      "name": "Vellum Literary Archive",
+      "description": "A classical literary archive theme with warm paper tones, dark mode, an era timeline, live catalogue filtering, work verse indices, and a parallel-text poem reader.",
+      "category": "Archive",
+      "tags": [
+        "literary archive",
+        "parallel-text reader",
+        "dark mode",
+        "catalogue search",
+        "no dependencies"
+      ],
+      "preview": "themes/vellum-literary-archive/img/preview.png",
+      "path": "themes/vellum-literary-archive/",
+      "sourceNote": "Refactored from the single-file Vellum literary archive template into separate HTML, CSS, and JS files. All eras, works, poems, and notes are original placeholder content.",
+      "createdAt": "2026-11-28"
+    }
+  ]
+}

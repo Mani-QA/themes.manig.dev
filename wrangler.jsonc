@@ -1,0 +1,17 @@
+{
+  // Cloudflare Worker static assets configuration for themes.manig.dev
+  "name": "themes-manig-dev",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    {
+      "pattern": "themes.manig.dev",
+      "custom_domain": true
+    }
+  ]
+}
