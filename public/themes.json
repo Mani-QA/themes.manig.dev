@@ -1,8 +1,9 @@
 {
-  "count": 2,
+  "count": 3,
   "categories": [
     "Archive",
-    "Directory"
+    "Directory",
+    "Documentation"
   ],
   "themes": [
     {
@@ -21,6 +22,24 @@
       "preview": "themes/prompt-shelf/img/preview.png",
       "path": "themes/prompt-shelf/",
       "sourceNote": "Original self-contained theme created for coding-agent workflow prompt libraries. All starter rules, prompt entries, notes, and setup guides are original placeholder content.",
+      "createdAt": "2026-11-28"
+    },
+    {
+      "slug": "sketchbook-ui",
+      "name": "Sketchbook UI",
+      "description": "An original hand-drawn component documentation theme with a mint drafting desk, cream paper sheets, ink outlines, CSS tape and paperclip accents, interactive native controls, hash-routed views, live search, and density/motion display settings.",
+      "category": "Documentation",
+      "tags": [
+        "documentation",
+        "component library",
+        "hand-drawn",
+        "interactive demos",
+        "hash routing",
+        "no dependencies"
+      ],
+      "preview": "themes/sketchbook-ui/img/preview.png",
+      "path": "themes/sketchbook-ui/",
+      "sourceNote": "Original self-contained hand-drawn documentation theme built with plain HTML, CSS, and JavaScript. All brand copy, component definitions, examples, and snippets are original placeholder content.",
       "createdAt": "2026-11-28"
     },
     {
