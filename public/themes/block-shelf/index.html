@@ -109,6 +109,10 @@
     </div>
 
     <nav id="mobile-nav-panel" class="mobile-nav-panel" aria-label="Mobile navigation" hidden>
+      <button type="button" class="mobile-nav-link mobile-nav-search" data-open-palette>
+        <span>Search components…</span>
+        <kbd class="header-search-kbd">⌘K</kbd>
+      </button>
       <a class="mobile-nav-link" href="#top" aria-disabled="true" data-inert="true">Components</a>
       <a class="mobile-nav-link" href="#top" aria-disabled="true" data-inert="true">Icons</a>
       <a class="mobile-nav-link" href="#top" aria-disabled="true" data-inert="true">Libraries</a>
@@ -165,34 +169,316 @@
     <section class="section how-it-works" aria-labelledby="how-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="how-heading" class="section-title">From catalog shelf to working view in three steps</h2>
+          <h2 id="how-heading" class="section-title">From catalog shelf to working view in <span class="heading-highlight">three steps</span></h2>
           <p class="section-subtitle">Point your assistant at reviewed blocks, stay in your current branch, and own every line you ship.</p>
         </div>
 
         <ol class="steps-grid">
-          <li class="step-card">
-            <span class="step-num" aria-hidden="true">01</span>
-            <h3 class="step-title">Any agent</h3>
-            <p class="step-copy">Point whichever coding assistant you already use at the Block Shelf catalog. Each entry exposes clean structure, states, and token notes.</p>
+          <li class="frame-card">
+            <div class="frame-card-inner">
+              <div class="visual-panel visual-panel-hub" aria-hidden="true">
+                <svg class="mock-hub-svg" viewBox="0 0 280 184" width="280" height="184" fill="none">
+                  <defs>
+                    <linearGradient id="hub-gold" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#f5c922"/>
+                      <stop offset="100%" stop-color="#e6b800"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Curved connector lines -->
+                  <path d="M62 38 C98 38, 102 74, 118 78" stroke="#d4d4d4" stroke-width="1.35" stroke-linecap="round"/>
+                  <path d="M52 84 C82 84, 96 84, 118 84" stroke="#d4d4d4" stroke-width="1.35" stroke-linecap="round"/>
+                  <path d="M62 130 C98 130, 102 94, 118 90" stroke="#d4d4d4" stroke-width="1.35" stroke-linecap="round"/>
+                  <path d="M218 38 C182 38, 178 74, 162 78" stroke="#d4d4d4" stroke-width="1.35" stroke-linecap="round"/>
+                  <path d="M228 84 C198 84, 184 84, 162 84" stroke="#d4d4d4" stroke-width="1.35" stroke-linecap="round"/>
+                  <path d="M218 130 C182 130, 178 94, 162 90" stroke="#d4d4d4" stroke-width="1.35" stroke-linecap="round"/>
+                  <path d="M140 107 L140 134" stroke="#d4d4d4" stroke-width="1.35" stroke-dasharray="3 3" stroke-linecap="round"/>
+
+                  <!-- Six white node squares with generic geometric glyphs -->
+                  <g>
+                    <rect x="28" y="21" width="34" height="34" rx="9" fill="#ffffff" stroke="#e4e4e4" stroke-width="1"/>
+                    <polygon points="45,31 52,38 45,45 38,38" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+                  </g>
+                  <g>
+                    <rect x="18" y="67" width="34" height="34" rx="9" fill="#ffffff" stroke="#e4e4e4" stroke-width="1"/>
+                    <path d="M32 79 L28 84 L32 89 M38 79 L42 84 L38 89" stroke="#262626" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g>
+                    <rect x="28" y="113" width="34" height="34" rx="9" fill="#ffffff" stroke="#e4e4e4" stroke-width="1"/>
+                    <path d="M38 127 L45 123 L52 127 L45 131 Z M38 132 L45 136 L52 132" stroke="#262626" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g>
+                    <rect x="218" y="21" width="34" height="34" rx="9" fill="#ffffff" stroke="#e4e4e4" stroke-width="1"/>
+                    <circle cx="231" cy="34" r="2.2" fill="#262626"/>
+                    <circle cx="239" cy="34" r="2.2" fill="#262626"/>
+                    <circle cx="231" cy="42" r="2.2" fill="#262626"/>
+                    <circle cx="239" cy="42" r="2.2" fill="#a3a3a3"/>
+                  </g>
+                  <g>
+                    <rect x="228" y="67" width="34" height="34" rx="9" fill="#ffffff" stroke="#e4e4e4" stroke-width="1"/>
+                    <path d="M238 80 H252 M238 84 H248 M238 88 H250" stroke="#262626" stroke-width="1.5" stroke-linecap="round"/>
+                  </g>
+                  <g>
+                    <rect x="218" y="113" width="34" height="34" rx="9" fill="#ffffff" stroke="#e4e4e4" stroke-width="1"/>
+                    <polygon points="235,123 242,135 228,135" stroke="#262626" stroke-width="1.5" stroke-linejoin="round"/>
+                  </g>
+
+                  <!-- Center gold hub square -->
+                  <rect x="117" y="61" width="46" height="46" rx="12" fill="url(#hub-gold)" stroke="#cfa500" stroke-width="1"/>
+                  <rect x="129" y="73" width="9" height="9" rx="2" stroke="#000000" stroke-width="1.6"/>
+                  <rect x="142" y="73" width="9" height="9" rx="2" stroke="#000000" stroke-width="1.6"/>
+                  <rect x="129" y="86" width="13" height="6" rx="1.5" stroke="#000000" stroke-width="1.6"/>
+                  <path d="M128 96 H152" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/>
+
+                  <!-- Dashed square with plus below -->
+                  <rect x="124" y="135" width="32" height="32" rx="9" fill="#fafafa" stroke="#c8c8c8" stroke-width="1.25" stroke-dasharray="3.5 3"/>
+                  <path d="M140 146 V156 M135 151 H145" stroke="#737373" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-head-row">
+                <span class="step-badge" aria-hidden="true">1</span>
+                <h3 class="card-title">Any agent</h3>
+              </div>
+              <p class="card-copy">Point whichever coding assistant you already use at the Block Shelf catalog. Each entry exposes clean structure, states, and token notes.</p>
+            </div>
           </li>
-          <li class="step-card">
-            <span class="step-num" aria-hidden="true">02</span>
-            <h3 class="step-title">Keep working</h3>
-            <p class="step-copy">Stay in your current branch and editor flow. Blocks are compact, self-contained patterns that sit beside your existing styles without rewrites.</p>
+
+          <li class="frame-card">
+            <div class="frame-card-inner">
+              <div class="visual-panel" aria-hidden="true">
+                <div class="mock-card mock-editor">
+                  <div class="mock-editor-head">
+                    <span class="mock-editor-title">
+                      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="8 2 13.5 5 13.5 11 8 14 2.5 11 2.5 5 8 2"></polygon>
+                        <path d="M2.5 5L8 8l5.5-3M8 8v6"></path>
+                      </svg>
+                      <span>Editor</span>
+                    </span>
+                    <span class="mock-win-dots"><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="mock-prompt-pill">Add Quiet Status Toast to settings</div>
+                  <div class="mock-checklist">
+                    <div class="mock-check-row">
+                      <span class="mock-gold-check">
+                        <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.6"></path></svg>
+                      </span>
+                      <span>Found component</span>
+                    </div>
+                    <div class="mock-check-row">
+                      <span class="mock-gold-check">
+                        <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.6"></path></svg>
+                      </span>
+                      <span>Wrote files</span>
+                    </div>
+                    <div class="mock-check-row is-muted">
+                      <span class="mock-spinner"></span>
+                      <span>Adding packages</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-head-row">
+                <span class="step-badge" aria-hidden="true">2</span>
+                <h3 class="card-title">Keep working</h3>
+              </div>
+              <p class="card-copy">Stay in your current branch and editor flow. Blocks are compact, self-contained patterns that sit beside your existing styles without rewrites.</p>
+            </div>
           </li>
-          <li class="step-card">
-            <span class="step-num" aria-hidden="true">03</span>
-            <h3 class="step-title">In your app</h3>
-            <p class="step-copy">Drop readable component code directly into your repository. Rename variables, adjust spacing, and ship with full ownership of every line.</p>
+
+          <li class="frame-card">
+            <div class="frame-card-inner">
+              <div class="visual-panel" aria-hidden="true">
+                <div class="mock-app-scene">
+                  <div class="mock-card mock-app-win">
+                    <div class="mock-app-sidebar">
+                      <span class="mock-bar mock-bar-short"></span>
+                      <span class="mock-bar is-active"></span>
+                      <span class="mock-bar"></span>
+                      <span class="mock-bar mock-bar-mid"></span>
+                    </div>
+                    <div class="mock-app-main">
+                      <div class="mock-app-heading">Settings</div>
+                      <div class="mock-app-setting">
+                        <span class="mock-bar mock-bar-mid"></span>
+                        <span class="mock-mini-toggle is-on"></span>
+                      </div>
+                      <div class="mock-app-setting">
+                        <span class="mock-bar mock-bar-short"></span>
+                        <span class="mock-mini-toggle"></span>
+                      </div>
+                      <div class="mock-app-line"></div>
+                    </div>
+                  </div>
+
+                  <div class="mock-calendar">
+                    <div class="mock-cal-head">Nov</div>
+                    <div class="mock-cal-grid">
+                      <span>10</span><span>11</span><span>12</span><span>13</span>
+                      <span class="is-today">14</span><span>15</span><span>16</span><span>17</span>
+                    </div>
+                  </div>
+
+                  <div class="mock-toast-float">
+                    <span class="mock-gold-check">
+                      <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.6"></path></svg>
+                    </span>
+                    <span>Saved to app</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-head-row">
+                <span class="step-badge" aria-hidden="true">3</span>
+                <h3 class="card-title">In your app</h3>
+              </div>
+              <p class="card-copy">Drop readable component code directly into your repository. Rename variables, adjust spacing, and ship with full ownership of every line.</p>
+            </div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section class="section workflow-bento" aria-labelledby="workflow-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="workflow-heading" class="section-title">Right where you <span class="heading-highlight">already work</span></h2>
+          <p class="section-subtitle">Pull audited blocks from your chat thread, workspace tools, or instant keyboard search without breaking stride.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="frame-card bento-wide">
+            <div class="frame-card-inner bento-wide-inner">
+              <div class="bento-wide-copy">
+                <div class="card-head-row">
+                  <span class="card-inline-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4.5 5.5h11a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 2.5v-2.5H4.5A1.5 1.5 0 0 1 3 13V7a1.5 1.5 0 0 1 1.5-1.5z"></path>
+                    </svg>
+                  </span>
+                  <h3 class="card-title">Ask your agent</h3>
+                </div>
+                <p class="card-copy">Describe the interface pattern you need right inside your active agent thread.</p>
+                <p class="card-copy">Block Shelf returns reviewed markup, live states, and matched tokens ready for your codebase.</p>
+              </div>
+
+              <div class="bento-gold-panel" aria-hidden="true">
+                <div class="mock-card mock-chat-card">
+                  <div class="mock-chat-prompt">
+                    <span class="mock-chat-role">Agent</span>
+                    <span>Add a Ledger Metric Card to the overview</span>
+                  </div>
+                  <div class="mock-chat-result">
+                    <span class="mock-chat-glyph">
+                      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2.5" y="3" width="5" height="5" rx="1"></rect>
+                        <rect x="9" y="3" width="4.5" height="5" rx="1"></rect>
+                        <rect x="2.5" y="10" width="11" height="3" rx="1"></rect>
+                      </svg>
+                    </span>
+                    <span class="mock-chat-match">
+                      <strong>Ledger Metric Card</strong>
+                      <span>Cards · Reviewed</span>
+                    </span>
+                    <span class="mock-black-btn">Install</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="frame-card">
+            <div class="frame-card-inner">
+              <div class="visual-panel" aria-hidden="true">
+                <div class="mock-card mock-palette-card">
+                  <div class="mock-palette-search">
+                    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                      <circle cx="7" cy="7" r="4.5"></circle>
+                      <path d="M10.5 10.5L14 14"></path>
+                    </svg>
+                    <span>Search connected clients…</span>
+                  </div>
+                  <div class="mock-palette-label">Results</div>
+                  <div class="mock-palette-rows">
+                    <div class="mock-palette-row is-active">
+                      <span class="mock-row-left">
+                        <span class="mock-row-glyph">
+                          <svg viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="7 2 12 5 7 8 2 5 7 2"></polygon><path d="M2 8.5L7 11.5L12 8.5"></path></svg>
+                        </span>
+                        <span>Agent</span>
+                      </span>
+                      <span class="mock-row-suffix">MCP</span>
+                    </div>
+                    <div class="mock-palette-row">
+                      <span class="mock-row-left">
+                        <span class="mock-row-glyph">
+                          <svg viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="2.5" width="9" height="9" rx="2"></rect><path d="M5.5 7h3"></path></svg>
+                        </span>
+                        <span>Editor</span>
+                      </span>
+                      <span class="mock-row-suffix">MCP</span>
+                    </div>
+                    <div class="mock-palette-row">
+                      <span class="mock-row-left">
+                        <span class="mock-row-glyph">
+                          <svg viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"></circle><circle cx="7" cy="7" r="1.4" fill="currentColor" stroke="none"></circle></svg>
+                        </span>
+                        <span>Workspace</span>
+                      </span>
+                      <span class="mock-row-suffix">MCP</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-head-row">
+                <span class="card-inline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="5.5" cy="10" r="2.2"></circle>
+                    <circle cx="14.5" cy="5.5" r="2.2"></circle>
+                    <circle cx="14.5" cy="14.5" r="2.2"></circle>
+                    <path d="M7.5 9l5-2.5M7.5 11l5 2.5"></path>
+                  </svg>
+                </span>
+                <h3 class="card-title">Any MCP client</h3>
+              </div>
+              <p class="card-copy">Connect any coding tool that speaks the Model Context Protocol to browse, filter, and read component specs directly.</p>
+            </div>
+          </article>
+
+          <article class="frame-card bento-search-card">
+            <div class="frame-card-inner">
+              <div class="visual-panel visual-panel-keys" aria-hidden="true">
+                <div class="mock-keys-row">
+                  <div class="mock-keycap mock-keycap-cmd">
+                    <span class="mock-key-sym">⌘</span>
+                    <span class="mock-key-word">command</span>
+                  </div>
+                  <span class="mock-key-plus">+</span>
+                  <div class="mock-keycap mock-keycap-gold">
+                    <span class="mock-key-letter">K</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-head-row">
+                <span class="card-inline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="9" r="5.5"></circle>
+                    <path d="M13.2 13.2L17 17"></path>
+                  </svg>
+                </span>
+                <h3 class="card-title">
+                  <button type="button" class="bento-card-trigger" id="bento-search-card-btn" data-open-palette>Search with ⌘K</button>
+                </h3>
+              </div>
+              <p class="card-copy">Open the instant command palette from anywhere to filter blocks by name, category, or author and jump straight to the card.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="section catalog" id="catalog" aria-labelledby="catalog-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="catalog-heading" class="section-title">Reviewed interface blocks</h2>
+          <h2 id="catalog-heading" class="section-title">Reviewed <span class="heading-highlight">interface blocks</span></h2>
           <p class="section-subtitle">Search live CSS and SVG component previews, filter by category, and bookmark blocks locally.</p>
         </div>
 
@@ -293,44 +579,129 @@
     <section class="section trust" aria-labelledby="trust-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="trust-heading" class="section-title">Built to be trusted before it enters your codebase</h2>
+          <h2 id="trust-heading" class="section-title">Built to be trusted before it enters <span class="heading-highlight">your codebase</span></h2>
           <p class="section-subtitle">Automated checks, real browser rendering, and transparent source code on every listing.</p>
         </div>
 
         <div class="trust-grid">
-          <article class="info-card">
-            <span class="info-icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10 2.5l6 2.5v4.8c0 3.7-2.5 6.8-6 7.7-3.5-.9-6-4-6-7.7V5l6-2.5z"></path>
-                <path d="M7.5 10.2l1.8 1.8 3.4-3.6"></path>
-              </svg>
-            </span>
-            <h3 class="info-title">Reviewed</h3>
-            <p class="info-copy">Every block passes automated markup checks, isolated render checks, and a human read-through before it is listed on the shelf.</p>
+          <article class="frame-card">
+            <div class="frame-card-inner">
+              <div class="visual-panel" aria-hidden="true">
+                <div class="mock-card mock-review-card">
+                  <div class="mock-review-head">
+                    <span class="mock-review-name">Ledger Metric Card</span>
+                    <span class="mock-review-status">In review</span>
+                  </div>
+                  <div class="mock-status-track">
+                    <span class="mock-status-fill"></span>
+                  </div>
+                  <div class="mock-checklist">
+                    <div class="mock-check-row">
+                      <span class="mock-gold-check">
+                        <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.6"></path></svg>
+                      </span>
+                      <span>Markup &amp; tokens scanned</span>
+                    </div>
+                    <div class="mock-check-row">
+                      <span class="mock-gold-check">
+                        <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.6"></path></svg>
+                      </span>
+                      <span>Rendered at 390px &amp; 1280px</span>
+                    </div>
+                    <div class="mock-check-row">
+                      <span class="mock-gold-check">
+                        <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.6"></path></svg>
+                      </span>
+                      <span>Human contrast check</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-head-row">
+                <span class="card-inline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 2.5l6 2.5v4.8c0 3.7-2.5 6.8-6 7.7-3.5-.9-6-4-6-7.7V5l6-2.5z"></path>
+                    <path d="M7.5 10.2l1.8 1.8 3.4-3.6"></path>
+                  </svg>
+                </span>
+                <h3 class="card-title">Reviewed</h3>
+              </div>
+              <p class="card-copy">Every block passes automated markup checks, isolated render checks, and a human read-through before it is listed on the shelf.</p>
+            </div>
           </article>
 
-          <article class="info-card">
-            <span class="info-icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2.5" y="4" width="15" height="12" rx="2"></rect>
-                <path d="M2.5 7.5h15"></path>
-                <path d="M8.5 11.5l3 1.7-3 1.7v-3.4z" fill="currentColor" stroke="none"></path>
-              </svg>
-            </span>
-            <h3 class="info-title">Runs live</h3>
-            <p class="info-copy">Every card renders directly in the browser with real CSS layout and vector geometry—no static mockups hiding broken spacing.</p>
+          <article class="frame-card">
+            <div class="frame-card-inner">
+              <div class="visual-panel" aria-hidden="true">
+                <div class="mock-card mock-preview-card">
+                  <div class="mock-preview-bar">
+                    <div class="mock-tabs">
+                      <span class="mock-tab is-active">Preview</span>
+                      <span class="mock-tab">Code</span>
+                    </div>
+                    <span class="mock-sandbox-badge">Sandboxed</span>
+                  </div>
+                  <div class="mock-preview-stage">
+                    <div class="mock-toggle-row">
+                      <span>Compact density</span>
+                      <span class="mock-gold-toggle is-on"></span>
+                    </div>
+                    <div class="mock-toggle-row">
+                      <span>Show delta badge</span>
+                      <span class="mock-gold-toggle is-on"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-head-row">
+                <span class="card-inline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2.2 10s3-5 7.8-5 7.8 5 7.8 5-3 5-7.8 5-7.8-5-7.8-5z"></path>
+                    <circle cx="10" cy="10" r="2.3"></circle>
+                  </svg>
+                </span>
+                <h3 class="card-title">Runs live</h3>
+              </div>
+              <p class="card-copy">Every card renders directly in the browser with real CSS layout and vector geometry—no static mockups hiding broken spacing.</p>
+            </div>
           </article>
 
-          <article class="info-card">
-            <span class="info-icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 6.5L3.5 10 7 13.5"></path>
-                <path d="M13 6.5l3.5 3.5L13 13.5"></path>
-                <path d="M11 4.5l-2 11"></path>
-              </svg>
-            </span>
-            <h3 class="info-title">Code you own</h3>
-            <p class="info-copy">Each block copies as concise, editable source with no proprietary runtime wrapper. Adapt the structure and tokens on your terms.</p>
+          <article class="frame-card">
+            <div class="frame-card-inner">
+              <div class="visual-panel" aria-hidden="true">
+                <div class="mock-card mock-repo-card">
+                  <div class="mock-tree-row">
+                    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 4.2a1 1 0 0 1 1-1h3.2l1.2 1.4h5.2a1 1 0 0 1 1 1v6.2a1 1 0 0 1-1 1H3.2a1 1 0 0 1-1-1V4.2z"></path></svg>
+                    <span class="mock-tree-folder">src</span>
+                  </div>
+                  <div class="mock-tree-row is-indent-1">
+                    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 4.2a1 1 0 0 1 1-1h3.2l1.2 1.4h5.2a1 1 0 0 1 1 1v6.2a1 1 0 0 1-1 1H3.2a1 1 0 0 1-1-1V4.2z"></path></svg>
+                    <span class="mock-tree-folder">components</span>
+                  </div>
+                  <div class="mock-tree-row is-indent-2">
+                    <span class="mock-file-bar mock-file-bar-lg"></span>
+                    <span class="mock-tree-ext">.html</span>
+                  </div>
+                  <div class="mock-tree-row is-indent-2">
+                    <span class="mock-file-bar mock-file-bar-sm"></span>
+                    <span class="mock-tree-ext">.css</span>
+                  </div>
+                  <div class="mock-tree-row mock-tree-pkg">
+                    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5.5L13 6v7.5H4V2.5z"></path><path d="M9.5 2.5V6H13"></path></svg>
+                    <span>package.json</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-head-row">
+                <span class="card-inline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 5.5a1.5 1.5 0 0 1 1.5-1.5h3.8l1.6 1.8h5.6A1.5 1.5 0 0 1 17 7.3v7.2a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9z"></path>
+                  </svg>
+                </span>
+                <h3 class="card-title">Code you own</h3>
+              </div>
+              <p class="card-copy">Each block copies as concise, editable source with no proprietary runtime wrapper. Adapt the structure and tokens on your terms.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -339,33 +710,184 @@
     <section class="section ways-in" aria-labelledby="ways-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="ways-heading" class="section-title">Four surfaces, one reviewed catalog</h2>
+          <h2 id="ways-heading" class="section-title">Four surfaces, one <span class="heading-highlight">reviewed catalog</span></h2>
           <p class="section-subtitle">Reach the same audited interface patterns from your assistant, editor, or browser.</p>
         </div>
 
         <div class="ways-grid">
-          <article class="way-card">
-            <h3 class="way-title">From your agent</h3>
-            <p class="way-copy">Let your coding assistant search blocks by role and read clean component notes during a task.</p>
-            <p class="way-meta">Same 3-step review bar</p>
+          <article class="frame-card ways-card-wide">
+            <div class="frame-card-inner">
+              <div class="visual-panel" aria-hidden="true">
+                <div class="mock-card mock-tools-card">
+                  <div class="mock-tool-row">
+                    <span class="mock-gold-check">
+                      <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.6"></path></svg>
+                    </span>
+                    <span class="mock-tool-name">search_blocks</span>
+                    <span class="mock-tool-desc">Query catalog by role</span>
+                  </div>
+                  <div class="mock-tool-row">
+                    <span class="mock-gold-check">
+                      <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.6"></path></svg>
+                    </span>
+                    <span class="mock-tool-name">inspect_block</span>
+                    <span class="mock-tool-desc">Read markup and states</span>
+                  </div>
+                  <div class="mock-tool-row">
+                    <span class="mock-gold-check">
+                      <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.6"></path></svg>
+                    </span>
+                    <span class="mock-tool-name">list_categories</span>
+                    <span class="mock-tool-desc">Browse eight shelves</span>
+                  </div>
+                  <div class="mock-tool-row">
+                    <span class="mock-gold-check">
+                      <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.6"></path></svg>
+                    </span>
+                    <span class="mock-tool-name">read_tokens</span>
+                    <span class="mock-tool-desc">Match project variables</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-head-row">
+                <span class="card-inline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3.5" width="14" height="5" rx="1.5"></rect>
+                    <rect x="3" y="11.5" width="14" height="5" rx="1.5"></rect>
+                    <circle cx="6.2" cy="6" r=".8" fill="currentColor" stroke="none"></circle>
+                    <circle cx="6.2" cy="14" r=".8" fill="currentColor" stroke="none"></circle>
+                  </svg>
+                </span>
+                <h3 class="card-title">MCP server</h3>
+              </div>
+              <p class="card-copy">Expose catalog search, live specs, and token notes directly to any coding assistant through structured tool calls.</p>
+            </div>
           </article>
 
-          <article class="way-card">
-            <h3 class="way-title">From your terminal</h3>
-            <p class="way-copy">Keep your hands on the keyboard with compact plain-text descriptors tailored for local workflows.</p>
-            <p class="way-meta">Same 3-step review bar</p>
+          <article class="frame-card ways-card-narrow">
+            <div class="frame-card-inner">
+              <div class="visual-panel visual-panel-center" aria-hidden="true">
+                <div class="mock-pm-row">
+                  <div class="mock-pm-tile">
+                    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                      <polygon points="10 3 16 6.5 16 13.5 10 17 4 13.5 4 6.5 10 3"></polygon>
+                    </svg>
+                  </div>
+                  <div class="mock-pm-tile is-selected">
+                    <span class="mock-pm-badge">
+                      <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3L5 8.8L9.5 3.6"></path></svg>
+                    </span>
+                    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="4" width="5" height="5" rx="1"></rect>
+                      <rect x="11" y="4" width="5" height="5" rx="1"></rect>
+                      <rect x="4" y="11" width="12" height="5" rx="1"></rect>
+                    </svg>
+                  </div>
+                  <div class="mock-pm-tile">
+                    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                      <polygon points="10 3.5 16.5 10 10 16.5 3.5 10 10 3.5"></polygon>
+                    </svg>
+                  </div>
+                  <div class="mock-pm-tile">
+                    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 14L10 6l5 8H5z"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="card-head-row">
+                <span class="card-inline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="14" height="12" rx="2"></rect>
+                    <path d="M6.5 8.5L9 10.5l-2.5 2M10.5 12.5h3"></path>
+                  </svg>
+                </span>
+                <h3 class="card-title">CLI</h3>
+              </div>
+              <p class="card-copy">Pull plain, self-contained component source into your workspace with predictable paths and no runtime lock-in.</p>
+            </div>
           </article>
 
-          <article class="way-card">
-            <h3 class="way-title">From your browser</h3>
-            <p class="way-copy">Filter by category, inspect live states in the shelf, and copy readable snippets straight into your editor.</p>
-            <p class="way-meta">Same 3-step review bar</p>
+          <article class="frame-card ways-card-narrow">
+            <div class="frame-card-inner">
+              <div class="visual-panel visual-panel-center" aria-hidden="true">
+                <div class="mock-registry-row">
+                  <div class="mock-reg-tile">
+                    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="4" width="5" height="12" rx="1.2"></rect>
+                      <rect x="11" y="4" width="5" height="7" rx="1.2"></rect>
+                    </svg>
+                  </div>
+                  <span class="mock-reg-line"></span>
+                  <div class="mock-reg-center">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3.5" y="4" width="7" height="7" rx="1.5"></rect>
+                      <rect x="13.5" y="4" width="7" height="7" rx="1.5"></rect>
+                      <rect x="3.5" y="14" width="11" height="4" rx="1"></rect>
+                      <path d="M3 20.5h18"></path>
+                    </svg>
+                  </div>
+                  <span class="mock-reg-line"></span>
+                  <div class="mock-reg-tile">
+                    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="10" cy="10" r="5.5"></circle>
+                      <path d="M7.5 10h5M10 7.5v5"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="card-head-row">
+                <span class="card-inline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8.5 11.5l3-3"></path>
+                    <path d="M6.8 13.2a3 3 0 0 1 0-4.2l1.6-1.6a3 3 0 0 1 4.2 0"></path>
+                    <path d="M13.2 6.8a3 3 0 0 1 0 4.2l-1.6 1.6a3 3 0 0 1-4.2 0"></path>
+                  </svg>
+                </span>
+                <h3 class="card-title">Registry compatible</h3>
+              </div>
+              <p class="card-copy">Works alongside standard JSON component manifests so local registries and team shelves stay in sync.</p>
+            </div>
           </article>
 
-          <article class="way-card">
-            <h3 class="way-title">From your repo</h3>
-            <p class="way-copy">Bookmark vetted blocks for your project so teammates and agents reach for consistent patterns.</p>
-            <p class="way-meta">Same 3-step review bar</p>
+          <article class="frame-card ways-card-wide">
+            <div class="frame-card-inner">
+              <div class="visual-panel" aria-hidden="true">
+                <div class="mock-card mock-browser-card">
+                  <div class="mock-browser-tabs">
+                    <span class="mock-btab is-active">card.html</span>
+                    <span class="mock-btab">tokens.css</span>
+                    <span class="mock-btab">preview</span>
+                  </div>
+                  <div class="mock-browser-body">
+                    <div class="mock-browser-files">
+                      <span class="mock-bfile is-folder">src / blocks</span>
+                      <span class="mock-bfile is-active">card.html</span>
+                      <span class="mock-bfile">tokens.css</span>
+                      <span class="mock-bfile">toast.html</span>
+                    </div>
+                    <div class="mock-browser-preview">
+                      <div class="mock-bp-head">
+                        <span>Live state</span>
+                        <span class="mock-gold-toggle is-on"></span>
+                      </div>
+                      <span class="mock-bar mock-bar-mid"></span>
+                      <span class="mock-bar mock-bar-short"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-head-row">
+                <span class="card-inline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2.5" y="4" width="15" height="12" rx="2"></rect>
+                    <path d="M2.5 7.5h15M7.5 7.5V16"></path>
+                  </svg>
+                </span>
+                <h3 class="card-title">Browser editor</h3>
+              </div>
+              <p class="card-copy">Filter by category, inspect live toggle states in the shelf, and copy readable snippets right from your browser.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -375,7 +897,7 @@
       <div class="container">
         <div class="faq-inner">
           <div class="section-header">
-            <h2 id="faq-heading" class="section-title">Frequently asked</h2>
+            <h2 id="faq-heading" class="section-title">Frequently <span class="heading-highlight">asked</span></h2>
             <p class="section-subtitle">Details on review standards, framework portability, local bookmarks, and snippet reuse.</p>
           </div>
 
@@ -456,20 +978,22 @@
 
     <section class="closing-band" aria-labelledby="closing-heading">
       <div class="container">
-        <div class="closing-inner">
-          <div class="closing-copy">
-            <h2 id="closing-heading" class="closing-title">Keep reviewed interface blocks one command away</h2>
-            <p class="closing-subtitle">Start browsing the catalog now or pair your coding agent in under a minute.</p>
-          </div>
-          <div class="closing-actions">
-            <a class="btn btn-primary btn-hero" href="#catalog">
-              <span>Browse components</span>
-              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3.5 8h9"></path>
-                <path d="M9 4.5L12.5 8 9 11.5"></path>
-              </svg>
-            </a>
-            <button type="button" class="btn btn-secondary btn-hero" data-open-connect>Connect your agent</button>
+        <div class="frame-card">
+          <div class="closing-inner">
+            <div class="closing-copy">
+              <h2 id="closing-heading" class="closing-title">Keep reviewed interface blocks one <span class="heading-highlight">command away</span></h2>
+              <p class="closing-subtitle">Start browsing the catalog now or pair your coding agent in under a minute.</p>
+            </div>
+            <div class="closing-actions">
+              <a class="btn btn-primary btn-hero" href="#catalog">
+                <span>Browse components</span>
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8h9"></path>
+                  <path d="M9 4.5L12.5 8 9 11.5"></path>
+                </svg>
+              </a>
+              <button type="button" class="btn btn-secondary btn-hero" data-open-connect>Connect your agent</button>
+            </div>
           </div>
         </div>
       </div>

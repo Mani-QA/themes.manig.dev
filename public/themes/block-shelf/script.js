@@ -852,38 +852,40 @@
         const saveLabel = isSaved ? `Remove ${item.name} from saved` : `Save ${item.name}`;
 
         return `<article class="component-card" data-id="${escapeHtml(item.id)}">
-          <div class="card-preview" aria-hidden="true">${item.preview}</div>
-          <div class="card-content">
-            <div class="card-top">
-              <h3 class="card-title-wrap">
-                <button type="button" class="card-open-btn" data-open-detail="${escapeHtml(item.id)}">${escapeHtml(item.name)}</button>
-              </h3>
-              <button type="button" class="icon-btn save-btn" data-toggle-save="${escapeHtml(item.id)}" aria-pressed="${isSaved}" aria-label="${escapeHtml(saveLabel)}">
-                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 2.5h8a1 1 0 0 1 1 1v10l-5-3-5 3v-10a1 1 0 0 1 1-1z"></path>
-                </svg>
-              </button>
-            </div>
-            <p class="card-desc">${escapeHtml(item.description)}</p>
-            <div class="card-meta">
-              <span class="badge-category">${escapeHtml(item.category)}</span>
-              <span class="card-author">${escapeHtml(item.author)}</span>
-            </div>
-            <div class="card-footer">
-              <span class="card-stat" aria-label="${item.downloads.toLocaleString()} downloads">
-                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M8 2.5v7.5"></path>
-                  <path d="M5 7.5L8 10.5l3-3"></path>
-                  <path d="M3 12.5h10"></path>
-                </svg>
-                ${formatDownloads(item.downloads)}
-              </span>
-              <span class="card-stat card-stat-rating" aria-label="Rated ${item.rating.toFixed(1)} out of 5">
-                <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
-                  <path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4-2.9-2.8 4-.6L8 2z"></path>
-                </svg>
-                ${item.rating.toFixed(1)}
-              </span>
+          <div class="component-card-inner">
+            <div class="card-preview" aria-hidden="true">${item.preview}</div>
+            <div class="card-content">
+              <div class="card-top">
+                <h3 class="card-title-wrap">
+                  <button type="button" class="card-open-btn" data-open-detail="${escapeHtml(item.id)}">${escapeHtml(item.name)}</button>
+                </h3>
+                <button type="button" class="icon-btn save-btn" data-toggle-save="${escapeHtml(item.id)}" aria-pressed="${isSaved}" aria-label="${escapeHtml(saveLabel)}">
+                  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 2.5h8a1 1 0 0 1 1 1v10l-5-3-5 3v-10a1 1 0 0 1 1-1z"></path>
+                  </svg>
+                </button>
+              </div>
+              <p class="card-desc">${escapeHtml(item.description)}</p>
+              <div class="card-meta">
+                <span class="badge-category">${escapeHtml(item.category)}</span>
+                <span class="card-author">${escapeHtml(item.author)}</span>
+              </div>
+              <div class="card-footer">
+                <span class="card-stat" aria-label="${item.downloads.toLocaleString()} downloads">
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 2.5v7.5"></path>
+                    <path d="M5 7.5L8 10.5l3-3"></path>
+                    <path d="M3 12.5h10"></path>
+                  </svg>
+                  ${formatDownloads(item.downloads)}
+                </span>
+                <span class="card-stat card-stat-rating" aria-label="Rated ${item.rating.toFixed(1)} out of 5">
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+                    <path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4-2.9-2.8 4-.6L8 2z"></path>
+                  </svg>
+                  ${item.rating.toFixed(1)}
+                </span>
+              </div>
             </div>
           </div>
         </article>`;
@@ -1177,6 +1179,15 @@
       headerSearchBtn.addEventListener("click", () => openPalette(headerSearchBtn));
     }
     openPaletteBtn.addEventListener("click", () => openPalette(openPaletteBtn));
+    document.querySelectorAll("[data-open-palette]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (mobileMenuBtn && mobileNavPanel && !mobileNavPanel.hidden) {
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+          mobileNavPanel.hidden = true;
+        }
+        openPalette(btn);
+      });
+    });
 
     // Optional header appearance toggle button
     if (themeToggleBtn && siteHeaderEl) {
