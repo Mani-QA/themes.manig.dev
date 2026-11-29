@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Block Shelf — Reviewed UI Components for Coding Agents</title>
+  <meta name="description" content="Block Shelf is a placeholder marketplace theme showcasing reviewed, runnable UI component blocks designed for coding agents and developers.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Skip to catalog</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Block Shelf home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
+            <rect x="13" y="4" width="8" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="11" height="4" rx="1"></rect>
+            <path d="M2.5 21h19"></path>
+          </svg>
+        </span>
+        <span class="brand-name">Block Shelf</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="#top" aria-disabled="true" data-inert="true">Components</a>
+        <a class="nav-link" href="#top" aria-disabled="true" data-inert="true">Icons</a>
+        <a class="nav-link" href="#top" aria-disabled="true" data-inert="true">Libraries</a>
+        <a class="nav-link" href="#top" aria-disabled="true" data-inert="true">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="nav-link nav-signin" href="#top" aria-disabled="true" data-inert="true">Sign in</a>
+        <button type="button" class="btn btn-primary" data-open-connect>Connect your agent</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-inner">
+        <p class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Reviewed UI catalog
+        </p>
+        <h1 id="hero-heading" class="hero-title">Real interface blocks built for coding agents</h1>
+        <p class="hero-subtitle">Browse audited, runnable UI components with live previews, clean markup, and readable source code your agent can drop straight into any project.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-secondary" href="#catalog">
+            Browse components
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3.5v9"></path>
+              <path d="M4.5 9L8 12.5 11.5 9"></path>
+            </svg>
+          </a>
+          <button type="button" class="btn btn-subtle" data-open-connect>Connect your agent</button>
+        </div>
+
+        <dl class="stats-strip" aria-label="Catalog overview">
+          <div class="stat-item">
+            <dt class="stat-label">Components</dt>
+            <dd class="stat-value" id="stat-components">0</dd>
+          </div>
+          <div class="stat-item">
+            <dt class="stat-label">Categories</dt>
+            <dd class="stat-value" id="stat-categories">0</dd>
+          </div>
+          <div class="stat-item">
+            <dt class="stat-label">Reviews passed</dt>
+            <dd class="stat-value" id="stat-reviews">0</dd>
+          </div>
+          <div class="stat-item">
+            <dt class="stat-label">Average rating</dt>
+            <dd class="stat-value" id="stat-rating">0.00</dd>
+          </div>
+        </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">How it works</p>
+          <h2 id="how-heading" class="section-title">From catalog shelf to working view in three steps</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3 class="step-title">Any agent</h3>
+            <p class="step-copy">Point whichever coding assistant you already use at the Block Shelf catalog. Each entry exposes clean structure, states, and token notes.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3 class="step-title">Keep working</h3>
+            <p class="step-copy">Stay in your current branch and editor flow. Blocks are compact, self-contained patterns that sit beside your existing styles without rewrites.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3 class="step-title">In your app</h3>
+            <p class="step-copy">Drop readable component code directly into your repository. Rename variables, adjust spacing, and ship with full ownership of every line.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section catalog" id="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="catalog-head">
+          <div>
+            <p class="section-kicker">Catalog</p>
+            <h2 id="catalog-heading" class="section-title">Reviewed interface blocks</h2>
+          </div>
+          <p id="result-count" class="result-count" aria-live="polite">Showing 0 of 0 blocks</p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.25"></circle>
+              <path d="M12 12l3.5 3.5"></path>
+            </svg>
+            <input
+              type="search"
+              id="catalog-search"
+              class="search-input"
+              placeholder="Search blocks, categories, or authors..."
+              aria-label="Search components"
+              autocomplete="off"
+            >
+            <button
+              type="button"
+              id="open-palette-btn"
+              class="kbd-trigger"
+              aria-label="Open command palette"
+              title="Open command palette"
+            >
+              <kbd id="palette-shortcut-label">Ctrl K</kbd>
+            </button>
+          </div>
+
+          <div class="controls-right">
+            <div class="sort-wrap">
+              <label for="catalog-sort" class="sort-label">Sort</label>
+              <select id="catalog-sort" class="sort-select">
+                <option value="downloads">Most downloaded</option>
+                <option value="rating">Highest rated</option>
+                <option value="name">Name</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              id="saved-only-toggle"
+              class="saved-toggle"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 2.5h8a1 1 0 0 1 1 1v10l-5-3-5 3v-10a1 1 0 0 1 1-1z"></path>
+              </svg>
+              <span>Saved</span>
+              <span class="chip-count" id="saved-count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="category-chips" id="category-chips" role="group" aria-label="Filter by category"></div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="M3 10h18"></path>
+              <path d="M9 15h6"></path>
+            </svg>
+          </div>
+          <h3 class="empty-title">No blocks match these filters</h3>
+          <p class="empty-copy">Try a broader search term, switch back to all categories, or turn off the saved-only view.</p>
+          <button type="button" id="clear-filters-btn" class="btn btn-secondary">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section trust" aria-labelledby="trust-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Quality bar</p>
+          <h2 id="trust-heading" class="section-title">Built to be trusted before it enters your codebase</h2>
+        </div>
+
+        <div class="trust-grid">
+          <article class="info-card">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 2.5l6 2.5v4.8c0 3.7-2.5 6.8-6 7.7-3.5-.9-6-4-6-7.7V5l6-2.5z"></path>
+                <path d="M7.5 10.2l1.8 1.8 3.4-3.6"></path>
+              </svg>
+            </span>
+            <h3 class="info-title">Reviewed</h3>
+            <p class="info-copy">Every block passes automated markup checks, isolated render checks, and a human read-through before it is listed on the shelf.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4" width="15" height="12" rx="2"></rect>
+                <path d="M2.5 7.5h15"></path>
+                <path d="M8.5 11.5l3 1.7-3 1.7v-3.4z" fill="currentColor" stroke="none"></path>
+              </svg>
+            </span>
+            <h3 class="info-title">Runs live</h3>
+            <p class="info-copy">Every card renders directly in the browser with real CSS layout and vector geometry—no static mockups hiding broken spacing.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 6.5L3.5 10 7 13.5"></path>
+                <path d="M13 6.5l3.5 3.5L13 13.5"></path>
+                <path d="M11 4.5l-2 11"></path>
+              </svg>
+            </span>
+            <h3 class="info-title">Code you own</h3>
+            <p class="info-copy">Each block copies as concise, editable source with no proprietary runtime wrapper. Adapt the structure and tokens on your terms.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ways-in" aria-labelledby="ways-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Ways in</p>
+          <h2 id="ways-heading" class="section-title">Four surfaces, one reviewed catalog</h2>
+        </div>
+
+        <div class="ways-grid">
+          <article class="way-card">
+            <h3 class="way-title">From your agent</h3>
+            <p class="way-copy">Let your coding assistant search blocks by role and read clean component notes during a task.</p>
+            <p class="way-meta">Same 3-step review bar</p>
+          </article>
+
+          <article class="way-card">
+            <h3 class="way-title">From your terminal</h3>
+            <p class="way-copy">Keep your hands on the keyboard with compact plain-text descriptors tailored for local workflows.</p>
+            <p class="way-meta">Same 3-step review bar</p>
+          </article>
+
+          <article class="way-card">
+            <h3 class="way-title">From your browser</h3>
+            <p class="way-copy">Filter by category, inspect live states in the shelf, and copy readable snippets straight into your editor.</p>
+            <p class="way-meta">Same 3-step review bar</p>
+          </article>
+
+          <article class="way-card">
+            <h3 class="way-title">From your repo</h3>
+            <p class="way-copy">Bookmark vetted blocks for your project so teammates and agents reach for consistent patterns.</p>
+            <p class="way-meta">Same 3-step review bar</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="faq-inner">
+        <div class="section-header">
+          <p class="section-kicker">Questions</p>
+          <h2 id="faq-heading" class="section-title">Frequently asked</h2>
+        </div>
+
+        <div class="accordion" id="faq-accordion">
+          <details name="block-shelf-faq">
+            <summary>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6l4 4 4-4"></path>
+                </svg>
+              </span>
+              <span>What makes a block ready for coding agents?</span>
+            </summary>
+            <div class="faq-body">
+              <p>Every Block Shelf entry uses predictable semantic elements, explicit CSS custom properties, and self-contained state hooks so an agent can inspect, adapt, and verify it without guessing hidden conventions.</p>
+            </div>
+          </details>
+
+          <details name="block-shelf-faq">
+            <summary>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6l4 4 4-4"></path>
+                </svg>
+              </span>
+              <span>What does the three-stage review checklist cover?</span>
+            </summary>
+            <div class="faq-body">
+              <p>Each component is scanned for clean static markup, rendered live across narrow and wide viewports to catch overflow, and checked by a human reviewer for contrast, keyboard focus, and token clarity.</p>
+            </div>
+          </details>
+
+          <details name="block-shelf-faq">
+            <summary>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6l4 4 4-4"></path>
+                </svg>
+              </span>
+              <span>Are these components tied to a single framework?</span>
+            </summary>
+            <div class="faq-body">
+              <p>No. The placeholder snippets use plain, framework-neutral markup and token names so you or your agent can translate them effortlessly into standard HTML, templates, or component files.</p>
+            </div>
+          </details>
+
+          <details name="block-shelf-faq">
+            <summary>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6l4 4 4-4"></path>
+                </svg>
+              </span>
+              <span>Where are my saved blocks stored?</span>
+            </summary>
+            <div class="faq-body">
+              <p>Saved items are stored locally in your browser via localStorage. Nothing leaves your device, and you can toggle the Saved filter at any time to focus on your shortlist.</p>
+            </div>
+          </details>
+
+          <details name="block-shelf-faq">
+            <summary>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6l4 4 4-4"></path>
+                </svg>
+              </span>
+              <span>Can I edit and reuse the copied snippets freely?</span>
+            </summary>
+            <div class="faq-body">
+              <p>Yes. All placeholder code blocks in this theme carry an open template licence note so you can rename classes, swap colors, and ship them inside personal or commercial prototypes.</p>
+            </div>
+          </details>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-band" aria-labelledby="closing-heading">
+      <div class="container closing-inner">
+        <div class="closing-copy">
+          <h2 id="closing-heading" class="closing-title">Keep reviewed interface blocks one command away</h2>
+          <p class="closing-subtitle">Start browsing the catalog now or pair your coding agent in under a minute.</p>
+        </div>
+        <div class="closing-actions">
+          <a class="btn btn-secondary" href="#catalog">Browse components</a>
+          <button type="button" class="btn btn-primary" data-open-connect>Connect your agent</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Block Shelf</p>
+      <p class="footer-note">Placeholder marketplace theme built for demonstration. All components, authors, download counts, ratings, and reviews shown here are original fictional placeholder content.</p>
+    </div>
+  </footer>
+
+  <!-- Connect Your Agent Modal -->
+  <dialog id="connect-dialog" class="modal-dialog connect-dialog" closedby="any" aria-labelledby="connect-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p class="dialog-kicker">Agent setup</p>
+        <h1 id="connect-dialog-title" class="dialog-title">Connect your coding agent</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" value="close" aria-label="Close connect dialog">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="dialog-body">
+      <p class="dialog-lead">Pair Block Shelf with your local assistant using these three placeholder setup steps—no external packages or shell scripts required.</p>
+
+      <ol class="connect-steps">
+        <li>
+          <span class="connect-step-badge">1</span>
+          <div>
+            <strong>Register the catalog source</strong>
+            <p>Open your agent's workspace tools panel and add a local catalog entry named <code>block-shelf</code> pointing to your approved blocks folder.</p>
+          </div>
+        </li>
+        <li>
+          <span class="connect-step-badge">2</span>
+          <div>
+            <strong>Match your project tokens</strong>
+            <p>Select your color surface, radius scale, and font stack preferences so pulled blocks inherit your design variables automatically.</p>
+          </div>
+        </li>
+        <li>
+          <span class="connect-step-badge">3</span>
+          <div>
+            <strong>Ask for a block by role</strong>
+            <p>Prompt your agent with the block name or category—such as "add a quiet status toast"—and review the clean diff directly in your editor.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="connect-descriptor">
+        <p class="descriptor-label">Placeholder profile descriptor</p>
+        <pre><code>catalog: "block-shelf"
+filter: "reviewed-only"
+tokens: "workspace-default"
+output: "plain-component-source"</code></pre>
+      </div>
+    </div>
+
+    <div class="dialog-footer">
+      <p class="dialog-footnote">Placeholder guide — no live connection is created in this demo theme.</p>
+      <form method="dialog">
+        <button type="submit" class="btn btn-primary" value="done" autofocus>Got it</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Command Palette Modal -->
+  <dialog id="palette-dialog" class="modal-dialog palette-dialog" closedby="any" aria-labelledby="palette-dialog-title">
+    <h1 id="palette-dialog-title" class="sr-only">Jump to a component</h1>
+    <div class="palette-search-bar">
+      <svg class="palette-search-icon" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="8" cy="8" r="5.25"></circle>
+        <path d="M12 12l3.5 3.5"></path>
+      </svg>
+      <input
+        type="search"
+        id="palette-input"
+        class="palette-input"
+        placeholder="Jump to a block by name or category..."
+        aria-label="Filter components in command palette"
+        autocomplete="off"
+        autofocus
+      >
+      <kbd class="palette-esc-hint" aria-hidden="true">Esc</kbd>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" value="close" aria-label="Close command palette">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="palette-list-wrap">
+      <ul id="palette-results" class="palette-results" role="listbox" aria-label="Matching components"></ul>
+      <p id="palette-empty" class="palette-empty" hidden>No matching components found.</p>
+    </div>
+
+    <div class="palette-footer" aria-hidden="true">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+      <span><kbd>Enter</kbd> Jump to card</span>
+      <span><kbd>Esc</kbd> Close</span>
+    </div>
+  </dialog>
+
+  <!-- Component Detail Modal -->
+  <dialog id="detail-dialog" class="modal-dialog detail-dialog" closedby="any" aria-labelledby="detail-dialog-title">
+    <div class="dialog-header">
+      <div class="detail-title-group">
+        <span id="detail-category" class="badge-category">Category</span>
+        <h1 id="detail-dialog-title" class="dialog-title">Component Name</h1>
+        <p id="detail-meta" class="detail-meta"></p>
+      </div>
+      <div class="detail-header-actions">
+        <button type="button" id="detail-save-btn" class="icon-btn save-btn" aria-pressed="false" aria-label="Save component">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 2.5h8a1 1 0 0 1 1 1v10l-5-3-5 3v-10a1 1 0 0 1 1-1z"></path>
+          </svg>
+        </button>
+        <form method="dialog">
+          <button type="submit" class="icon-btn" value="close" aria-label="Close component details" autofocus>
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 4l8 8M12 4l-8 8"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="dialog-body detail-body">
+      <div id="detail-preview" class="detail-preview" aria-hidden="true"></div>
+
+      <p id="detail-description" class="detail-description"></p>
+
+      <div class="review-checklist" aria-label="Review checklist">
+        <h2 class="review-heading">Review checklist</h2>
+        <ul class="review-list">
+          <li>
+            <span class="review-check" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 8.5l3 3 6-6.5"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Scanned</strong>
+              <span>Static markup and token audit passed</span>
+            </div>
+          </li>
+          <li>
+            <span class="review-check" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 8.5l3 3 6-6.5"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Rendered</strong>
+              <span>Verified live on phone and desktop widths</span>
+            </div>
+          </li>
+          <li>
+            <span class="review-check" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 8.5l3 3 6-6.5"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Human checked</strong>
+              <span>Contrast, focus ring, and structure confirmed</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="code-panel">
+        <div class="code-panel-head">
+          <span class="code-panel-label">Component placeholder snippet</span>
+          <div class="code-panel-actions">
+            <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+            <button type="button" id="copy-code-btn" class="btn btn-primary btn-sm">Copy snippet</button>
+          </div>
+        </div>
+        <pre class="code-block"><code id="detail-code"></code></pre>
+      </div>
+
+      <p class="licence-note">Licence note: Placeholder open template licence. Free to copy, edit, and reuse in personal or commercial interfaces without attribution.</p>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "count": 7,
+  "count": 8,
   "categories": [
     "Archive",
     "Directory",
@@ -8,6 +8,25 @@
     "Storefront"
   ],
   "themes": [
+    {
+      "slug": "block-shelf",
+      "name": "Block Shelf",
+      "description": "A light-mode UI component marketplace theme for coding agents with 24 live CSS/SVG component previews, Cmd/Ctrl+K command palette, category filters, sorting, saved bookmarks in localStorage, native modal detail sheets, and an exclusive FAQ accordion.",
+      "category": "Storefront",
+      "tags": [
+        "storefront",
+        "component marketplace",
+        "command palette",
+        "live previews",
+        "native dialog",
+        "local storage",
+        "no dependencies"
+      ],
+      "preview": "themes/block-shelf/img/preview.png",
+      "path": "themes/block-shelf/",
+      "sourceNote": "Original self-contained component marketplace theme built with plain HTML, CSS, inline SVG artwork, and vanilla JavaScript. All 24 components, author handles, download counts, ratings, review checklists, and snippets are original fictional placeholder content.",
+      "createdAt": "2026-11-29"
+    },
     {
       "slug": "bot-tower",
       "name": "Bot Tower",
