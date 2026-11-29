@@ -285,8 +285,8 @@
         </div>`,
       code: `.bs-horizon-wash {
   background:
-    radial-gradient(circle at 25% 25%, rgba(29, 78, 216, 0.14), transparent 58%),
-    radial-gradient(circle at 80% 80%, rgba(15, 23, 42, 0.06), transparent 55%),
+    radial-gradient(circle at 25% 25%, rgba(230, 184, 0, 0.16), transparent 58%),
+    radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.05), transparent 55%),
     var(--bg, #fafafa);
 }`,
     },
@@ -583,9 +583,9 @@
             <span>68 / 100</span>
           </div>
           <div class="pv-quota-bars">
-            <i style="background: var(--accent);"></i>
-            <i style="background: #60a5fa;"></i>
-            <i style="background: #bfdbfe;"></i>
+            <i style="background: var(--gold-dark);"></i>
+            <i style="background: var(--gold);"></i>
+            <i style="background: var(--gold-light);"></i>
             <i style="background: var(--surface-subtle);"></i>
           </div>
         </div>`,
@@ -662,6 +662,12 @@
   const catalogGridEl = document.getElementById("catalog-grid");
   const emptyStateEl = document.getElementById("empty-state");
   const clearFiltersBtn = document.getElementById("clear-filters-btn");
+
+  const siteHeaderEl = document.getElementById("top");
+  const headerSearchBtn = document.getElementById("header-search-btn");
+  const themeToggleBtn = document.getElementById("theme-toggle-btn");
+  const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+  const mobileNavPanel = document.getElementById("mobile-nav-panel");
 
   const openPaletteBtn = document.getElementById("open-palette-btn");
   const shortcutLabelEl = document.getElementById("palette-shortcut-label");
@@ -1167,7 +1173,50 @@
     });
 
     // Command palette triggers & keyboard navigation
+    if (headerSearchBtn) {
+      headerSearchBtn.addEventListener("click", () => openPalette(headerSearchBtn));
+    }
     openPaletteBtn.addEventListener("click", () => openPalette(openPaletteBtn));
+
+    // Optional header appearance toggle button
+    if (themeToggleBtn && siteHeaderEl) {
+      themeToggleBtn.addEventListener("click", () => {
+        const isDark = themeToggleBtn.getAttribute("aria-pressed") === "true";
+        const nextDark = !isDark;
+        themeToggleBtn.setAttribute("aria-pressed", String(nextDark));
+        if (nextDark) {
+          siteHeaderEl.setAttribute("data-header-theme", "dark");
+        } else {
+          siteHeaderEl.removeAttribute("data-header-theme");
+        }
+      });
+    }
+
+    // Mobile header menu toggle
+    if (mobileMenuBtn && mobileNavPanel) {
+      const setMobileMenu = (open) => {
+        mobileMenuBtn.setAttribute("aria-expanded", String(open));
+        mobileNavPanel.hidden = !open;
+      };
+
+      mobileMenuBtn.addEventListener("click", () => {
+        const expanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+        setMobileMenu(!expanded);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !mobileNavPanel.hidden) {
+          setMobileMenu(false);
+          mobileMenuBtn.focus();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 1060 && !mobileNavPanel.hidden) {
+          setMobileMenu(false);
+        }
+      });
+    }
 
     document.addEventListener("keydown", (event) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
