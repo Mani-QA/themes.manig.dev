@@ -1,5 +1,5 @@
 {
-  "count": 6,
+  "count": 7,
   "categories": [
     "Archive",
     "Directory",
@@ -8,6 +8,25 @@
     "Storefront"
   ],
   "themes": [
+    {
+      "slug": "bot-tower",
+      "name": "Bot Tower",
+      "description": "A twelve-floor trading bot directory theme with a lift floor picker, sticky floor and mode filters, saved desks in local storage, inline SVG emblems, native desk dialogs, and a copyable plain-text manifest.",
+      "category": "Directory",
+      "tags": [
+        "directory",
+        "trading bots",
+        "floor navigation",
+        "multi-filter",
+        "local storage",
+        "native dialog",
+        "no dependencies"
+      ],
+      "preview": "themes/bot-tower/img/preview.png",
+      "path": "themes/bot-tower/",
+      "sourceNote": "Original self-contained trading bot directory theme built with plain HTML, CSS, inline SVG artwork, and vanilla JavaScript. All 12 floors and 48 trading bots, descriptions, desk notes, and guardrails are original fictional placeholder content.",
+      "createdAt": "2026-11-29"
+    },
     {
       "slug": "idea-ledger",
       "name": "Idea Ledger",
