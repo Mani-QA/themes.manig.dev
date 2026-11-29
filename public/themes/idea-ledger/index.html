@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idea Ledger — Researched Startup Concepts &amp; Market Signals</title>
+  <meta name="description" content="A ranked, data-dense ledger of researched startup ideas with opportunity scores, trend signals, facet filters, inline briefs, and full research reports.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-head">
+        <a class="brand" href="#browse" id="brand-link" aria-label="Idea Ledger home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+              <rect x="2" y="2" width="24" height="24" rx="7" fill="#161513"/>
+              <path d="M8.5 8.5h11M8.5 13.5h7.5M8.5 18.5h11" stroke="#faf8f4" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="19.5" cy="13.5" r="2.2" fill="#e46a1f"/>
+            </svg>
+          </span>
+          <span class="brand-name">Idea Ledger</span>
+        </a>
+        <button type="button" class="icon-btn sidebar-close-mobile" id="sidebar-close-mobile" aria-label="Close navigation menu">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Workspace sections">
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-item" data-nav="home">
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+                <path d="M3.5 9.2L10 3.8l6.5 5.4V16a1 1 0 0 1-1 1h-3.8v-4.2H8.3V17H4.5a1 1 0 0 1-1-1V9.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <span>Home</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item is-active" data-nav="browse" aria-current="page">
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+                <rect x="3" y="3.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11.5" y="3.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="3" y="11.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>Browse</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="agents">
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="7.7" cy="9.3" r="1" fill="currentColor"/>
+                <circle cx="12.3" cy="9.3" r="1" fill="currentColor"/>
+                <path d="M7.5 12.8c.7.7 1.5 1 2.5 1s1.8-.3 2.5-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <span>Agents</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="my-stuff">
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+                <path d="M5.5 3.5h9a1 1 0 0 1 1 1v12l-5.5-3.4-5.5 3.4v-12a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <span>My Stuff</span>
+              <span class="nav-badge" id="saved-nav-count" aria-label="Saved ideas count">0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="about-me">
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+                <circle cx="10" cy="6.8" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M4.5 16.5c.8-2.8 2.8-4.2 5.5-4.2s4.7 1.4 5.5 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>About me</span>
+              <span class="status-dot status-dot--green" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-head">
+            <span class="eyebrow">Projects</span>
+            <button type="button" class="icon-btn icon-btn--xs" id="add-project-btn" aria-label="Create new project">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                <path d="M8 3.2v9.6M3.2 8h9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <ul class="project-list" id="project-list">
+            <!-- Populated by script.js -->
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <ul class="footer-links">
+          <li>
+            <button type="button" class="footer-link" data-info="connect-ai">
+              <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M6.5 11.5l5-5M7.5 5.5h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="2.5" y="2.5" width="13" height="13" rx="3" stroke="currentColor" stroke-width="1.3"/>
+              </svg>
+              <span>Connect your AI</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-info="tool-deals">
+              <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M3 9.2V4.5A1.5 1.5 0 0 1 4.5 3h4.7l6 6-5.2 5.2-7-5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                <circle cx="6.2" cy="6.2" r="1" fill="currentColor"/>
+              </svg>
+              <span>Tool deals</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-info="about">
+              <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M9 8.2v3.6M9 6h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>About</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="footer-link" data-info="help">
+              <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M7.3 7.2a1.8 1.8 0 0 1 3.4.6c0 1.1-1.7 1.3-1.7 2.4M9 12.5h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <span>Help</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="sidebar">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+              <rect x="2.5" y="3.5" width="15" height="13" rx="2.2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7.5 3.5v13" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+          <nav class="breadcrumb" id="topbar-breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-current">Browse</span>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="icon-btn" id="topbar-search-btn" aria-label="Search ideas">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M13.3 13.3L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn icon-btn--bell" id="updates-btn" aria-label="View ledger updates, 3 unread">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+              <path d="M6 8.5a4 4 0 1 1 8 0c0 3.6 1.5 5 1.5 5h-11S6 12.1 6 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M8.5 16a1.6 1.6 0 0 0 3 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="bell-badge" id="updates-badge">3</span>
+          </button>
+
+          <button type="button" class="btn btn--subtle topbar-new-btn" id="new-entry-btn" aria-label="Create new project or pitch">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+              <path d="M8 3.2v9.6M3.2 8h9.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span>New</span>
+          </button>
+
+          <button type="button" class="btn btn--indigo pill-pro" id="claim-pro-btn">Claim Pro</button>
+
+          <button type="button" class="avatar-btn" id="avatar-btn" aria-label="Founder profile menu">ML</button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content" tabindex="-1">
+        <!-- Browse View -->
+        <section class="browse-view" id="browse-view" aria-labelledby="browse-heading">
+          <div class="page-head">
+            <h1 class="page-title" id="browse-heading">Browse</h1>
+            <p class="page-subtitle" id="browse-subtitle">Researched startup concepts scored by market pull, urgency, and buildable wedge.</p>
+
+            <div class="tabs-bar">
+              <div class="pill-tabs" role="tablist" aria-label="Ledger sections">
+                <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-tab="ideas" id="tab-ideas">Ideas</button>
+                <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="trends" id="tab-trends">Trends</button>
+                <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="niches" id="tab-niches">Niches</button>
+                <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="for-you" id="tab-for-you">
+                  <span>For You</span>
+                  <span class="tab-dot" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="tab-actions" aria-label="List controls">
+                <button type="button" class="action-icon-btn" id="open-search-btn" aria-label="Search ideas">
+                  <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+                    <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M13.3 13.3L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </button>
+
+                <button type="button" class="action-icon-btn" id="open-filter-btn" aria-label="Open filters">
+                  <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+                    <path d="M3.5 5.5h13M6 10h8M8.5 14.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                  <span class="action-count" id="filter-count-badge" hidden>0</span>
+                </button>
+
+                <button type="button" class="action-icon-btn" id="saved-only-btn" aria-label="Show saved ideas only" aria-pressed="false">
+                  <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+                    <path d="M5.5 3.5h9a1 1 0 0 1 1 1v12l-5.5-3.4-5.5 3.4v-12a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+
+                <div class="votes-menu-wrap">
+                  <button type="button" class="action-icon-btn" id="votes-filter-btn" aria-label="Filter by vote status" aria-expanded="false" aria-haspopup="menu" aria-controls="votes-popover">
+                    <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+                      <path d="M6.5 9.5v6.5h-2a1 1 0 0 1-1-1v-4.5a1 1 0 0 1 1-1h2Zm0 0 2.6-5.2a1.3 1.3 0 0 1 2.4.7l-.4 3h3.9a1.4 1.4 0 0 1 1.3 1.8l-1.1 4.6a1.7 1.7 0 0 1-1.6 1.3H6.5" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="action-dot" id="votes-active-dot" hidden></span>
+                  </button>
+                  <div class="votes-popover" id="votes-popover" role="menu" aria-label="Filter by your stance" hidden>
+                    <div class="popover-eyebrow">Filter by vote</div>
+                    <button type="button" class="popover-option is-selected" role="menuitemradio" aria-checked="true" data-vote-filter="all">
+                      <span>All active ideas</span>
+                      <span class="popover-count" data-vote-count="all">36</span>
+                    </button>
+                    <button type="button" class="popover-option" role="menuitemradio" aria-checked="false" data-vote-filter="interested">
+                      <span>Interested</span>
+                      <span class="popover-count" data-vote-count="interested">0</span>
+                    </button>
+                    <button type="button" class="popover-option" role="menuitemradio" aria-checked="false" data-vote-filter="not_interested">
+                      <span>Not interested</span>
+                      <span class="popover-count" data-vote-count="not_interested">0</span>
+                    </button>
+                    <button type="button" class="popover-option" role="menuitemradio" aria-checked="false" data-vote-filter="building">
+                      <span>Building</span>
+                      <span class="popover-count" data-vote-count="building">0</span>
+                    </button>
+                    <button type="button" class="popover-option" role="menuitemradio" aria-checked="false" data-vote-filter="hidden">
+                      <span>Hidden</span>
+                      <span class="popover-count" data-vote-count="hidden">0</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="active-filters-bar" id="active-filters-bar" hidden>
+              <div class="active-chips" id="active-chips"></div>
+              <button type="button" class="text-btn" id="clear-all-inline-btn">Clear all</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <p class="result-count" id="result-count" aria-live="polite">1–8 of 36 ideas</p>
+            <div class="sort-wrap" id="sort-wrap">
+              <label class="sort-label" for="sort-select">Sort</label>
+              <select id="sort-select" class="sort-select" aria-label="Sort ideas">
+                <option value="newest">Newest</option>
+                <option value="popular">Most popular</option>
+                <option value="saved">Most saved</option>
+                <option value="opportunity">Highest opportunity</option>
+                <option value="pain">Most pain</option>
+                <option value="rated">Best rated</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Ranked List Surface -->
+          <div class="ledger-surface" id="ledger-surface">
+            <div class="idea-list" id="idea-list" role="region" aria-label="Ledger entries">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <nav class="pagination" id="pagination" aria-label="Pagination">
+            <button type="button" class="btn btn--outline" id="prev-page-btn">Previous</button>
+            <span class="page-indicator" id="page-indicator">Page 1 of 5</span>
+            <button type="button" class="btn btn--outline" id="next-page-btn">Next</button>
+          </nav>
+        </section>
+
+        <!-- Full Report View (#idea/<slug>) -->
+        <article class="report-view" id="report-view" hidden aria-live="polite">
+          <!-- Populated dynamically by script.js -->
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Feedback Button -->
+  <button type="button" class="floating-feedback-btn" id="feedback-open-btn" aria-label="Open feedback dialog">
+    <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+      <path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v6A1.5 1.5 0 0 1 13.5 12H8l-3.4 2.7c-.4.3-.9 0-.9-.5V12h-.2A1.5 1.5 0 0 1 3 10.5v-6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    </svg>
+    <span>Feedback</span>
+  </button>
+
+  <!-- Centered Search Modal -->
+  <dialog class="modal modal--search" id="search-modal" closedby="any" aria-labelledby="search-modal-title">
+    <div class="modal-inner">
+      <div class="search-modal-head">
+        <h1 class="sr-only" id="search-modal-title">Search Idea Ledger</h1>
+        <svg class="search-modal-icon" viewBox="0 0 20 20" width="19" height="19" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M13.3 13.3L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <input type="search" id="search-modal-input" class="search-modal-input" placeholder="Search ideas, niches, incumbents, or wedges..." autocomplete="off" autofocus aria-label="Search startup ideas">
+        <button type="button" class="text-btn" id="search-clear-btn" hidden>Clear</button>
+        <button type="button" class="icon-btn" id="search-close-btn" aria-label="Close search dialog">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="search-modal-body">
+        <div class="search-section">
+          <span class="eyebrow">Quick shortcuts</span>
+          <div class="shortcut-pills" id="search-shortcuts">
+            <button type="button" class="chip-pill" data-shortcut="compliance">Compliance</button>
+            <button type="button" class="chip-pill" data-shortcut="field">Field ops</button>
+            <button type="button" class="chip-pill" data-shortcut="billing">Billing &amp; audits</button>
+            <button type="button" class="chip-pill" data-shortcut="hardware">Hardware</button>
+            <button type="button" class="chip-pill" data-shortcut="marketplace">Marketplace</button>
+            <button type="button" class="chip-pill" data-shortcut="clinic">Clinics &amp; care</button>
+          </div>
+        </div>
+
+        <div class="search-section" id="search-live-results-wrap" hidden>
+          <div class="search-section-row">
+            <span class="eyebrow" id="search-live-count">Matching ideas</span>
+            <button type="button" class="text-btn" id="search-apply-btn">Show in Browse</button>
+          </div>
+          <ul class="search-results-list" id="search-results-list"></ul>
+        </div>
+
+        <div class="search-section" id="search-popular-wrap">
+          <span class="eyebrow">Popular searches</span>
+          <div class="popular-search-grid" id="popular-search-grid">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Right-Side Filter Drawer -->
+  <dialog class="drawer-dialog" id="filter-dialog" closedby="any" aria-labelledby="filter-dialog-title">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <div>
+          <h1 class="drawer-title" id="filter-dialog-title">Filters</h1>
+          <p class="drawer-sub" id="filter-dialog-sub">Narrow the ledger across markets, models, and fit.</p>
+        </div>
+        <div class="drawer-head-actions">
+          <button type="button" class="text-btn" id="filter-clear-all-btn">Clear all</button>
+          <button type="button" class="icon-btn" id="filter-close-btn" aria-label="Close filter panel">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="filter-groups-container">
+        <!-- Populated dynamically with live counts -->
+      </div>
+
+      <div class="drawer-foot">
+        <span class="drawer-match-count" id="drawer-match-count">36 matching ideas</span>
+        <button type="button" class="btn btn--black" id="filter-done-btn">Show ideas</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Feedback Dialog -->
+  <dialog class="modal modal--sm" id="feedback-dialog" closedby="any" aria-labelledby="feedback-title">
+    <div class="modal-inner modal-pad">
+      <div class="modal-head">
+        <h1 class="modal-title" id="feedback-title">Send feedback</h1>
+        <button type="button" class="icon-btn" id="feedback-close-btn" aria-label="Close feedback dialog">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="feedback-form" class="feedback-form">
+        <p class="modal-copy">Spot a missing signal, want a niche researched, or have a note on the scoring rubric? Leave a short note below.</p>
+        <label class="field-label" for="feedback-textarea">Your note</label>
+        <textarea id="feedback-textarea" class="field-textarea" rows="4" placeholder="What should the next ledger dispatch investigate?" required autofocus></textarea>
+        <div class="modal-actions">
+          <button type="button" class="btn btn--outline" id="feedback-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn--indigo" id="feedback-submit-btn">Send feedback</button>
+        </div>
+      </form>
+
+      <div class="feedback-confirm" id="feedback-confirm" hidden>
+        <div class="confirm-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="confirm-title">Note logged locally</h2>
+        <p class="modal-copy" id="feedback-confirm-copy">Thanks for weighing in. Your note has been recorded in this browser session (no external network request was sent).</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn--black" id="feedback-done-btn">Done</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Contextual Info / Project / Pro / Build Dialog -->
+  <dialog class="modal modal--md" id="info-dialog" closedby="any" aria-labelledby="info-dialog-title">
+    <div class="modal-inner modal-pad">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow eyebrow--green" id="info-dialog-eyebrow">Workspace</span>
+          <h1 class="modal-title" id="info-dialog-title">Idea Ledger</h1>
+        </div>
+        <button type="button" class="icon-btn" id="info-close-btn" aria-label="Close dialog">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="info-dialog-body" id="info-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Live toast region -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

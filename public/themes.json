@@ -1,5 +1,5 @@
 {
-  "count": 5,
+  "count": 6,
   "categories": [
     "Archive",
     "Directory",
@@ -8,6 +8,25 @@
     "Storefront"
   ],
   "themes": [
+    {
+      "slug": "idea-ledger",
+      "name": "Idea Ledger",
+      "description": "An editorial startup idea directory app shell with warm cream surfaces, serif rankings, inline SVG thumbnails and sparklines, multi-facet filter drawers, expandable briefs, and hash-routed research reports.",
+      "category": "Directory",
+      "tags": [
+        "idea directory",
+        "app shell",
+        "facet filters",
+        "sparklines",
+        "hash routing",
+        "local storage",
+        "no dependencies"
+      ],
+      "preview": "themes/idea-ledger/img/preview.png",
+      "path": "themes/idea-ledger/",
+      "sourceNote": "Original self-contained startup idea directory theme built with plain HTML, CSS, inline SVG artwork, and vanilla JavaScript. All 36 startup ideas, trend series, niches, briefs, and report tables are original placeholder content.",
+      "createdAt": "2026-11-29"
+    },
     {
       "slug": "clay-portfolio",
       "name": "Clay Portfolio",
