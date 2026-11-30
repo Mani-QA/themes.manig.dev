@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peak Broking — Your One-Stop Investment Platform</title>
+  <meta name="description" content="Peak Broking is a self-contained fintech brokerage storefront theme with transparent pricing cards, a live brokerage calculator, interactive product showcases, and accessible dialogs.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a class="brand" href="#top" aria-label="Peak Broking home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+              <rect width="28" height="28" rx="7" fill="#3f5bd9"></rect>
+              <path d="M5.5 19.5L11.5 11.5L15.8 16.2L22.5 8.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M18.5 8.5H22.5V12.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Peak Broking</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="#products">Products</a>
+          <a class="nav-link" href="#pricing">Pricing</a>
+          <a class="nav-link" href="#support">Support</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline-blue btn-header" data-open-login>Login</button>
+        <a class="btn btn-primary btn-header" href="#hero" data-focus-hero>Open Demat Account</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a class="mobile-nav-link" href="#products">Products</a>
+          <a class="mobile-nav-link" href="#pricing">Pricing</a>
+          <a class="mobile-nav-link" href="#support">Support</a>
+        </nav>
+        <div class="mobile-nav-actions">
+          <button type="button" class="btn btn-outline-blue" data-open-login>Login</button>
+          <a class="btn btn-primary" href="#hero" data-focus-hero>Open Demat Account</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="section section-light hero-section" id="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <p class="hero-eyebrow">Fictional Brokerage Showcase</p>
+          <h1 class="hero-heading" id="hero-heading">Your one-stop investment platform</h1>
+          <p class="hero-subheading">
+            Invest in equities, mutual funds, bonds, and derivatives from one streamlined account built for clarity and speed.
+          </p>
+
+          <form class="phone-form" data-phone-form novalidate>
+            <label class="field-label" for="hero-phone">Enter your 10-digit mobile number</label>
+            <div class="phone-input-row">
+              <span class="phone-prefix" aria-hidden="true">+91</span>
+              <input
+                class="phone-input"
+                id="hero-phone"
+                name="mobile"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel-national"
+                maxlength="10"
+                placeholder="9876543210"
+                aria-invalid="false"
+                data-error="hero-phone-feedback"
+                required
+              >
+              <button type="submit" class="btn btn-primary phone-submit">Get Started</button>
+            </div>
+            <p class="form-feedback" id="hero-phone-feedback" data-phone-feedback aria-live="polite"></p>
+          </form>
+
+          <dl class="hero-stats" aria-label="Platform highlights">
+            <div class="hero-stat">
+              <dt class="hero-stat-label">Account opening</dt>
+              <dd class="hero-stat-value tabular">₹0</dd>
+            </div>
+            <div class="hero-stat">
+              <dt class="hero-stat-label">Users</dt>
+              <dd class="hero-stat-value tabular">2.4Cr+</dd>
+            </div>
+            <div class="hero-stat">
+              <dt class="hero-stat-label">AMC first year</dt>
+              <dd class="hero-stat-value tabular">₹0</dd>
+            </div>
+          </dl>
+
+          <p class="hero-footnote">
+            *Placeholder figures invented for the Peak Broking theme demo. Submitting validates locally without leaving the page.
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-stage">
+            <div class="phone-mockup" role="img" aria-label="Mockup of Peak Broking mobile portfolio showing ₹4,82,650.40 balance, upward sparkline chart, and two equity holdings">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-statusbar" aria-hidden="true">
+                <span class="tabular">9:41</span>
+                <span class="status-dots">
+                  <span class="status-bar"></span>
+                  <span class="status-bar status-bar-md"></span>
+                  <span class="status-bar status-bar-lg"></span>
+                </span>
+              </div>
+              <div class="phone-screen">
+                <div class="phone-app-bar">
+                  <span class="phone-app-title">Peak Portfolio</span>
+                  <span class="phone-pill">DEMO</span>
+                </div>
+                <div class="portfolio-balance-box">
+                  <span class="portfolio-caption">Total Portfolio Value</span>
+                  <strong class="portfolio-amount tabular">₹4,82,650.40</strong>
+                  <span class="portfolio-gain tabular">+₹14,280 (+3.05%)</span>
+                </div>
+                <div class="phone-sparkline-wrap">
+                  <svg class="phone-sparkline" viewBox="0 0 240 84" width="240" height="84" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="heroSparkFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#3f5bd9" stop-opacity="0.24"></stop>
+                        <stop offset="100%" stop-color="#3f5bd9" stop-opacity="0.01"></stop>
+                      </linearGradient>
+                    </defs>
+                    <line x1="0" y1="22" x2="240" y2="22" stroke="#e3e8f0" stroke-dasharray="3 3" stroke-width="1"></line>
+                    <line x1="0" y1="54" x2="240" y2="54" stroke="#e3e8f0" stroke-dasharray="3 3" stroke-width="1"></line>
+                    <path d="M6 68 L36 60 L66 64 L98 46 L130 50 L164 32 L198 26 L232 14 L232 80 L6 80 Z" fill="url(#heroSparkFill)"></path>
+                    <path d="M6 68 L36 60 L66 64 L98 46 L130 50 L164 32 L198 26 L232 14" fill="none" stroke="#3f5bd9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <circle cx="232" cy="14" r="4" fill="#3f5bd9" stroke="#ffffff" stroke-width="2"></circle>
+                  </svg>
+                </div>
+                <div class="holding-list">
+                  <div class="holding-row">
+                    <div class="holding-meta">
+                      <span class="holding-ticker">MERIDIAN TECH</span>
+                      <span class="holding-qty tabular">42 shares</span>
+                    </div>
+                    <div class="holding-nums">
+                      <span class="holding-val tabular">₹1,92,400</span>
+                      <span class="holding-chg positive tabular">+4.12%</span>
+                    </div>
+                  </div>
+                  <div class="holding-row">
+                    <div class="holding-meta">
+                      <span class="holding-ticker">SOLARIS GRID</span>
+                      <span class="holding-qty tabular">68 shares</span>
+                    </div>
+                    <div class="holding-nums">
+                      <span class="holding-val tabular">₹1,45,820</span>
+                      <span class="holding-chg positive tabular">+2.38%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="floating-badge">
+              <span class="floating-badge-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 10.5l3.5 3.5 7.5-8"></path>
+                </svg>
+              </span>
+              <div>
+                <strong class="floating-badge-title">Zero commission</strong>
+                <span class="floating-badge-sub">Sample equity delivery tier</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="qr-card">
+            <div class="qr-graphic" aria-hidden="true">
+              <svg viewBox="0 0 76 76" width="76" height="76" fill="none">
+                <rect width="76" height="76" rx="6" fill="#ffffff"></rect>
+                <rect x="6" y="6" width="20" height="20" rx="2" stroke="#2a394e" stroke-width="4"></rect>
+                <rect x="12" y="12" width="8" height="8" fill="#2a394e"></rect>
+                <rect x="50" y="6" width="20" height="20" rx="2" stroke="#2a394e" stroke-width="4"></rect>
+                <rect x="56" y="12" width="8" height="8" fill="#2a394e"></rect>
+                <rect x="6" y="50" width="20" height="20" rx="2" stroke="#2a394e" stroke-width="4"></rect>
+                <rect x="12" y="56" width="8" height="8" fill="#2a394e"></rect>
+                <rect x="33" y="8" width="5" height="5" fill="#2a394e"></rect>
+                <rect x="33" y="18" width="5" height="5" fill="#3f5bd9"></rect>
+                <rect x="41" y="13" width="5" height="5" fill="#2a394e"></rect>
+                <rect x="8" y="33" width="5" height="5" fill="#2a394e"></rect>
+                <rect x="18" y="33" width="5" height="5" fill="#2a394e"></rect>
+                <rect x="28" y="33" width="8" height="8" fill="#3f5bd9"></rect>
+                <rect x="40" y="33" width="5" height="5" fill="#2a394e"></rect>
+                <rect x="50" y="33" width="5" height="5" fill="#2a394e"></rect>
+                <rect x="60" y="33" width="10" height="5" fill="#2a394e"></rect>
+                <rect x="13" y="41" width="10" height="4" fill="#2a394e"></rect>
+                <rect x="33" y="45" width="5" height="10" fill="#2a394e"></rect>
+                <rect x="43" y="45" width="10" height="5" fill="#3f5bd9"></rect>
+                <rect x="58" y="45" width="6" height="6" fill="#2a394e"></rect>
+                <rect x="43" y="56" width="5" height="12" fill="#2a394e"></rect>
+                <rect x="53" y="56" width="15" height="5" fill="#2a394e"></rect>
+                <rect x="58" y="64" width="10" height="5" fill="#3f5bd9"></rect>
+                <rect x="33" y="61" width="5" height="8" fill="#2a394e"></rect>
+              </svg>
+            </div>
+            <div class="qr-copy">
+              <strong class="qr-title">Scan to login from your mobile</strong>
+              <span class="qr-note">Decorative placeholder QR block</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing & Brokerage Calculator -->
+    <section class="section section-white" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="sparkle-heading-wrap">
+            <svg class="sparkle-glyph" viewBox="0 0 24 24" width="24" height="24" fill="#3f5bd9" aria-hidden="true">
+              <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"></path>
+            </svg>
+            <h2 class="section-heading" id="pricing-heading">Transparent pricing. No hidden charges</h2>
+            <svg class="sparkle-glyph" viewBox="0 0 24 24" width="24" height="24" fill="#3f5bd9" aria-hidden="true">
+              <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"></path>
+            </svg>
+          </div>
+          <p class="section-subtitle">
+            Simple, upfront placeholder rates across equity delivery, intraday sessions, and mutual funds.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <p class="pricing-figure tabular">0 ₹</p>
+            <h3 class="pricing-title">Account opening</h3>
+            <p class="pricing-note">Digital paperless onboarding with zero sample opening fee.</p>
+          </article>
+
+          <article class="pricing-card">
+            <p class="pricing-figure tabular">0 ₹</p>
+            <h3 class="pricing-title">Brokerage first 30 days</h3>
+            <p class="pricing-note">Introductory placeholder waiver on eligible starter orders.</p>
+          </article>
+
+          <article class="pricing-card">
+            <p class="pricing-figure tabular">0 ₹</p>
+            <h3 class="pricing-title">Margin interest first 30 days</h3>
+            <p class="pricing-note">Sample zero-interest window on qualifying initial balances.</p>
+          </article>
+
+          <article class="pricing-card">
+            <p class="pricing-figure tabular">0 ₹</p>
+            <h3 class="pricing-title">Mutual fund commission</h3>
+            <p class="pricing-note">Direct-style illustrative tier with zero platform distribution fee.</p>
+          </article>
+        </div>
+
+        <div class="pricing-link-row">
+          <button type="button" class="text-action-btn" id="open-pricing-btn" aria-haspopup="dialog">
+            <span>View pricing</span>
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8h9M8.5 3.5L13 8l-4.5 4.5"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Brokerage Calculator -->
+        <div class="calculator-card" id="calculator" aria-labelledby="calc-heading">
+          <div class="calculator-head">
+            <div>
+              <h3 class="calculator-heading" id="calc-heading">Brokerage calculator</h3>
+              <p class="calculator-sub">
+                Estimate sample brokerage and statutory charges using the placeholder rates listed in the pricing schedule.
+              </p>
+            </div>
+            <span class="calc-rate-pill tabular" id="calc-rate-summary">Delivery: ₹0 brokerage + 0.11% statutory</span>
+          </div>
+
+          <div class="calculator-body">
+            <div class="calculator-controls">
+              <div class="calc-field">
+                <label class="field-label" for="calc-segment">Market segment</label>
+                <select class="select-input" id="calc-segment" name="segment">
+                  <option value="delivery">Equity delivery</option>
+                  <option value="intraday">Intraday</option>
+                  <option value="fno">F&amp;O</option>
+                </select>
+              </div>
+
+              <div class="calc-field">
+                <div class="calc-label-row">
+                  <label class="field-label" for="calc-turnover-number">Order turnover (₹)</label>
+                  <span class="calc-range-hint tabular">₹10,000 – ₹25,00,000</span>
+                </div>
+                <input
+                  class="number-input tabular"
+                  id="calc-turnover-number"
+                  type="number"
+                  min="10000"
+                  max="2500000"
+                  step="5000"
+                  value="100000"
+                  inputmode="numeric"
+                >
+                <input
+                  class="range-input"
+                  id="calc-turnover-range"
+                  type="range"
+                  min="10000"
+                  max="2500000"
+                  step="5000"
+                  value="100000"
+                  aria-label="Order turnover slider in rupees"
+                >
+                <div class="range-ticks tabular" aria-hidden="true">
+                  <span>₹10K</span>
+                  <span>₹5L</span>
+                  <span>₹12.5L</span>
+                  <span>₹25L</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="calculator-results" aria-live="polite">
+              <dl class="calc-output-list">
+                <div class="calc-output-row">
+                  <dt>Turnover</dt>
+                  <dd class="tabular" id="calc-out-turnover">₹1,00,000.00</dd>
+                </div>
+                <div class="calc-output-row">
+                  <dt>Brokerage</dt>
+                  <dd class="tabular" id="calc-out-brokerage">₹0.00</dd>
+                </div>
+                <div class="calc-output-row">
+                  <dt>Statutory &amp; exchange (est.)</dt>
+                  <dd class="tabular" id="calc-out-statutory">₹110.00</dd>
+                </div>
+                <div class="calc-output-row calc-output-total">
+                  <dt>Total charges</dt>
+                  <dd class="tabular" id="calc-out-total">₹110.00</dd>
+                </div>
+                <div class="calc-output-row">
+                  <dt>Breakeven move</dt>
+                  <dd class="tabular" id="calc-out-breakeven">0.11%</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seamless Investing -->
+    <section class="section section-light" id="investing" aria-labelledby="investing-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-heading" id="investing-heading">Seamless investing</h2>
+          <p class="section-subtitle">
+            Switch between investing capabilities to preview how Peak Broking keeps long-term wealth tracking clear on mobile.
+          </p>
+        </div>
+
+        <div class="split-showcase">
+          <div class="showcase-visual">
+            <div class="phone-mockup phone-mockup-fund" id="investing-panel" role="tabpanel" aria-labelledby="inv-tab-zero">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <div class="phone-app-bar">
+                  <span class="phone-app-title" id="investing-phone-kicker">Zero Commission</span>
+                  <span class="phone-pill">DIRECT</span>
+                </div>
+
+                <div class="fund-header">
+                  <p class="fund-name" id="investing-phone-title">Peak Core Index Fund</p>
+                  <div class="fund-metrics">
+                    <strong class="fund-figure tabular" id="investing-phone-figure">₹1,48,920</strong>
+                    <span class="fund-delta tabular" id="investing-phone-delta">+18.4% (1Y)</span>
+                  </div>
+                </div>
+
+                <div class="fund-chart-box">
+                  <svg class="fund-chart-svg" id="investing-chart-svg" viewBox="0 0 260 120" width="260" height="120" role="img" aria-label="Illustrative fund performance line chart">
+                    <defs>
+                      <linearGradient id="fundAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#3f5bd9" stop-opacity="0.22"></stop>
+                        <stop offset="100%" stop-color="#3f5bd9" stop-opacity="0.01"></stop>
+                      </linearGradient>
+                    </defs>
+                    <line x1="8" y1="24" x2="252" y2="24" stroke="#e3e8f0" stroke-dasharray="3 3" stroke-width="1"></line>
+                    <line x1="8" y1="62" x2="252" y2="62" stroke="#e3e8f0" stroke-dasharray="3 3" stroke-width="1"></line>
+                    <line x1="8" y1="98" x2="252" y2="98" stroke="#e3e8f0" stroke-width="1"></line>
+                    <path id="investing-chart-area" d="M10 88 L45 78 L80 82 L115 62 L150 56 L185 40 L220 34 L250 18 L250 104 L10 104 Z" fill="url(#fundAreaGrad)"></path>
+                    <path id="investing-chart-line" d="M10 88 L45 78 L80 82 L115 62 L150 56 L185 40 L220 34 L250 18" fill="none" stroke="#3f5bd9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <circle id="investing-chart-dot" cx="250" cy="18" r="4.5" fill="#3f5bd9" stroke="#ffffff" stroke-width="2"></circle>
+                  </svg>
+                  <div class="chart-axis tabular" id="investing-chart-axis" aria-hidden="true">
+                    <span>Jan</span>
+                    <span>Apr</span>
+                    <span>Aug</span>
+                    <span>Nov</span>
+                  </div>
+                </div>
+
+                <div class="period-chips" role="group" aria-label="Fund chart time period">
+                  <button type="button" class="period-chip" data-period="1M" aria-pressed="false">1M</button>
+                  <button type="button" class="period-chip" data-period="3M" aria-pressed="false">3M</button>
+                  <button type="button" class="period-chip is-active" data-period="1Y" aria-pressed="true">1Y</button>
+                  <button type="button" class="period-chip" data-period="3Y" aria-pressed="false">3Y</button>
+                </div>
+
+                <p class="fund-status-note" id="investing-phone-note">
+                  Direct-plan style tracking with zero sample platform commission.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-list" role="tablist" aria-orientation="vertical" aria-label="Seamless investing features" data-feature-tablist="investing">
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              id="inv-tab-zero"
+              aria-selected="true"
+              tabindex="0"
+              data-feature-key="zero"
+            >
+              <span class="feature-tab-title">Zero commission</span>
+              <span class="feature-tab-desc">
+                Build SIPs and lump-sum positions across sample mutual fund plans with zero platform commission fees.
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              id="inv-tab-advisory"
+              aria-selected="false"
+              tabindex="-1"
+              data-feature-key="advisory"
+            >
+              <span class="feature-tab-title">Portfolio advisory</span>
+              <span class="feature-tab-desc">
+                Review curated asset-mix templates and periodic rebalance reminders calibrated to your risk comfort.
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              id="inv-tab-orders"
+              aria-selected="false"
+              tabindex="-1"
+              data-feature-key="orders"
+            >
+              <span class="feature-tab-title">24/7 orders</span>
+              <span class="feature-tab-desc">
+                Queue after-market buy instructions and recurring SIP schedules any time so orders queue for the next session.
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Built for Traders -->
+    <section class="section section-white" id="traders" aria-labelledby="traders-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-heading" id="traders-heading">Built for traders</h2>
+          <p class="section-subtitle">
+            High-clarity workspace tools built for chart inspection, rapid order tickets, and multi-leg execution flows.
+          </p>
+        </div>
+
+        <div class="split-showcase split-showcase-traders">
+          <div class="feature-list" role="tablist" aria-orientation="vertical" aria-label="Trader platform features" data-feature-tablist="traders">
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              id="trd-tab-charts"
+              aria-selected="true"
+              tabindex="0"
+              data-feature-key="charts"
+            >
+              <span class="feature-tab-title">Swifter charts</span>
+              <span class="feature-tab-desc">
+                Clean candlestick layouts with moving-average overlays, price levels, and instant timeframe toggles.
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              id="trd-tab-fast"
+              aria-selected="false"
+              tabindex="-1"
+              data-feature-key="fast"
+            >
+              <span class="feature-tab-title">Fast order placement</span>
+              <span class="feature-tab-desc">
+                Draft buy or sell tickets straight from the chart strip with preset lot sizes and instant confirmation feedback.
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              id="trd-tab-basket"
+              aria-selected="false"
+              tabindex="-1"
+              data-feature-key="basket"
+            >
+              <span class="feature-tab-title">Basket orders</span>
+              <span class="feature-tab-desc">
+                Group multi-leg index or equity positions into a single reviewable basket before dispatching orders.
+              </span>
+            </button>
+          </div>
+
+          <div class="showcase-visual">
+            <div class="desktop-mockup" id="traders-panel" role="tabpanel" aria-labelledby="trd-tab-charts">
+              <div class="desktop-chrome">
+                <div class="chrome-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="chrome-ticker">
+                  <strong class="ticker-symbol" id="trader-symbol">PEAK50 INDEX</strong>
+                  <span class="ticker-price tabular" id="trader-price">24,680.50</span>
+                  <span class="ticker-change positive tabular" id="trader-change">+0.84%</span>
+                </div>
+                <span class="chrome-mode-badge" id="trader-mode-badge">EMA 20 Active</span>
+              </div>
+
+              <div class="desktop-chart-stage">
+                <svg class="candlestick-svg" viewBox="0 0 460 220" width="460" height="220" role="img" aria-label="Sample candlestick trading chart with moving average overlay">
+                  <!-- Grid lines -->
+                  <line x1="12" y1="32" x2="448" y2="32" stroke="#e3e8f0" stroke-dasharray="3 3" stroke-width="1"></line>
+                  <line x1="12" y1="84" x2="448" y2="84" stroke="#e3e8f0" stroke-dasharray="3 3" stroke-width="1"></line>
+                  <line x1="12" y1="136" x2="448" y2="136" stroke="#e3e8f0" stroke-dasharray="3 3" stroke-width="1"></line>
+                  <line x1="12" y1="184" x2="448" y2="184" stroke="#e3e8f0" stroke-width="1"></line>
+
+                  <!-- Subtle volume bars -->
+                  <g fill="#dbe3f5" opacity="0.65">
+                    <rect x="26" y="166" width="12" height="18" rx="1"></rect>
+                    <rect x="54" y="160" width="12" height="24" rx="1"></rect>
+                    <rect x="82" y="169" width="12" height="15" rx="1"></rect>
+                    <rect x="110" y="156" width="12" height="28" rx="1"></rect>
+                    <rect x="138" y="162" width="12" height="22" rx="1"></rect>
+                    <rect x="166" y="152" width="12" height="32" rx="1"></rect>
+                    <rect x="194" y="164" width="12" height="20" rx="1"></rect>
+                    <rect x="222" y="158" width="12" height="26" rx="1"></rect>
+                    <rect x="250" y="149" width="12" height="35" rx="1"></rect>
+                    <rect x="278" y="160" width="12" height="24" rx="1"></rect>
+                    <rect x="306" y="154" width="12" height="30" rx="1"></rect>
+                    <rect x="334" y="145" width="12" height="39" rx="1"></rect>
+                    <rect x="362" y="157" width="12" height="27" rx="1"></rect>
+                    <rect x="390" y="150" width="12" height="34" rx="1"></rect>
+                    <rect x="418" y="144" width="12" height="40" rx="1"></rect>
+                  </g>
+
+                  <!-- Candlesticks -->
+                  <g stroke-width="2" stroke-linecap="round">
+                    <!-- 1 green -->
+                    <line x1="32" y1="122" x2="32" y2="160" stroke="#15803d"></line>
+                    <rect x="26" y="132" width="12" height="20" rx="1.5" fill="#16a34a"></rect>
+                    <!-- 2 green -->
+                    <line x1="60" y1="106" x2="60" y2="146" stroke="#15803d"></line>
+                    <rect x="54" y="114" width="12" height="22" rx="1.5" fill="#16a34a"></rect>
+                    <!-- 3 red -->
+                    <line x1="88" y1="112" x2="88" y2="148" stroke="#b91c1c"></line>
+                    <rect x="82" y="120" width="12" height="18" rx="1.5" fill="#dc2626"></rect>
+                    <!-- 4 green -->
+                    <line x1="116" y1="96" x2="116" y2="138" stroke="#15803d"></line>
+                    <rect x="110" y="104" width="12" height="24" rx="1.5" fill="#16a34a"></rect>
+                    <!-- 5 red -->
+                    <line x1="144" y1="102" x2="144" y2="134" stroke="#b91c1c"></line>
+                    <rect x="138" y="110" width="12" height="16" rx="1.5" fill="#dc2626"></rect>
+                    <!-- 6 green -->
+                    <line x1="172" y1="80" x2="172" y2="124" stroke="#15803d"></line>
+                    <rect x="166" y="88" width="12" height="26" rx="1.5" fill="#16a34a"></rect>
+                    <!-- 7 green -->
+                    <line x1="200" y1="74" x2="200" y2="108" stroke="#15803d"></line>
+                    <rect x="194" y="82" width="12" height="16" rx="1.5" fill="#16a34a"></rect>
+                    <!-- 8 red -->
+                    <line x1="228" y1="82" x2="228" y2="118" stroke="#b91c1c"></line>
+                    <rect x="222" y="90" width="12" height="20" rx="1.5" fill="#dc2626"></rect>
+                    <!-- 9 green -->
+                    <line x1="256" y1="62" x2="256" y2="104" stroke="#15803d"></line>
+                    <rect x="250" y="70" width="12" height="24" rx="1.5" fill="#16a34a"></rect>
+                    <!-- 10 green -->
+                    <line x1="284" y1="54" x2="284" y2="92" stroke="#15803d"></line>
+                    <rect x="278" y="62" width="12" height="18" rx="1.5" fill="#16a34a"></rect>
+                    <!-- 11 red -->
+                    <line x1="312" y1="60" x2="312" y2="96" stroke="#b91c1c"></line>
+                    <rect x="306" y="68" width="12" height="18" rx="1.5" fill="#dc2626"></rect>
+                    <!-- 12 green -->
+                    <line x1="340" y1="42" x2="340" y2="82" stroke="#15803d"></line>
+                    <rect x="334" y="48" width="12" height="24" rx="1.5" fill="#16a34a"></rect>
+                    <!-- 13 red -->
+                    <line x1="368" y1="48" x2="368" y2="80" stroke="#b91c1c"></line>
+                    <rect x="362" y="54" width="12" height="16" rx="1.5" fill="#dc2626"></rect>
+                    <!-- 14 green -->
+                    <line x1="396" y1="30" x2="396" y2="68" stroke="#15803d"></line>
+                    <rect x="390" y="38" width="12" height="20" rx="1.5" fill="#16a34a"></rect>
+                    <!-- 15 green -->
+                    <line x1="424" y1="22" x2="424" y2="56" stroke="#15803d"></line>
+                    <rect x="418" y="28" width="12" height="18" rx="1.5" fill="#16a34a"></rect>
+                  </g>
+
+                  <!-- Moving average overlay -->
+                  <path
+                    id="trader-ema-line"
+                    d="M32 146 Q102 126 172 104 T312 76 T424 40"
+                    fill="none"
+                    stroke="#3f5bd9"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  ></path>
+                </svg>
+
+                <div class="desktop-status-strip">
+                  <span class="desktop-caption" id="trader-caption">15m candles • Moving average &amp; volume overlay</span>
+                  <div class="order-action-group">
+                    <button type="button" class="btn btn-buy" data-order-action="Buy">Buy</button>
+                    <button type="button" class="btn btn-sell" data-order-action="Sell">Sell</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pick Your Investment -->
+    <section class="section section-light" id="products" aria-labelledby="products-heading">
+      <div class="container">
+        <div class="section-header centered">
+          <h2 class="section-heading" id="products-heading">Pick your investment</h2>
+          <p class="section-subtitle">
+            Explore six asset classes in one unified dashboard. Select any category to view highlights and start onboarding.
+          </p>
+        </div>
+
+        <div class="products-grid">
+          <button type="button" class="product-card" data-product="stocks" aria-haspopup="dialog">
+            <span class="product-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 17l5-5 4 4 7-8"></path>
+                <path d="M15 8h5v5"></path>
+              </svg>
+            </span>
+            <span class="product-title">Stocks</span>
+            <span class="product-desc">Invest in listed equities with clean watchlists and instant holdings summaries.</span>
+            <span class="product-stat tabular">5,200+ sample symbols</span>
+          </button>
+
+          <button type="button" class="product-card" data-product="mutual-funds" aria-haspopup="dialog">
+            <span class="product-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v9h9"></path>
+                <path d="M21 12a9 9 0 1 1-9-9"></path>
+              </svg>
+            </span>
+            <span class="product-title">Mutual funds</span>
+            <span class="product-desc">Start monthly SIPs or lump-sum allocations across diversified fund categories.</span>
+            <span class="product-stat tabular">1,800+ sample schemes</span>
+          </button>
+
+          <button type="button" class="product-card" data-product="ipo" aria-haspopup="dialog">
+            <span class="product-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V5"></path>
+                <path d="M6 11l6-6 6 6"></path>
+                <path d="M5 19h14"></path>
+              </svg>
+            </span>
+            <span class="product-title">IPO</span>
+            <span class="product-desc">Track upcoming public offerings and submit streamlined application bids online.</span>
+            <span class="product-stat tabular">24/7 pre-apply queue</span>
+          </button>
+
+          <button type="button" class="product-card" data-product="fno" aria-haspopup="dialog">
+            <span class="product-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="5" width="6" height="14" rx="1"></rect>
+                <rect x="14" y="9" width="6" height="10" rx="1"></rect>
+                <path d="M7 2v3M17 5v4"></path>
+              </svg>
+            </span>
+            <span class="product-title">F&amp;O</span>
+            <span class="product-desc">Inspect option chains, payoff profiles, and margin estimates in one desk view.</span>
+            <span class="product-stat tabular">Flat ₹20 placeholder</span>
+          </button>
+
+          <button type="button" class="product-card" data-product="bonds" aria-haspopup="dialog">
+            <span class="product-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 9l8-5 8 5"></path>
+                <path d="M6 10v7M12 10v7M18 10v7"></path>
+                <path d="M4 20h16"></path>
+              </svg>
+            </span>
+            <span class="product-title">Bonds</span>
+            <span class="product-desc">Add fixed-income sovereign and corporate bond tranches for steadier cash flow.</span>
+            <span class="product-stat tabular">7.4%–9.2% sample yield</span>
+          </button>
+
+          <button type="button" class="product-card" data-product="us-stocks" aria-haspopup="dialog">
+            <span class="product-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18"></path>
+                <path d="M12 3a14 14 0 0 1 0 18"></path>
+                <path d="M12 3a14 14 0 0 0 0 18"></path>
+              </svg>
+            </span>
+            <span class="product-title">US stocks</span>
+            <span class="product-desc">Diversify internationally with fractional share sizing across global leaders.</span>
+            <span class="product-stat tabular">Fractional from $1</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learn -->
+    <section class="section section-white" id="learn" aria-labelledby="learn-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-heading" id="learn-heading">Learn</h2>
+          <p class="section-subtitle">
+            Concise educational primers written in plain language. Select any guide to read inside the page.
+          </p>
+        </div>
+
+        <div class="learn-grid">
+          <button type="button" class="article-card" data-article="allocation" aria-haspopup="dialog">
+            <span class="article-category">Investing Basics</span>
+            <span class="article-title">How asset allocation smooths long-term portfolio swings</span>
+            <span class="article-meta">
+              <span class="tabular">4 min read</span>
+              <span class="article-cta">Read guide →</span>
+            </span>
+          </button>
+
+          <button type="button" class="article-card" data-article="orders" aria-haspopup="dialog">
+            <span class="article-category">Order Types</span>
+            <span class="article-title">Limit, market, and stop-loss orders explained simply</span>
+            <span class="article-meta">
+              <span class="tabular">5 min read</span>
+              <span class="article-cta">Read guide →</span>
+            </span>
+          </button>
+
+          <button type="button" class="article-card" data-article="costs" aria-haspopup="dialog">
+            <span class="article-category">Cost Awareness</span>
+            <span class="article-title">Understanding brokerage, statutory charges, and breakeven</span>
+            <span class="article-meta">
+              <span class="tabular">3 min read</span>
+              <span class="article-cta">Read guide →</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legacy Stats -->
+    <section class="section section-light legacy-section" id="legacy" aria-labelledby="legacy-heading">
+      <div class="container">
+        <div class="section-header centered">
+          <h2 class="section-heading" id="legacy-heading">Built on lasting scale</h2>
+          <p class="section-subtitle">
+            Illustrative milestone counters celebrating a fictional brokerage footprint across retail investors and partners.
+          </p>
+        </div>
+
+        <div class="legacy-grid">
+          <div class="legacy-card">
+            <p class="legacy-value tabular" data-counter data-target="18" data-decimals="0" data-suffix="+">18+</p>
+            <p class="legacy-label">Years of platform heritage</p>
+          </div>
+          <div class="legacy-card">
+            <p class="legacy-value tabular" data-counter data-target="2.4" data-decimals="1" data-suffix="Cr+">2.4Cr+</p>
+            <p class="legacy-label">Placeholder user accounts</p>
+          </div>
+          <div class="legacy-card">
+            <p class="legacy-value tabular" data-counter data-target="14500" data-decimals="0" data-suffix="+" data-comma="true">14,500+</p>
+            <p class="legacy-label">Authorized partners</p>
+          </div>
+          <div class="legacy-card">
+            <p class="legacy-value tabular" data-counter data-target="3.8" data-decimals="1" data-suffix="Cr+">3.8Cr+</p>
+            <p class="legacy-label">Mobile app downloads</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Band -->
+    <section class="section section-white cta-section" id="open-account" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-content">
+            <h2 class="cta-heading" id="cta-heading">Enjoy ₹0 account opening charges</h2>
+            <p class="cta-sub">
+              Start your illustrative Peak Broking account setup with your 10-digit mobile number in under a minute.
+            </p>
+
+            <form class="phone-form phone-form-on-blue" data-phone-form novalidate>
+              <label class="field-label field-label-light" for="cta-phone">Mobile number</label>
+              <div class="phone-input-row">
+                <span class="phone-prefix" aria-hidden="true">+91</span>
+                <input
+                  class="phone-input"
+                  id="cta-phone"
+                  name="mobile"
+                  type="tel"
+                  inputmode="numeric"
+                  autocomplete="tel-national"
+                  maxlength="10"
+                  placeholder="9876543210"
+                  aria-invalid="false"
+                  data-error="cta-phone-feedback"
+                  required
+                >
+                <button type="submit" class="btn btn-cta-white phone-submit">Get Started</button>
+              </div>
+              <p class="form-feedback form-feedback-on-blue" id="cta-phone-feedback" data-phone-feedback aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="cta-side">
+            <div class="cta-qr-box">
+              <div class="qr-graphic" aria-hidden="true">
+                <svg viewBox="0 0 76 76" width="68" height="68" fill="none">
+                  <rect width="76" height="76" rx="6" fill="#ffffff"></rect>
+                  <rect x="6" y="6" width="20" height="20" rx="2" stroke="#2a394e" stroke-width="4"></rect>
+                  <rect x="12" y="12" width="8" height="8" fill="#2a394e"></rect>
+                  <rect x="50" y="6" width="20" height="20" rx="2" stroke="#2a394e" stroke-width="4"></rect>
+                  <rect x="56" y="12" width="8" height="8" fill="#2a394e"></rect>
+                  <rect x="6" y="50" width="20" height="20" rx="2" stroke="#2a394e" stroke-width="4"></rect>
+                  <rect x="12" y="56" width="8" height="8" fill="#2a394e"></rect>
+                  <rect x="33" y="10" width="6" height="6" fill="#3f5bd9"></rect>
+                  <rect x="33" y="22" width="5" height="5" fill="#2a394e"></rect>
+                  <rect x="42" y="16" width="5" height="5" fill="#2a394e"></rect>
+                  <rect x="10" y="34" width="8" height="5" fill="#2a394e"></rect>
+                  <rect x="24" y="34" width="10" height="6" fill="#3f5bd9"></rect>
+                  <rect x="40" y="34" width="8" height="5" fill="#2a394e"></rect>
+                  <rect x="54" y="34" width="14" height="5" fill="#2a394e"></rect>
+                  <rect x="34" y="46" width="6" height="10" fill="#2a394e"></rect>
+                  <rect x="46" y="46" width="12" height="6" fill="#3f5bd9"></rect>
+                  <rect x="62" y="46" width="6" height="10" fill="#2a394e"></rect>
+                  <rect x="34" y="61" width="10" height="7" fill="#2a394e"></rect>
+                  <rect x="50" y="58" width="18" height="10" fill="#2a394e"></rect>
+                </svg>
+              </div>
+              <span class="cta-qr-caption">Scan mobile QR placeholder</span>
+            </div>
+
+            <div class="store-badges" aria-label="Placeholder app store badges">
+              <div class="store-badge" aria-label="App Store placeholder badge (inert)">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.5-1.7-3.1-1.7-1.3-.1-2.6.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4-.1 0-2.4-.9-2.4-3.5zM14.3 6.2c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.6.6-1.1 1.7-.9 2.6 1 .1 2-.5 2.6-1.2z"></path>
+                </svg>
+                <span class="store-badge-copy">
+                  <small>Download on the</small>
+                  <strong>App Store</strong>
+                </span>
+              </div>
+
+              <div class="store-badge" aria-label="Play Store placeholder badge (inert)">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M5 3.6c-.4.2-.6.6-.6 1.1v14.6c0 .5.2.9.6 1.1l8.6-8.4L5 3.6zm10 9.8l-8.4 8.2 10.6-6.1-2.2-2.1zm0-2.8l2.2-2.1L6.6 2.4 15 10.6zm3.6-.9l-2.3 2.3 2.3 2.3 1.7-1c.8-.5.8-2.1 0-2.6l-1.7-1z"></path>
+                </svg>
+                <span class="store-badge-copy">
+                  <small>Get it on</small>
+                  <strong>Play Store</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="support">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a class="brand brand-footer" href="#top" aria-label="Peak Broking home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                <rect width="28" height="28" rx="7" fill="#3f5bd9"></rect>
+                <path d="M5.5 19.5L11.5 11.5L15.8 16.2L22.5 8.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M18.5 8.5H22.5V12.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span class="brand-name brand-name-light">Peak Broking</span>
+          </a>
+          <p class="footer-about">
+            A clean, self-contained investment storefront theme showcasing transparent pricing, interactive charts, and accessible onboarding forms.
+          </p>
+          <div class="footer-support-block">
+            <p class="footer-support-line tabular">Support Desk: <strong>1800-000-0420</strong> (Placeholder)</p>
+            <p class="footer-support-sub">Mon–Sat, 9:00 AM–6:00 PM • support@peakbroking.example</p>
+          </div>
+        </div>
+
+        <div class="footer-links-grid">
+          <div class="footer-col">
+            <h3 class="footer-col-title">Company</h3>
+            <ul class="footer-list">
+              <li><a href="#hero">About Peak</a></li>
+              <li><a href="#legacy">Platform Scale</a></li>
+              <li><a href="#open-account">Partner Desk</a></li>
+              <li><a href="#support">Contact Support</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-col-title">Products</h3>
+            <ul class="footer-list">
+              <li><a href="#products">Stocks &amp; Equity</a></li>
+              <li><a href="#products">Mutual Funds</a></li>
+              <li><a href="#products">IPO &amp; Bonds</a></li>
+              <li><a href="#traders">F&amp;O Workspace</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-col-title">Calculators</h3>
+            <ul class="footer-list">
+              <li><a href="#calculator">Brokerage Calculator</a></li>
+              <li><a href="#pricing">Charge Schedule</a></li>
+              <li><a href="#investing">Return Preview</a></li>
+              <li><a href="#calculator">Breakeven Estimator</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-col-title">Knowledge</h3>
+            <ul class="footer-list">
+              <li><a href="#learn">Investing Basics</a></li>
+              <li><a href="#learn">Order Types Guide</a></li>
+              <li><a href="#learn">Cost Awareness</a></li>
+              <li><a href="#investing">Mobile Investing</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-middle">
+        <p class="footer-copyright">© Peak Broking Placeholder Theme</p>
+        <div class="social-row" aria-label="Placeholder social icons">
+          <span class="social-circle" role="img" aria-label="Social channel 1 placeholder">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+            </svg>
+          </span>
+          <span class="social-circle" role="img" aria-label="Social channel 2 placeholder">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 12h12M12 6v12"></path>
+            </svg>
+          </span>
+          <span class="social-circle" role="img" aria-label="Social channel 3 placeholder">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="10,8 17,12 10,16"></polygon>
+            </svg>
+          </span>
+          <span class="social-circle" role="img" aria-label="Social channel 4 placeholder">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <p>
+          <strong>Placeholder Notice:</strong> Peak Broking is an original fictional placeholder theme built strictly for demonstration and reuse. All statistics, user counts, brokerage rates, statutory charge percentages, yields, phone numbers, and sample portfolio holdings are invented placeholders and do not represent any real financial institution or offer.
+        </p>
+        <p>
+          Investments in securities markets are subject to market risks. Read all related offer and disclosure documents carefully before investing.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dialog 1: Pricing Charges Table -->
+  <dialog class="modal-dialog" id="pricing-dialog" closedby="any" aria-labelledby="pricing-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p class="dialog-eyebrow">Placeholder Schedule</p>
+        <h1 class="dialog-title" id="pricing-dialog-title">Charges &amp; Brokerage Table</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Close pricing dialog" autofocus>
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-intro">
+        These invented placeholder rates power the live brokerage calculator on this page.
+      </p>
+      <div class="table-scroll">
+        <table class="charges-table">
+          <thead>
+            <tr>
+              <th scope="col">Segment</th>
+              <th scope="col">Brokerage</th>
+              <th scope="col">Statutory &amp; Exchange (Est.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Equity delivery</td>
+              <td class="tabular">₹0 (0%)</td>
+              <td class="tabular">0.11% of turnover</td>
+            </tr>
+            <tr>
+              <td>Intraday</td>
+              <td class="tabular">0.03% or ₹20 max</td>
+              <td class="tabular">0.035% of turnover</td>
+            </tr>
+            <tr>
+              <td>F&amp;O</td>
+              <td class="tabular">Flat ₹20 / order</td>
+              <td class="tabular">0.065% of turnover</td>
+            </tr>
+            <tr>
+              <td>Account opening &amp; Year 1 AMC</td>
+              <td class="tabular">₹0</td>
+              <td class="tabular">Placeholder waiver</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="dialog-footnote">
+        Figures above are fictional sample values for demonstration only.
+      </p>
+    </div>
+  </dialog>
+
+  <!-- Dialog 2: Product Detail -->
+  <dialog class="modal-dialog" id="product-dialog" closedby="any" aria-labelledby="product-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p class="dialog-eyebrow tabular" id="product-dialog-stat">5,200+ sample symbols</p>
+        <h1 class="dialog-title" id="product-dialog-title">Stocks</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Close product details dialog" autofocus>
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-intro" id="product-dialog-summary"></p>
+      <ul class="dialog-bullets" id="product-dialog-bullets"></ul>
+
+      <div class="dialog-form-box">
+        <form class="phone-form" data-phone-form novalidate>
+          <label class="field-label" for="product-dialog-phone">Start with your 10-digit mobile number</label>
+          <div class="phone-input-row">
+            <span class="phone-prefix" aria-hidden="true">+91</span>
+            <input
+              class="phone-input"
+              id="product-dialog-phone"
+              name="mobile"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel-national"
+              maxlength="10"
+              placeholder="9876543210"
+              aria-invalid="false"
+              data-error="product-dialog-feedback"
+              required
+            >
+            <button type="submit" class="btn btn-primary phone-submit">Get Started</button>
+          </div>
+          <p class="form-feedback" id="product-dialog-feedback" data-phone-feedback aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog 3: Article Reading -->
+  <dialog class="modal-dialog" id="article-dialog" closedby="any" aria-labelledby="article-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p class="dialog-eyebrow" id="article-dialog-meta">Investing Basics • 4 min read</p>
+        <h1 class="dialog-title" id="article-dialog-title">Article title</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Close reading dialog" autofocus>
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div class="article-body-copy" id="article-dialog-body"></div>
+      <p class="dialog-footnote">
+        Educational placeholder content for the Peak Broking theme. Not financial advice.
+      </p>
+    </div>
+  </dialog>
+
+  <!-- Dialog 4: Client Login -->
+  <dialog class="modal-dialog modal-dialog-sm" id="login-dialog" closedby="any" aria-labelledby="login-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p class="dialog-eyebrow">Peak Broking Account</p>
+        <h1 class="dialog-title" id="login-dialog-title">Client Login</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Close login dialog" autofocus>
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-intro">
+        Enter a 10-digit placeholder mobile number to preview the in-page sign-in validation state.
+      </p>
+      <form class="phone-form" data-phone-form data-form-context="login" novalidate>
+        <label class="field-label" for="login-dialog-phone">Registered mobile number</label>
+        <div class="phone-input-row">
+          <span class="phone-prefix" aria-hidden="true">+91</span>
+          <input
+            class="phone-input"
+            id="login-dialog-phone"
+            name="mobile"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="tel-national"
+            maxlength="10"
+            placeholder="9876543210"
+            aria-invalid="false"
+            data-error="login-dialog-feedback"
+            required
+          >
+          <button type="submit" class="btn btn-primary phone-submit">Continue</button>
+        </div>
+        <p class="form-feedback" id="login-dialog-feedback" data-phone-feedback aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

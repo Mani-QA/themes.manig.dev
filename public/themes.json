@@ -1,5 +1,5 @@
 {
-  "count": 8,
+  "count": 9,
   "categories": [
     "Archive",
     "Directory",
@@ -8,6 +8,25 @@
     "Storefront"
   ],
   "themes": [
+    {
+      "slug": "peak-broking",
+      "name": "Peak Broking",
+      "description": "A self-contained retail brokerage storefront theme featuring validated mobile onboarding forms, transparent zero-fee pricing cards, a live brokerage calculator, interactive CSS/SVG phone and trading desk mockups, accessible native modal dialogs, and scroll-triggered counters.",
+      "category": "Storefront",
+      "tags": [
+        "storefront",
+        "brokerage",
+        "fintech",
+        "calculator",
+        "interactive tabs",
+        "native dialog",
+        "no dependencies"
+      ],
+      "preview": "themes/peak-broking/img/preview.png",
+      "path": "themes/peak-broking/",
+      "sourceNote": "Original self-contained retail brokerage storefront theme built with plain HTML, CSS, inline SVG artwork, and vanilla JavaScript. All brand names, rates, portfolio balances, yields, articles, and user counts are original fictional placeholder content.",
+      "createdAt": "2026-11-30"
+    },
     {
       "slug": "block-shelf",
       "name": "Block Shelf",
