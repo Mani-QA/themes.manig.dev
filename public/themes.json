@@ -1,5 +1,5 @@
 {
-  "count": 10,
+  "count": 11,
   "categories": [
     "Archive",
     "Directory",
@@ -26,6 +26,25 @@
       "preview": "themes/concept-atlas/img/preview.png",
       "path": "themes/concept-atlas/",
       "sourceNote": "Original self-contained interactive documentation theme built with plain HTML, CSS, inline SVG diagrams, and vanilla JavaScript. All brand details, track names, module titles, 36 lessons, scenes, telemetry stats, and playground replies are original invented placeholder content.",
+      "createdAt": "2026-11-30"
+    },
+    {
+      "slug": "island-reviews",
+      "name": "Island Reviews",
+      "description": "A self-contained local business directory and community review theme with 24 original island listings, pill search, category tiles, city-driven top-rated rankings, inline SVG scenes, and accessible review dialogs.",
+      "category": "Directory",
+      "tags": [
+        "directory",
+        "local reviews",
+        "business listings",
+        "star ratings",
+        "category filter",
+        "native dialog",
+        "no dependencies"
+      ],
+      "preview": "themes/island-reviews/img/preview.png",
+      "path": "themes/island-reviews/",
+      "sourceNote": "Original self-contained local business directory theme built with plain HTML, CSS, inline SVG artwork, and vanilla JavaScript. All 24 businesses, ratings, review counts, and community reviews are original invented placeholder content.",
       "createdAt": "2026-11-30"
     },
     {

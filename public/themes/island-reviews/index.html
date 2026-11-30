@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Island Reviews — Local Business Directory &amp; Community Ratings</title>
+  <meta name="description" content="Discover the best local restaurants, hotels, cafés, professionals, and services across island cities with community ratings and reviews.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a class="brand" href="#top" id="brand-home-link" aria-label="Island Reviews home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" focusable="false">
+              <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/>
+            </svg>
+          </span>
+          <span class="brand-text">Island <span class="brand-accent">Reviews</span></span>
+        </a>
+
+        <form class="header-search" id="header-search-form" role="search" aria-label="Quick directory search">
+          <label class="sr-only" for="header-search-input">Search businesses, categories, or cities</label>
+          <span class="input-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+          </span>
+          <input
+            id="header-search-input"
+            class="header-search-input"
+            type="search"
+            placeholder="Search places…"
+            autocomplete="off"
+          >
+        </form>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="#top-rated">Top rated</a>
+        <a class="nav-link" href="#categories">Categories</a>
+        <a class="nav-link" href="#best-of">Best of</a>
+        <a class="nav-link" href="#newly-added">New</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-dark btn-header" id="header-write-review-btn">Write a review</button>
+        <button type="button" class="btn btn-outline btn-header" id="header-signin-btn">Sign in</button>
+        <button type="button" class="btn btn-primary btn-header" id="header-signup-btn">Sign up</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <p class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>Local Directory · Community Reviews Across 6 Cities</span>
+        </p>
+
+        <h1 id="hero-heading" class="hero-title">
+          Discover the <span class="accent-word">best</span> local places across the island
+        </h1>
+
+        <p class="hero-subtitle">
+          Honest ratings, verified-style local guides, and firsthand community reviews for restaurants, stays, cafés, and trusted professionals.
+        </p>
+
+        <form class="hero-search" id="hero-search-form" role="search" aria-label="Search local businesses">
+          <div class="hero-search-field hero-search-field--query">
+            <label class="sr-only" for="hero-query-input">What are you looking for?</label>
+            <span class="field-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+            </span>
+            <input
+              id="hero-query-input"
+              class="hero-input"
+              type="search"
+              placeholder="Restaurants, doctors, cafés, spas…"
+              autocomplete="off"
+            >
+          </div>
+
+          <span class="hero-search-divider" aria-hidden="true"></span>
+
+          <div class="hero-search-field hero-search-field--city">
+            <label class="sr-only" for="hero-city-input">City</label>
+            <span class="field-icon field-icon--pin" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/>
+                <circle cx="12" cy="10" r="2.2"/>
+              </svg>
+            </span>
+            <input
+              id="hero-city-input"
+              class="hero-input"
+              type="text"
+              list="hero-city-options"
+              placeholder="All cities (e.g. Colombo)"
+              autocomplete="off"
+            >
+            <datalist id="hero-city-options">
+              <option value="Colombo"></option>
+              <option value="Kandy"></option>
+              <option value="Galle"></option>
+              <option value="Negombo"></option>
+              <option value="Nuwara Eliya"></option>
+              <option value="Ella"></option>
+            </datalist>
+          </div>
+
+          <button type="submit" class="btn btn-primary hero-search-submit">Search</button>
+        </form>
+
+        <ul class="hero-stats" id="hero-stats" aria-label="Directory summary">
+          <li class="hero-stat"><strong class="tabular" id="stat-businesses">24</strong> local listings</li>
+          <li class="hero-stat-sep" aria-hidden="true">·</li>
+          <li class="hero-stat"><strong class="tabular" id="stat-reviews">0</strong> community reviews</li>
+          <li class="hero-stat-sep" aria-hidden="true">·</li>
+          <li class="hero-stat"><strong class="tabular" id="stat-categories">10</strong> categories</li>
+          <li class="hero-stat-sep" aria-hidden="true">·</li>
+          <li class="hero-stat"><strong class="tabular" id="stat-cities">6</strong> island cities</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="professionals" aria-labelledby="professionals-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="professionals-heading" class="section-title">Find trusted professionals</h2>
+            <p class="section-lead">Jump straight to community-rated clinics, chambers, and tuition specialists.</p>
+          </div>
+        </div>
+
+        <div class="pro-grid">
+          <button type="button" class="pro-card" data-pro-category="Health & Medical">
+            <span class="pro-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M4.5 4.5v5a5 5 0 0 0 10 0v-5"/>
+                <path d="M7.5 4.5h-3M14.5 4.5h-3"/>
+                <path d="M9.5 14.5v2a4.5 4.5 0 0 0 9 0v-3"/>
+                <circle cx="18.5" cy="11.5" r="2"/>
+              </svg>
+            </span>
+            <span class="pro-body">
+              <span class="pro-title">Doctors</span>
+              <span class="pro-desc">Family clinics, dental care, and wellness specialists</span>
+            </span>
+            <span class="pro-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </span>
+          </button>
+
+          <button type="button" class="pro-card" data-pro-category="Services">
+            <span class="pro-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M12 3v18"/>
+                <path d="M5 7h14"/>
+                <path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/>
+                <path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/>
+                <path d="M8 21h8"/>
+              </svg>
+            </span>
+            <span class="pro-body">
+              <span class="pro-title">Lawyers</span>
+              <span class="pro-desc">Notaries, property counsel, and local service advisors</span>
+            </span>
+            <span class="pro-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </span>
+          </button>
+
+          <button type="button" class="pro-card" data-pro-category="Education">
+            <span class="pro-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M2.5 9.5L12 5l9.5 4.5L12 14 2.5 9.5z"/>
+                <path d="M6 11.5v5.2c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-5.2"/>
+                <path d="M21.5 9.5v6"/>
+              </svg>
+            </span>
+            <span class="pro-body">
+              <span class="pro-title">Tutors &amp; tuition</span>
+              <span class="pro-desc">Exam coaching, languages, music, and studio classes</span>
+            </span>
+            <span class="pro-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="categories-heading" class="section-title">Browse categories</h2>
+            <p class="section-lead">Explore all 10 directory categories and filter listings with a single click.</p>
+          </div>
+        </div>
+
+        <div class="category-grid" id="category-grid" role="group" aria-label="Business categories"></div>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="top-rated" aria-labelledby="listings-heading">
+      <div class="container">
+        <div class="listings-header">
+          <div>
+            <h2 id="listings-heading" class="section-title">Top-rated in Colombo</h2>
+            <p class="section-lead" id="listings-subtitle">Community favorites ranked by verified-style ratings and reviews.</p>
+          </div>
+
+          <div class="listings-controls">
+            <div class="control-group">
+              <label class="control-label" for="city-select">City</label>
+              <select id="city-select" class="select-control">
+                <option value="Colombo">Colombo</option>
+                <option value="Kandy">Kandy</option>
+                <option value="Galle">Galle</option>
+                <option value="Negombo">Negombo</option>
+                <option value="Nuwara Eliya">Nuwara Eliya</option>
+                <option value="Ella">Ella</option>
+                <option value="All">All cities</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="sort-select">Sort by</label>
+              <select id="sort-select" class="select-control">
+                <option value="rating">Highest rated</option>
+                <option value="reviews">Most reviewed</option>
+                <option value="newest">Newest</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filter-bar">
+          <p class="results-summary" id="results-summary" aria-live="polite"></p>
+          <div class="active-filters" id="active-filters"></div>
+          <button type="button" class="btn btn-outline btn-sm" id="clear-filters-btn" hidden>Clear filters</button>
+        </div>
+
+        <div class="listings-grid" id="listings-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="empty-title">No matching places found</p>
+          <p class="empty-text">Try broadening your search keywords or switching to all cities.</p>
+          <button type="button" class="btn btn-outline" id="empty-reset-btn">Reset all filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="best-of" aria-labelledby="best-of-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="best-of-heading" class="section-title">Best-of lists</h2>
+            <p class="section-lead">Curated category and city pairings updated automatically from the directory.</p>
+          </div>
+        </div>
+
+        <div class="best-of-grid" id="best-of-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" id="newly-added" aria-labelledby="newly-added-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="newly-added-heading" class="section-title">Newly added</h2>
+            <p class="section-lead">The 8 most recent additions to Island Reviews. Select any listing to read or post a review.</p>
+          </div>
+        </div>
+
+        <ol class="newly-added-list" id="newly-added-list"></ol>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-head section-head--centered">
+          <h2 id="how-heading" class="section-title">How Island Reviews works</h2>
+          <p class="section-lead">Three simple steps to discover dependable places and share your experience.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-number tabular" aria-hidden="true">01</span>
+            <h3 class="step-title">Find</h3>
+            <p class="step-desc">Search by city, category, or specialty to compare ratings, price tiers, and neighborhood tags side by side.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number tabular" aria-hidden="true">02</span>
+            <h3 class="step-title">Review</h3>
+            <p class="step-desc">Rate a business from one to five stars and leave a concise note covering service, atmosphere, and value.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number tabular" aria-hidden="true">03</span>
+            <h3 class="step-title">Trust</h3>
+            <p class="step-desc">Read star breakdowns and recent local notes so you know what to expect before booking or visiting.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand" href="#top" aria-label="Back to top of Island Reviews">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/>
+              </svg>
+            </span>
+            <span class="brand-text">Island <span class="brand-accent">Reviews</span></span>
+          </a>
+          <p class="footer-tagline">An independent-style local directory connecting island neighbors with standout food, stays, and everyday services.</p>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="#top-rated">Top-rated listings</a></li>
+            <li><a href="#professionals">Trusted professionals</a></li>
+            <li><a href="#categories">Browse categories</a></li>
+            <li><a href="#best-of">Best-of lists</a></li>
+            <li><a href="#newly-added">Newly added</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Cities</h2>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-filter-btn" data-footer-city="Colombo">Colombo</button></li>
+            <li><button type="button" class="footer-filter-btn" data-footer-city="Kandy">Kandy</button></li>
+            <li><button type="button" class="footer-filter-btn" data-footer-city="Galle">Galle</button></li>
+            <li><button type="button" class="footer-filter-btn" data-footer-city="Negombo">Negombo</button></li>
+            <li><button type="button" class="footer-filter-btn" data-footer-city="Nuwara Eliya">Nuwara Eliya</button></li>
+            <li><button type="button" class="footer-filter-btn" data-footer-city="Ella">Ella</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Community</h2>
+          <ul class="footer-links">
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><button type="button" class="footer-filter-btn" id="footer-write-review-btn">Write a review</button></li>
+            <li><button type="button" class="footer-filter-btn" id="footer-signin-btn">Sign in</button></li>
+            <li><button type="button" class="footer-filter-btn" id="footer-signup-btn">Create an account</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-disclaimer">
+          Placeholder theme notice: Island Reviews is a self-contained static directory theme. All 24 businesses, star scores, review counts, and community comments are original invented placeholder data with no live accounts or external services.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Listing Detail Dialog -->
+  <dialog id="listing-dialog" class="modal-dialog modal-dialog--wide" closedby="any" aria-labelledby="detail-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow" id="detail-eyebrow"></p>
+          <h1 id="detail-title" class="dialog-title">Listing details</h1>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-dialog="listing-dialog" aria-label="Close listing details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="detail-scene" id="detail-scene" aria-hidden="true"></div>
+
+        <div class="detail-meta-row" id="detail-meta-row"></div>
+        <p class="detail-summary" id="detail-summary"></p>
+
+        <section class="rating-overview" aria-label="Rating summary">
+          <div class="rating-score-box">
+            <span class="rating-big tabular" id="detail-rating-number">0.0</span>
+            <div class="rating-stars-wrap" id="detail-rating-stars"></div>
+            <span class="rating-count-text tabular" id="detail-review-count">0 reviews</span>
+          </div>
+          <div class="rating-bars" id="detail-rating-bars" aria-label="Star rating distribution"></div>
+        </section>
+
+        <section class="detail-reviews" aria-labelledby="detail-reviews-heading">
+          <h2 id="detail-reviews-heading" class="dialog-section-title">Community reviews</h2>
+          <ul class="review-list" id="detail-review-list"></ul>
+        </section>
+
+        <section class="detail-review-form-wrap" aria-labelledby="detail-write-heading">
+          <h2 id="detail-write-heading" class="dialog-section-title">Write a review</h2>
+          <form id="detail-review-form" class="review-form" novalidate>
+            <div class="form-row">
+              <label class="form-label" for="detail-reviewer-name">Your first name</label>
+              <input id="detail-reviewer-name" class="text-input" type="text" maxlength="40" placeholder="e.g. Nimal" required>
+            </div>
+
+            <fieldset class="star-picker-fieldset">
+              <legend class="form-label">Your rating</legend>
+              <div class="star-picker" data-star-picker="detail">
+                <input class="sr-only star-radio" type="radio" name="detail-rating" id="detail-star-1" value="1">
+                <label class="star-label" for="detail-star-1" aria-label="1 star">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+                </label>
+                <input class="sr-only star-radio" type="radio" name="detail-rating" id="detail-star-2" value="2">
+                <label class="star-label" for="detail-star-2" aria-label="2 stars">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+                </label>
+                <input class="sr-only star-radio" type="radio" name="detail-rating" id="detail-star-3" value="3">
+                <label class="star-label" for="detail-star-3" aria-label="3 stars">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+                </label>
+                <input class="sr-only star-radio" type="radio" name="detail-rating" id="detail-star-4" value="4">
+                <label class="star-label" for="detail-star-4" aria-label="4 stars">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+                </label>
+                <input class="sr-only star-radio" type="radio" name="detail-rating" id="detail-star-5" value="5" checked>
+                <label class="star-label" for="detail-star-5" aria-label="5 stars">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+                </label>
+                <span class="star-picker-readout tabular" id="detail-star-readout">5 / 5 stars</span>
+              </div>
+            </fieldset>
+
+            <div class="form-row">
+              <label class="form-label" for="detail-review-text">Your review</label>
+              <textarea id="detail-review-text" class="textarea-input" rows="3" maxlength="320" placeholder="Share what stood out during your visit…" required></textarea>
+            </div>
+
+            <p class="form-feedback" id="detail-review-feedback" role="status" aria-live="polite"></p>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Post review</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Global Write a Review Dialog -->
+  <dialog id="write-review-dialog" class="modal-dialog" closedby="any" aria-labelledby="write-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Community contribution</p>
+          <h1 id="write-dialog-title" class="dialog-title">Write a review</h1>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-dialog="write-review-dialog" aria-label="Close write a review dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <form id="global-review-form" class="review-form" novalidate>
+          <div class="form-row">
+            <label class="form-label" for="global-review-business">Choose a business</label>
+            <select id="global-review-business" class="select-control select-control--full" required autofocus></select>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="global-reviewer-name">Your first name</label>
+            <input id="global-reviewer-name" class="text-input" type="text" maxlength="40" placeholder="e.g. Kavindi" required>
+          </div>
+
+          <fieldset class="star-picker-fieldset">
+            <legend class="form-label">Your rating</legend>
+            <div class="star-picker" data-star-picker="global">
+              <input class="sr-only star-radio" type="radio" name="global-rating" id="global-star-1" value="1">
+              <label class="star-label" for="global-star-1" aria-label="1 star">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+              </label>
+              <input class="sr-only star-radio" type="radio" name="global-rating" id="global-star-2" value="2">
+              <label class="star-label" for="global-star-2" aria-label="2 stars">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+              </label>
+              <input class="sr-only star-radio" type="radio" name="global-rating" id="global-star-3" value="3">
+              <label class="star-label" for="global-star-3" aria-label="3 stars">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+              </label>
+              <input class="sr-only star-radio" type="radio" name="global-rating" id="global-star-4" value="4">
+              <label class="star-label" for="global-star-4" aria-label="4 stars">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+              </label>
+              <input class="sr-only star-radio" type="radio" name="global-rating" id="global-star-5" value="5" checked>
+              <label class="star-label" for="global-star-5" aria-label="5 stars">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>
+              </label>
+              <span class="star-picker-readout tabular" id="global-star-readout">5 / 5 stars</span>
+            </div>
+          </fieldset>
+
+          <div class="form-row">
+            <label class="form-label" for="global-review-text">Your review</label>
+            <textarea id="global-review-text" class="textarea-input" rows="4" maxlength="320" placeholder="Tell neighbors about the service, quality, or atmosphere…" required></textarea>
+          </div>
+
+          <p class="form-feedback" id="global-review-feedback" role="status" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-dialog="write-review-dialog">Cancel</button>
+            <button type="submit" class="btn btn-primary">Post review</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Placeholder Auth Dialog (Sign in / Sign up) -->
+  <dialog id="auth-dialog" class="modal-dialog modal-dialog--compact" closedby="any" aria-labelledby="auth-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Placeholder theme preview</p>
+          <h1 id="auth-dialog-title" class="dialog-title">Sign in</h1>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-dialog="auth-dialog" aria-label="Close account dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <p class="auth-notice">
+          This is a self-contained placeholder theme. No real authentication takes place, nothing is transmitted, and submitting stays on this page.
+        </p>
+
+        <form id="auth-form" class="review-form" novalidate>
+          <div class="form-row" id="auth-name-row" hidden>
+            <label class="form-label" for="auth-name-input">Full name</label>
+            <input id="auth-name-input" class="text-input" type="text" autocomplete="off" placeholder="e.g. Dilshan Perera">
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="auth-email-input">Email address</label>
+            <input id="auth-email-input" class="text-input" type="email" autocomplete="off" placeholder="you@example.com" required autofocus>
+          </div>
+
+          <p class="form-feedback" id="auth-feedback" role="status" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-close-dialog="auth-dialog">Close</button>
+            <button type="submit" class="btn btn-primary" id="auth-submit-btn">Continue</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
