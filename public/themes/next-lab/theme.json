@@ -1,0 +1,20 @@
+{
+  "slug": "next-lab",
+  "name": "Next Lab",
+  "description": "A serene editorial research studio and portfolio theme with a pastel sky hero, masonry serif-and-sans article cards, tall gradient project showcases, hash-routed views, and a persistent dark mode toggle.",
+  "category": "Portfolio",
+  "tags": [
+    "portfolio",
+    "research lab",
+    "editorial",
+    "serif",
+    "masonry",
+    "hash routing",
+    "dark mode",
+    "no dependencies"
+  ],
+  "preview": "img/preview.png",
+  "path": "themes/next-lab/",
+  "sourceNote": "Original self-contained research studio and portfolio theme built with plain HTML, CSS gradients, inline SVG artwork, and vanilla JavaScript. All projects, articles, ideas, and team members are invented placeholder content.",
+  "createdAt": "2026-11-30"
+}
