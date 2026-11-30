@@ -46,12 +46,19 @@
   function buildLesson(cfg) {
     const baseTokens = cfg.baseTokens || 140;
     const baseLatency = cfg.baseLatency || 48;
-    const stepTokens = [
+    const stepInputTokens = [
       baseTokens,
-      Math.round(baseTokens * 2.1),
-      Math.round(baseTokens * 3.4),
-      Math.round(baseTokens * 4.6),
-      Math.round(baseTokens * 5.2)
+      Math.round(baseTokens * 1.9),
+      Math.round(baseTokens * 3.1),
+      Math.round(baseTokens * 4.2),
+      Math.round(baseTokens * 4.8)
+    ];
+    const stepOutputTokens = [
+      0,
+      Math.round(baseTokens * 0.25),
+      Math.round(baseTokens * 0.65),
+      Math.round(baseTokens * 1.1),
+      Math.round(baseTokens * 1.85)
     ];
     const stepLatency = [
       baseLatency,
@@ -83,14 +90,20 @@
       level: cfg.level,
       outcomes: cfg.outcomes,
       scenes: cfg.scenes.map(function (s, idx) {
+        const inputTokens = s.inputTokens != null ? s.inputTokens : stepInputTokens[idx];
+        const outputTokens = s.outputTokens != null ? s.outputTokens : stepOutputTokens[idx];
+        const costValue = (inputTokens * 0.000002) + (outputTokens * 0.000014);
         return {
           label: s.label || defaultLabels[idx],
           heading: s.heading,
           explanation: s.explanation,
           keyIdea: s.keyIdea,
           diagramVariant: s.diagramVariant || variants[idx],
-          tokens: s.tokens != null ? s.tokens : stepTokens[idx],
+          inputTokens: inputTokens,
+          outputTokens: outputTokens,
+          tokens: s.tokens != null ? s.tokens : inputTokens,
           latency: s.latency != null ? s.latency : stepLatency[idx],
+          cost: s.cost || ("$" + costValue.toFixed(3)),
           caption: s.caption || s.keyIdea
         };
       })
@@ -104,11 +117,13 @@
     {
       id: "models-and-agents",
       title: "Models & Agents",
+      description: "Core mechanics of token processing, multi-step agent loops, external tool calls, and working memory.",
       modules: [
         {
           id: "model-basics",
           code: "M01",
           title: "Model Basics",
+          description: "How prompts become tokens, flow through attention layers, and decode into streamed text.",
           lessons: [
             buildLesson({
               id: "tokens-and-context",
@@ -272,6 +287,7 @@
           id: "agent-loops",
           code: "M02",
           title: "Agent Loops",
+          description: "How agents iterate through plans, enforce step budgets, and hand off multi-step work.",
           lessons: [
             buildLesson({
               id: "plan-act-observe",
@@ -435,6 +451,7 @@
           id: "tool-use",
           code: "M03",
           title: "Tool Use",
+          description: "How structured schemas, argument validation, and parallel calls connect models to external actions.",
           lessons: [
             buildLesson({
               id: "structured-schemas",
@@ -598,6 +615,7 @@
           id: "memory",
           code: "M04",
           title: "Memory",
+          description: "How scratchpads, grounded retrieval, and rolling summaries carry state across long tasks.",
           lessons: [
             buildLesson({
               id: "working-state",
@@ -762,11 +780,13 @@
     {
       id: "cloud-platform",
       title: "Cloud Platform",
+      description: "Serving infrastructure, caching layers, document pipelines, and edge gateways for production AI.",
       modules: [
         {
           id: "compute",
           code: "M05",
           title: "Compute",
+          description: "How inference queues, dynamic batching, and warm worker pools keep latency predictable.",
           lessons: [
             buildLesson({
               id: "inference-workers",
@@ -930,6 +950,7 @@
           id: "storage",
           code: "M06",
           title: "Storage",
+          description: "How versioned artifacts, prompt prefix caches, and session checkpoints speed up repeated runs.",
           lessons: [
             buildLesson({
               id: "artifact-buckets",
@@ -1093,6 +1114,7 @@
           id: "data",
           code: "M07",
           title: "Data",
+          description: "How document chunking, index freshness, and golden datasets maintain grounded accuracy.",
           lessons: [
             buildLesson({
               id: "ingestion-pipelines",
@@ -1256,6 +1278,7 @@
           id: "networking",
           code: "M08",
           title: "Networking",
+          description: "How streaming edge gateways and tenant quotas protect throughput under bursty traffic.",
           lessons: [
             buildLesson({
               id: "streaming-gateways",
@@ -1368,11 +1391,13 @@
     {
       id: "operations",
       title: "Operations",
+      description: "Live telemetry, automated anomaly detection, and resilient fallback paths for running systems.",
       modules: [
         {
           id: "observe",
           code: "M09",
           title: "Observe",
+          description: "How trace spans, tail-latency budgets, and token attribution expose where time and spend go.",
           lessons: [
             buildLesson({
               id: "trace-spans",
@@ -1536,6 +1561,7 @@
           id: "detect",
           code: "M10",
           title: "Detect",
+          description: "How quality alerts and latency anomaly monitors catch silent regressions early.",
           lessons: [
             buildLesson({
               id: "quality-regression",
@@ -1647,6 +1673,7 @@
           id: "heal",
           code: "M11",
           title: "Heal",
+          description: "How fallback model routing and tool circuit breakers preserve service during partial outages.",
           lessons: [
             buildLesson({
               id: "fallback-routing",
@@ -1759,11 +1786,13 @@
     {
       id: "delivery",
       title: "Delivery",
+      description: "Versioned prompts, automated evaluations, and progressive rollouts that keep releases safe.",
       modules: [
         {
           id: "pipelines",
           code: "M12",
           title: "Pipelines",
+          description: "How prompt versioning, pre-merge evals, and deterministic replay verify changes before ship.",
           lessons: [
             buildLesson({
               id: "prompt-versioning",
@@ -1927,6 +1956,7 @@
           id: "releases",
           code: "M13",
           title: "Releases",
+          description: "How canary traffic splits, runtime flags, and instant rollbacks control production exposure.",
           lessons: [
             buildLesson({
               id: "canary-rollouts",
@@ -2205,11 +2235,10 @@
   // Home elements
   const homeView = document.getElementById("home-view");
   const startLearningLink = document.getElementById("start-learning-link");
+  const courseOutlineLink = document.getElementById("course-outline-link");
+  const resumeLearningSep = document.getElementById("resume-learning-sep");
   const resumeLearningLink = document.getElementById("resume-learning-link");
   const homeProgressText = document.getElementById("home-progress-text");
-  const homeProgressPercent = document.getElementById("home-progress-percent");
-  const homeProgressBarWrap = document.getElementById("home-progress-bar-wrap");
-  const homeProgressFill = document.getElementById("home-progress-fill");
   const homeTracksEl = document.getElementById("home-tracks");
 
   // Lesson view elements
@@ -2220,7 +2249,6 @@
   const sidebarCloseBtn = document.getElementById("sidebar-close-btn");
   const drawerBackdrop = document.getElementById("drawer-backdrop");
   const sidebarProgressText = document.getElementById("sidebar-progress-text");
-  const sidebarProgressPct = document.getElementById("sidebar-progress-pct");
   const sidebarProgressBarWrap = document.getElementById("sidebar-progress-bar-wrap");
   const sidebarProgressFill = document.getElementById("sidebar-progress-fill");
   const sidebarSearchInput = document.getElementById("sidebar-search");
@@ -2235,8 +2263,10 @@
   const stageMinutesChip = document.getElementById("stage-minutes-chip");
   const stageSceneLabel = document.getElementById("stage-scene-label");
   const stageSceneCounter = document.getElementById("stage-scene-counter");
-  const statTokens = document.getElementById("stat-tokens");
+  const statInputTokens = document.getElementById("stat-input-tokens");
+  const statOutputTokens = document.getElementById("stat-output-tokens");
   const statLatency = document.getElementById("stat-latency");
+  const statCost = document.getElementById("stat-cost");
   const diagramPanel = document.getElementById("diagram-panel");
   const diagramHudStep = document.getElementById("diagram-hud-step");
   const diagramActiveBadge = document.getElementById("diagram-active-badge");
@@ -2375,71 +2405,58 @@
         resumeLearningLink.href = "#/lesson/" + lastLessonObj.id;
         resumeLearningLink.textContent = "Resume: " + lastLessonObj.title;
         resumeLearningLink.hidden = false;
+        resumeLearningSep.hidden = false;
       }
     } else {
       resumeLearningLink.hidden = true;
+      resumeLearningSep.hidden = true;
     }
 
     homeProgressText.textContent = stats.count + " of " + stats.total + " lessons complete";
-    homeProgressPercent.textContent = stats.pct + "%";
-    homeProgressBarWrap.setAttribute("aria-valuenow", String(stats.count));
-    homeProgressFill.style.width = stats.pct + "%";
 
     const parts = [];
-    COURSE_DATA.forEach(function (track, trackIndex) {
-      const trackLessonsCount = track.modules.reduce(function (acc, m) {
-        return acc + m.lessons.length;
-      }, 0);
-      const trackDoneCount = track.modules.reduce(function (acc, m) {
-        return acc + m.lessons.filter(function (l) { return state.completed.has(l.id); }).length;
-      }, 0);
-
+    COURSE_DATA.forEach(function (track) {
       parts.push(
-        '<article class="track-section" aria-labelledby="track-heading-' + escapeHtml(track.id) + '">' +
-          '<div class="track-header">' +
-            '<h2 class="track-heading" id="track-heading-' + escapeHtml(track.id) + '">' + escapeHtml(track.title) + "</h2>" +
-            '<span class="track-count tabular">' + trackDoneCount + "/" + trackLessonsCount + " complete</span>" +
-          "</div>" +
+        '<section class="track-section" id="track-' + escapeHtml(track.id) + '" aria-labelledby="track-heading-' + escapeHtml(track.id) + '">' +
+          '<h2 class="track-heading" id="track-heading-' + escapeHtml(track.id) + '">' + escapeHtml(track.title) + "</h2>" +
+          '<p class="track-description">' + escapeHtml(track.description || "") + "</p>" +
           '<div class="home-module-list">'
       );
 
       track.modules.forEach(function (mod) {
+        const modNum = String(MODULE_MAP.get(mod.id).moduleIndex + 1).padStart(2, "0");
         parts.push(
           '<div class="home-module">' +
-            '<h3 class="home-module-heading">' +
-              '<span class="home-module-num tabular badge-track-' + trackIndex + '">' + escapeHtml(mod.code) + "</span>" +
-              "<span>" + escapeHtml(mod.title) + "</span>" +
-            "</h3>" +
-            '<ul class="home-lesson-list">'
+            '<h3 class="home-module-heading">Module ' + modNum + " &middot; " + escapeHtml(mod.title) + "</h3>" +
+            '<p class="home-module-description">' + escapeHtml(mod.description || "") + "</p>" +
+            '<div class="home-lesson-list">'
         );
 
         mod.lessons.forEach(function (lesson) {
           const isDone = state.completed.has(lesson.id);
           const indicator = isDone
             ? '<span class="home-lesson-check" aria-label="Completed" title="Completed">' +
-                '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">' +
+                '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">' +
                   '<circle cx="8" cy="8" r="7" fill="currentColor" opacity="0.16"></circle>' +
                   '<path d="M5 8.2L7.1 10.3L11.2 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>' +
                 "</svg>" +
               "</span>"
-            : '<span class="home-lesson-dot" aria-hidden="true"></span>';
+            : "";
 
           parts.push(
-            '<li class="home-lesson-item">' +
+            '<p class="home-lesson-line">' +
               indicator +
-              '<span class="home-lesson-entry">' +
-                '<a class="home-lesson-link" href="#/lesson/' + escapeHtml(lesson.id) + '">' + escapeHtml(lesson.title) + "</a>" +
-                '<span class="home-lesson-colon">:</span>' +
-                '<span class="home-lesson-summary">' + escapeHtml(lesson.summary) + "</span>" +
-              "</span>" +
-            "</li>"
+              '<a class="home-lesson-link" href="#/lesson/' + escapeHtml(lesson.id) + '">' + escapeHtml(lesson.title) + "</a>" +
+              '<span class="home-lesson-colon">: </span>' +
+              '<span class="home-lesson-summary">' + escapeHtml(lesson.summary) + "</span>" +
+            "</p>"
           );
         });
 
-        parts.push("</ul></div>");
+        parts.push("</div></div>");
       });
 
-      parts.push("</div></article>");
+      parts.push("</div></section>");
     });
 
     homeTracksEl.innerHTML = parts.join("");
@@ -2451,7 +2468,6 @@
   function renderSidebarProgress() {
     const stats = getCompletionStats();
     sidebarProgressText.textContent = stats.count + "/" + stats.total + " lessons complete";
-    sidebarProgressPct.textContent = stats.pct + "%";
     sidebarProgressBarWrap.setAttribute("aria-valuenow", String(stats.count));
     sidebarProgressFill.style.width = stats.pct + "%";
   }
@@ -2588,8 +2604,10 @@
     // Stage scene card header & stats
     stageSceneLabel.textContent = scene.label;
     stageSceneCounter.textContent = "Scene " + sceneNum + " of " + totalScenes;
-    statTokens.textContent = scene.tokens.toLocaleString("en-US");
+    statInputTokens.textContent = scene.inputTokens.toLocaleString("en-US");
+    statOutputTokens.textContent = scene.outputTokens.toLocaleString("en-US");
     statLatency.textContent = scene.latency + " ms";
+    statCost.textContent = scene.cost;
 
     // Diagram variant & SVG labels
     diagramPanel.dataset.variant = scene.diagramVariant;
@@ -2846,6 +2864,18 @@
      EVENT LISTENERS
      ========================================================================== */
   window.addEventListener("hashchange", syncRoute);
+
+  // Home "Course outline" link scrolls to first track section
+  courseOutlineLink.addEventListener("click", function (event) {
+    event.preventDefault();
+    const firstTrack = homeTracksEl.querySelector(".track-section") || homeTracksEl;
+    if (!firstTrack) return;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    firstTrack.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start"
+    });
+  });
 
   // Sidebar search
   sidebarSearchInput.addEventListener("input", function () {

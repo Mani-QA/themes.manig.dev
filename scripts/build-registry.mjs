@@ -21,6 +21,7 @@ const REQUIRED_FILES = [
   "script.js",
   "theme.json",
   "README.md",
+  "DESIGN.md",
 ];
 
 const REQUIRED_STRING_FIELDS = [
