@@ -1,5 +1,5 @@
 {
-  "count": 14,
+  "count": 15,
   "categories": [
     "Archive",
     "Directory",
@@ -8,6 +8,24 @@
     "Storefront"
   ],
   "themes": [
+    {
+      "slug": "dotfield-studio",
+      "name": "Dotfield Studio",
+      "description": "A tactile dot-matrix motion studio and documentation theme featuring a warm off-white gallery, 24 animated canvas patterns, filterable examples, structured docs and engine reference shells, and an interactive three-pane playground with live controls and dark mode.",
+      "category": "Documentation",
+      "tags": [
+        "documentation",
+        "dot-matrix",
+        "canvas",
+        "playground",
+        "minimal",
+        "dark-mode"
+      ],
+      "preview": "themes/dotfield-studio/img/preview.png",
+      "path": "themes/dotfield-studio/",
+      "sourceNote": "Original self-contained dot-matrix motion studio and documentation theme with 24 procedural canvas patterns, a five-route hash SPA, interactive parameter inspector, and accessible FAQ accordions. All branding, copy, presets, and documentation are original placeholder content.",
+      "createdAt": "2026-12-03"
+    },
     {
       "slug": "guide-101",
       "name": "Guide 101",
