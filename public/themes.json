@@ -1,5 +1,5 @@
 {
-  "count": 12,
+  "count": 13,
   "categories": [
     "Archive",
     "Directory",
@@ -8,6 +8,24 @@
     "Storefront"
   ],
   "themes": [
+    {
+      "slug": "og-shelf",
+      "name": "OG Shelf",
+      "description": "A clean curated Open Graph image and motion preview directory theme featuring live search, count-labeled category, page-type, and media filters, brand views, native detail and recent-additions modals, and persistent light/dark chrome.",
+      "category": "Directory",
+      "tags": [
+        "directory",
+        "open graph",
+        "gallery",
+        "light and dark",
+        "hash routing",
+        "no dependencies"
+      ],
+      "preview": "themes/og-shelf/img/preview.png",
+      "path": "themes/og-shelf/",
+      "sourceNote": "Original self-contained directory theme for curated Open Graph image and motion libraries. All 8 fictional brands, 24 OG cards, metadata, and generated inline SVG previews are original placeholder content.",
+      "createdAt": "2026-12-03"
+    },
     {
       "slug": "concept-atlas",
       "name": "Concept Atlas",
