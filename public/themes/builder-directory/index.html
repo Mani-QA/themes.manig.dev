@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>Builder Directory — Discover Independent Makers &amp; Co-Founders</title>
+  <meta name="description" content="Explore 64 independent builders, mentors, and technical founders sharing progress, projects, and stacks in public.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="#/" id="brand-home-link" aria-label="Builder Directory home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="5" height="5" rx="1.2" fill="currentColor"/>
+            <rect x="9" y="2" width="5" height="5" rx="1.2" fill="currentColor" opacity="0.45"/>
+            <rect x="2" y="9" width="5" height="5" rx="1.2" fill="currentColor" opacity="0.7"/>
+            <rect x="9" y="9" width="5" height="5" rx="1.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">Builder Directory</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn-pill btn-pill-outline" id="open-login-btn" data-auth-mode="login">Log in</button>
+        <button type="button" class="btn-pill btn-pill-black" id="open-signup-btn" data-auth-mode="signup">Start free</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main" tabindex="-1">
+    <!-- Directory View -->
+    <section id="directory-view" class="directory-view" aria-label="Builders directory">
+      <div class="directory-toolbar">
+        <form class="search-row" id="search-form" role="search" novalidate>
+          <div class="search-input-wrap">
+            <label class="sr-only" for="builder-search">Search builders by name, handle, bio, or tags</label>
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"/>
+              <path d="M20 20l-3.8-3.8"/>
+            </svg>
+            <input
+              id="builder-search"
+              class="search-input"
+              type="search"
+              name="q"
+              placeholder="Co-founder, mentor, SEO..."
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search" hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="search-row-actions">
+            <div class="filters-anchor">
+              <button
+                type="button"
+                class="btn-filters"
+                id="filters-toggle-btn"
+                aria-expanded="false"
+                aria-controls="filters-panel"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                </svg>
+                <span>Filters</span>
+                <span class="filter-count-badge" id="filter-count-badge" hidden>0</span>
+              </button>
+
+              <div class="filters-panel" id="filters-panel" role="region" aria-label="Filter builders" hidden>
+                <div class="filters-panel-header">
+                  <span class="filters-panel-title">Filter builders</span>
+                  <button type="button" class="icon-close-btn" id="filters-close-btn" aria-label="Close filters">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                      <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <fieldset class="filter-group">
+                  <legend class="filter-legend">Builder level</legend>
+                  <div class="level-checkbox-list">
+                    <label class="level-checkbox-item">
+                      <input type="checkbox" name="level" value="5">
+                      <span class="level-dot level-dot-5" aria-hidden="true"></span>
+                      <span class="level-check-label">LVL 5 · Pioneer</span>
+                    </label>
+                    <label class="level-checkbox-item">
+                      <input type="checkbox" name="level" value="4">
+                      <span class="level-dot level-dot-4" aria-hidden="true"></span>
+                      <span class="level-check-label">LVL 4 · Architect</span>
+                    </label>
+                    <label class="level-checkbox-item">
+                      <input type="checkbox" name="level" value="3">
+                      <span class="level-dot level-dot-3" aria-hidden="true"></span>
+                      <span class="level-check-label">LVL 3 · Crafter</span>
+                    </label>
+                    <label class="level-checkbox-item">
+                      <input type="checkbox" name="level" value="2">
+                      <span class="level-dot level-dot-2" aria-hidden="true"></span>
+                      <span class="level-check-label">LVL 2 · Explorer</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="filter-group">
+                  <label class="filter-legend" for="joined-month-select">Joined month</label>
+                  <select id="joined-month-select" class="filter-select">
+                    <option value="">All months</option>
+                  </select>
+                </div>
+
+                <div class="filters-panel-footer">
+                  <button type="button" class="btn-filter-reset" id="filters-reset-btn">Reset</button>
+                  <button type="button" class="btn-filter-apply" id="filters-apply-btn">Apply filters</button>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-search" id="search-submit-btn">Search</button>
+          </div>
+        </form>
+
+        <div class="controls-row">
+          <div class="sort-select-wrap">
+            <label class="sr-only" for="sort-select">Sort builders</label>
+            <select id="sort-select" class="sort-pill-select">
+              <option value="trending">Trending (this week)</option>
+              <option value="followers">Most followers</option>
+              <option value="newest">Newest joined</option>
+              <option value="name">Name A–Z</option>
+            </select>
+            <svg class="sort-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+
+          <div class="view-toggle-group" role="group" aria-label="Directory layout view">
+            <button type="button" class="btn-view-pill" id="view-feed-btn" data-view="feed" aria-pressed="false" aria-label="Feed view">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6"/>
+                <line x1="8" y1="12" x2="21" y2="12"/>
+                <line x1="8" y1="18" x2="21" y2="18"/>
+                <circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/>
+                <circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+                <circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+              <span class="view-btn-label">Feed</span>
+            </button>
+
+            <button type="button" class="btn-view-pill is-active" id="view-cards-btn" data-view="cards" aria-pressed="true" aria-label="Cards view">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/>
+                <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/>
+                <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/>
+                <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>
+              </svg>
+              <span class="view-btn-label">Cards</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="count-bar">
+        <p class="count-line" id="count-line" aria-live="polite">
+          <strong id="count-total">64 builders</strong>
+          <span class="count-range" id="count-range"> · Showing 1–20</span>
+        </p>
+        <div class="active-filter-chips" id="active-filter-chips" hidden></div>
+      </div>
+
+      <div class="builders-grid" id="builders-grid" data-view="cards"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="empty-state-title">No builders match these filters</p>
+        <p class="empty-state-desc">Try broadening your search terms, clearing the level selection, or switching joined months.</p>
+        <button type="button" class="btn-pill btn-pill-outline" id="empty-clear-btn">Reset all filters</button>
+      </div>
+
+      <div class="load-more-wrap" id="load-more-wrap">
+        <button type="button" class="btn-load-more" id="load-more-btn">Load more</button>
+      </div>
+    </section>
+
+    <!-- Profile Detail View -->
+    <section id="profile-view" class="profile-view" aria-label="Builder profile" hidden></section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand-link" href="#/" aria-label="Builder Directory home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="2" width="5" height="5" rx="1.2" fill="currentColor"/>
+                <rect x="9" y="2" width="5" height="5" rx="1.2" fill="currentColor" opacity="0.45"/>
+                <rect x="2" y="9" width="5" height="5" rx="1.2" fill="currentColor" opacity="0.7"/>
+                <rect x="9" y="9" width="5" height="5" rx="1.2" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">Builder Directory</span>
+          </a>
+          <p class="footer-tagline">An independent index for makers, mentors, and technical founders shipping ideas in public.</p>
+          <div class="footer-social-row">
+            <button type="button" class="footer-social-btn" data-footer-toast="Followed @builderdirectory feed (demo)" aria-label="Follow Builder Directory updates">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4l11.7 16h4.3L8.3 4H4z"/>
+                <path d="M4 20l6.6-6.6"/>
+                <path d="M20 4l-6.6 6.6"/>
+              </svg>
+            </button>
+            <button type="button" class="footer-social-btn" data-footer-toast="Copied Builder Directory RSS digest link (demo)" aria-label="Subscribe to weekly builder digest">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 11a9 9 0 0 1 9 9"/>
+                <path d="M4 4a16 16 0 0 1 16 16"/>
+                <circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/>
+              </svg>
+            </button>
+          </div>
+          <div class="footer-badges">
+            <span class="footer-chip">64 Makers</span>
+            <span class="footer-chip">Weekly Index</span>
+            <span class="footer-chip">Open Profiles</span>
+          </div>
+        </div>
+
+        <nav class="footer-columns" aria-label="Footer navigation">
+          <div class="footer-col">
+            <h2 class="footer-col-heading">Tools</h2>
+            <ul class="footer-links">
+              <li><a href="#/info/launch-checklist" data-info-topic="launch-checklist">Launch Checklist</a></li>
+              <li><a href="#/info/milestone-cards" data-info-topic="milestone-cards">Milestone Cards</a></li>
+              <li><a href="#/info/streak-widget" data-info-topic="streak-widget">Streak Widget</a></li>
+              <li><a href="#/info/maker-score" data-info-topic="maker-score">Level Calculator</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-col-heading">Features</h2>
+            <ul class="footer-links">
+              <li><a href="#/info/builder-profiles" data-info-topic="builder-profiles">Builder Profiles</a></li>
+              <li><a href="#/info/activity-heatmap" data-info-topic="activity-heatmap">Activity Heatmap</a></li>
+              <li><a href="#/info/cofounder-match" data-info-topic="cofounder-match">Co-Founder Signals</a></li>
+              <li><a href="#/info/weekly-trending" data-info-topic="weekly-trending">Weekly Trending</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-col-heading">About</h2>
+            <ul class="footer-links">
+              <li><a href="#/info/manifesto" data-info-topic="manifesto">Directory Manifesto</a></li>
+              <li><a href="#/info/levels-guide" data-info-topic="levels-guide">How Levels Work</a></li>
+              <li><a href="#/info/changelog" data-info-topic="changelog">Changelog</a></li>
+              <li><a href="#/info/community" data-info-topic="community">Community Notes</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-col-heading">Legal</h2>
+            <ul class="footer-links">
+              <li><a href="#/info/privacy" data-info-topic="privacy">Privacy Policy</a></li>
+              <li><a href="#/info/terms" data-info-topic="terms">Terms of Use</a></li>
+              <li><a href="#/info/guidelines" data-info-topic="guidelines">Profile Guidelines</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-col-heading">Compare</h2>
+            <ul class="footer-links">
+              <li><a href="#/info/vs-social" data-info-topic="vs-social">vs Social Feeds</a></li>
+              <li><a href="#/info/vs-boards" data-info-topic="vs-boards">vs Job Boards</a></li>
+              <li><a href="#/info/vs-link-pages" data-info-topic="vs-link-pages">vs Link Pages</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Builder Directory. All profiles and metrics are fictional placeholder content.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog for Log in / Start free -->
+  <dialog id="auth-dialog" class="modal-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h1 id="auth-dialog-title" class="modal-title">Log in to Builder Directory</h1>
+        <form method="dialog">
+          <button type="submit" value="close" class="icon-close-btn" aria-label="Close dialog">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <p class="modal-desc" id="auth-dialog-desc">
+        Sign in to bookmark builders, customize your maker card, and publish weekly progress logs. This preview uses fictional local state with no real account creation.
+      </p>
+
+      <form id="auth-demo-form" class="modal-form">
+        <div class="modal-field" id="auth-handle-field" hidden>
+          <label class="modal-label" for="auth-handle-input">Desired handle</label>
+          <input id="auth-handle-input" class="modal-input" type="text" placeholder="alex_builds" autocomplete="off">
+        </div>
+        <div class="modal-field">
+          <label class="modal-label" for="auth-email-input">Work or maker email</label>
+          <input id="auth-email-input" class="modal-input" type="email" placeholder="you@example.test" autocomplete="off" autofocus>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-pill btn-pill-black modal-submit-btn" id="auth-submit-btn">Continue (demo)</button>
+          <button type="button" class="btn-pill btn-pill-outline" id="auth-cancel-btn">Close</button>
+        </div>
+      </form>
+
+      <p class="modal-switch-row">
+        <span id="auth-switch-prompt">New to Builder Directory?</span>
+        <button type="button" class="modal-switch-link" id="auth-switch-btn">Start free</button>
+      </p>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog for Footer Info Topics -->
+  <dialog id="info-dialog" class="modal-dialog" closedby="any" aria-labelledby="info-dialog-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h1 id="info-dialog-title" class="modal-title">About Builder Directory</h1>
+        <form method="dialog">
+          <button type="submit" value="close" class="icon-close-btn" aria-label="Close dialog">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+      <p class="modal-desc" id="info-dialog-desc"></p>
+      <div class="modal-actions">
+        <form method="dialog">
+          <button type="submit" value="close" class="btn-pill btn-pill-black" autofocus>Got it</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Accessible Toast Region -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

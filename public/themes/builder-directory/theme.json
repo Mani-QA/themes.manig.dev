@@ -1,0 +1,18 @@
+{
+  "slug": "builder-directory",
+  "name": "Builder Directory",
+  "description": "A crisp white-canvas makers directory featuring 64 deterministic builder profiles, diagonal level ribbons, live search and level/month filters, Cards and Feed layout modes, localStorage persistence, and tabbed profile detail views with stats and activity heatmaps.",
+  "category": "Directory",
+  "tags": [
+    "directory",
+    "profiles",
+    "cards",
+    "community",
+    "heatmap",
+    "minimal"
+  ],
+  "preview": "themes/builder-directory/img/preview.png",
+  "path": "themes/builder-directory/",
+  "sourceNote": "Original self-contained directory and builder profile theme with 64 deterministic fictional makers, local SVG monogram avatars, Cards/Feed layout switching, hash-routed profile pages, and native dialog previews. All branding, names, handles, bios, posts, and metrics are original placeholder content.",
+  "createdAt": "2026-12-03"
+}
