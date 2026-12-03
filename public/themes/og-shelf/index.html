@@ -59,19 +59,17 @@
 
       <div class="intro-row">
         <p class="tagline">
-          A curated shelf of Open Graph cards and motion previews from independent web teams.
+          A curated shelf of og images and videos,
         </p>
-        <span class="attribution-pill">Curated by Shelf Desk</span>
+        <span class="powered-by">powered by</span>
+        <span class="attribution-pill">Shelf Desk</span>
       </div>
 
       <div class="recent-strip">
         <div class="avatar-stack" id="recent-avatars" aria-hidden="true"></div>
         <button type="button" class="recent-trigger" id="recent-trigger">
-          <span class="recent-dot" aria-hidden="true"></span>
-          <span>5 recent additions</span>
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <strong>5 cards</strong>
+          <span>added yesterday</span>
         </button>
       </div>
     </header>
@@ -112,7 +110,7 @@
               type="search"
               id="search-input"
               class="search-input"
-              placeholder="Search brands, titles, categories, or paths..."
+              placeholder="Dark gradient"
               aria-label="Search Open Graph cards"
               autocomplete="off"
               spellcheck="false"
@@ -130,7 +128,15 @@
             </button>
           </div>
 
-          <div class="filter-selects">
+          <button type="button" class="filter-toggle" id="filter-toggle" aria-label="Toggle filters" aria-expanded="false" aria-controls="filter-selects">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h9M17 7h3M4 17h3M11 17h9"/>
+              <circle cx="15" cy="7" r="2"/>
+              <circle cx="9" cy="17" r="2"/>
+            </svg>
+          </button>
+
+          <div class="filter-selects" id="filter-selects">
             <label class="select-wrap">
               <span class="sr-only">Filter by category</span>
               <select id="category-select" class="filter-select" aria-label="Category"></select>

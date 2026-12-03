@@ -557,6 +557,8 @@
     brandBannerDomainText: document.getElementById("brand-banner-domain-text"),
     searchInput: document.getElementById("search-input"),
     searchClear: document.getElementById("search-clear"),
+    filterToggle: document.getElementById("filter-toggle"),
+    filterSelects: document.getElementById("filter-selects"),
     categorySelect: document.getElementById("category-select"),
     pageTypeSelect: document.getElementById("pagetype-select"),
     mediaSelect: document.getElementById("media-select"),
@@ -995,9 +997,9 @@
     renderFilterSelects();
 
     const filtered = getFilteredCards();
-    const countLabel = filtered.length === 1 ? "1 card" : filtered.length + " cards";
+    const countLabel = filtered.length === 1 ? "<strong>1</strong> card" : "<strong>" + filtered.length + "</strong> cards";
     const suffix = state.query.trim() ? ' for "' + state.query.trim() + '"' : "";
-    els.resultsCount.textContent = countLabel + suffix;
+    els.resultsCount.innerHTML = countLabel + suffix;
     els.inlineReset.hidden = !hasActiveFilters();
     els.searchClear.hidden = state.query.length === 0;
 
@@ -1303,6 +1305,13 @@
       renderGrid();
       els.searchInput.focus();
     });
+
+    if (els.filterToggle && els.filterSelects) {
+      els.filterToggle.addEventListener("click", () => {
+        const open = els.filterSelects.classList.toggle("open");
+        els.filterToggle.setAttribute("aria-expanded", String(open));
+      });
+    }
 
     els.categorySelect.addEventListener("change", (e) => {
       state.category = e.target.value;
