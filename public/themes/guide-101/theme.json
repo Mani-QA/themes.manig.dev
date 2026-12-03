@@ -1,0 +1,18 @@
+{
+  "slug": "guide-101",
+  "name": "Guide 101",
+  "description": "A warm editorial guide directory organized into four full-width bands across parchment, peach, and near-black surfaces, with 24 original AI assistant playbooks, pill-shaped level and reading-time chips, a scroll-revealed top bar, and accessible native detail dialogs with persistent local saving.",
+  "category": "Directory",
+  "tags": [
+    "directory",
+    "editorial",
+    "guides",
+    "serif",
+    "parchment",
+    "no dependencies"
+  ],
+  "preview": "themes/guide-101/img/preview.png",
+  "path": "themes/guide-101/",
+  "sourceNote": "Original self-contained editorial guide directory theme with 24 fictional playbooks across four progressive skill levels, custom inline SVG asterisk marks, and native modal dialogs. All titles, descriptions, summaries, and starter steps are original placeholder content.",
+  "createdAt": "2026-12-03"
+}
