@@ -1,5 +1,5 @@
 {
-  "count": 16,
+  "count": 17,
   "categories": [
     "Archive",
     "Directory",
@@ -8,6 +8,24 @@
     "Storefront"
   ],
   "themes": [
+    {
+      "slug": "maker-profile",
+      "name": "Maker Profile",
+      "description": "A minimal single-column developer portfolio with a bordered center column, hatched section dividers, project cards with browser-mock previews, a tech-stack icon grid, a contributions heatmap, and hash-routed project detail pages.",
+      "category": "Portfolio",
+      "tags": [
+        "portfolio",
+        "developer",
+        "minimal",
+        "heatmap",
+        "projects",
+        "dark-mode"
+      ],
+      "preview": "themes/maker-profile/img/preview.png",
+      "path": "themes/maker-profile/",
+      "sourceNote": "Original self-contained developer portfolio theme with a fictional maker profile, six invented projects with SVG browser-mock previews, a generated contributions heatmap, and hash-routed detail pages. All branding, names, project copy, and metrics are original placeholder content.",
+      "createdAt": "2026-12-04"
+    },
     {
       "slug": "builder-directory",
       "name": "Builder Directory",
