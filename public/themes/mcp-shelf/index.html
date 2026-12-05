@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>MCP Shelf — MCP Marketplace</title>
+  <meta name="description" content="Browse the MCP Shelf marketplace of Model Context Protocol servers with ready-to-use configuration snippets for AI apps.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand-lockup" href="#/" id="brand-home-link" aria-label="MCP Shelf home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.75V21.25M4 7.375L20 16.625M20 7.375L4 16.625" stroke="currentColor" stroke-width="2.9" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">MCP Shelf</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a class="nav-link" href="#/" data-nav-filter="all">Servers</a>
+      <a class="nav-link" href="#/" data-nav-filter="remote">Remote</a>
+      <a class="nav-link" href="#/" data-nav-filter="no-key">No key needed</a>
+      <button type="button" class="nav-link nav-link-button" id="open-submit-dialog">Submit</button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main" tabindex="-1">
+    <!-- Directory home view -->
+    <section id="directory-view" class="directory-view" aria-label="MCP Marketplace directory">
+      <div class="hero-block">
+        <h1 class="hero-title">MCP Marketplace</h1>
+        <p class="hero-subtitle">Every server in the registry, with ready-to-use config for your AI apps — 48,210 servers indexed.</p>
+      </div>
+
+      <div class="toolbar" role="search" aria-label="Filter MCP servers">
+        <div class="search-field">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.25"/>
+            <path d="M20 20L16.2 16.2"/>
+          </svg>
+          <label class="visually-hidden" for="server-search">Search the MCP Registry</label>
+          <input
+            type="search"
+            id="server-search"
+            class="search-input"
+            placeholder="Search the MCP Registry: Quillbase, MintPay…"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button
+            type="button"
+            id="search-clear"
+            class="search-clear"
+            aria-label="Clear search"
+            hidden
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6L18 18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="segmented-control" role="group" aria-label="Filter servers by runtime and authentication">
+          <button type="button" class="segment-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="segment-btn" data-filter="remote" aria-pressed="false">Remote</button>
+          <button type="button" class="segment-btn" data-filter="local" aria-pressed="false">Runs locally</button>
+          <button type="button" class="segment-btn" data-filter="no-key" aria-pressed="false">No key needed</button>
+        </div>
+      </div>
+
+      <div id="directory-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+      <section id="popular-section" class="server-section" aria-labelledby="popular-heading">
+        <h2 class="section-heading" id="popular-heading">
+          <span>Popular MCP servers</span>
+          <span class="section-count" id="popular-count">9</span>
+        </h2>
+        <div class="server-grid" id="popular-grid"></div>
+      </section>
+
+      <section id="all-section" class="server-section" aria-labelledby="all-heading">
+        <h2 class="section-heading" id="all-heading">
+          <span id="all-heading-label">All MCP servers</span>
+          <span class="section-count" id="all-count">48,210</span>
+        </h2>
+        <div class="server-grid" id="all-grid"></div>
+      </section>
+
+      <section id="empty-state" class="empty-state" hidden aria-live="polite">
+        <h2 class="empty-state-title">No matching MCP servers</h2>
+        <p class="empty-state-text" id="empty-state-text">Try adjusting your search query or switching to a different filter.</p>
+        <button type="button" class="empty-reset-btn" id="empty-reset-btn">Reset filters</button>
+      </section>
+    </section>
+
+    <!-- Server detail view -->
+    <article id="detail-view" class="detail-view" hidden aria-label="MCP server details"></article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark-sm" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.75V21.25M4 7.375L20 16.625M20 7.375L4 16.625" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="footer-brand-name">MCP Shelf</span>
+    </div>
+    <p class="footer-note">Catalog metadata, server manifests, and configuration templates are fictional placeholder entries from the MCP Shelf registry.</p>
+  </footer>
+
+  <dialog id="submit-dialog" class="submit-dialog" closedby="any" aria-labelledby="submit-dialog-title">
+    <div class="submit-dialog-header">
+      <h2 id="submit-dialog-title" class="submit-dialog-title">Submit an MCP server</h2>
+      <button type="button" class="icon-btn" id="close-submit-dialog" aria-label="Close submit dialog">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6L18 18"/>
+        </svg>
+      </button>
+    </div>
+    <p class="submit-dialog-intro">Preview how publishers register a server manifest with MCP Shelf. Submissions here are local demo previews only.</p>
+    <form id="submit-form" class="submit-form" method="dialog">
+      <label class="form-field">
+        <span class="form-label">Server name</span>
+        <input type="text" class="form-input" name="name" placeholder="e.g. HarborIndex" required>
+      </label>
+      <label class="form-field">
+        <span class="form-label">Publisher namespace</span>
+        <input type="text" class="form-input" name="publisher" placeholder="e.g. dev.harborindex" required>
+      </label>
+      <label class="form-field">
+        <span class="form-label">Endpoint or runner ID</span>
+        <input type="text" class="form-input" name="endpoint" placeholder="e.g. mcp.harborindex.example/v1" required>
+      </label>
+      <div class="submit-form-actions">
+        <button type="button" class="secondary-btn" id="cancel-submit-dialog">Cancel</button>
+        <button type="submit" class="primary-btn">Preview submission</button>
+      </div>
+      <p class="submit-feedback" id="submit-feedback" hidden role="status"></p>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

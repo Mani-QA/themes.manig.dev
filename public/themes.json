@@ -1,5 +1,5 @@
 {
-  "count": 17,
+  "count": 18,
   "categories": [
     "Archive",
     "Directory",
@@ -8,6 +8,24 @@
     "Storefront"
   ],
   "themes": [
+    {
+      "slug": "mcp-shelf",
+      "name": "MCP Shelf",
+      "description": "A clean full-width MCP server marketplace directory with live search, segmented runtime and auth filters, 3-column icon-tile listings, and hash-routed server detail pages with multi-app configuration tabs.",
+      "category": "Directory",
+      "tags": [
+        "directory",
+        "marketplace",
+        "mcp",
+        "developer tools",
+        "hash routing",
+        "no dependencies"
+      ],
+      "preview": "themes/mcp-shelf/img/preview.png",
+      "path": "themes/mcp-shelf/",
+      "sourceNote": "Original self-contained MCP marketplace directory theme featuring the fictional MCP Shelf brand, 24 invented servers, custom inline SVG icon tiles, and hash-routed detail pages with multi-app config snippets. All brand names, servers, tools, and metadata are original placeholder content.",
+      "createdAt": "2026-12-05"
+    },
     {
       "slug": "maker-profile",
       "name": "Maker Profile",
