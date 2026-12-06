@@ -1,7 +1,7 @@
 {
   "slug": "argent-store",
   "name": "Argent Store",
-  "description": "A self-contained 925 sterling silver jewellery storefront theme featuring hash-routed Home, Collection, and Product Detail views, bespoke inline SVG jewellery studio scenes, rotating announcement and hero carousels, a live Filter & Sort drawer, shopping bag state, pincode delivery checker, and verified review histograms.",
+  "description": "A self-contained 925 sterling silver jewellery storefront theme featuring a two-row desktop header with centered pill search, full-bleed hero, triptych, and brand-story slideshows, 4:5 portrait product cards, pink scalloped budget badges, single-review testimonials, narrowed collection filtering with inline toolbar sort, and a square-edged product detail view with ring-size pills.",
   "category": "Storefront",
   "tags": [
     "storefront",

@@ -21,10 +21,61 @@
   ];
 
   const BUDGET_TIERS = [
-    { maxPrice: 1999, label: "Under \u20B91999", kicker: "Everyday Essentials", cls: "budget-tile-1", cat: "toe-rings" },
-    { maxPrice: 2999, label: "Under \u20B92999", kicker: "Thoughtful Gifts", cls: "budget-tile-2", cat: "earrings" },
-    { maxPrice: 4999, label: "Under \u20B94999", kicker: "Statement Pieces", cls: "budget-tile-3", cat: "bracelets" },
-    { maxPrice: 7999, label: "Under \u20B97999", kicker: "Atelier Editions", cls: "budget-tile-4", cat: "necklaces" },
+    { maxPrice: 1999, label: "Under \u20B91999", shortPrice: "\u20B91999" },
+    { maxPrice: 2999, label: "Under \u20B92999", shortPrice: "\u20B92999" },
+    { maxPrice: 4999, label: "Under \u20B94999", shortPrice: "\u20B94999" },
+    { maxPrice: 7999, label: "Under \u20B97999", shortPrice: "\u20B97999" },
+  ];
+
+  const TRIPTYCH_PANELS = [
+    {
+      title: "Layered Necklaces",
+      href: "#/collection?category=necklaces",
+      cat: "necklaces",
+      variant: 1,
+      bg: ["#f9e6ee", "#e4c2d1", "#c598ad"],
+    },
+    {
+      title: "Signature Solitaire Rings",
+      href: "#/collection?category=rings",
+      cat: "rings",
+      variant: 0,
+      bg: ["#eef1f8", "#d3dce9", "#a8b6cb"],
+    },
+    {
+      title: "Sculpted Silver Cuffs",
+      href: "#/collection?category=bracelets",
+      cat: "bracelets",
+      variant: 1,
+      bg: ["#f8efe9", "#e8d2c5", "#c8a999"],
+    },
+  ];
+
+  const BRAND_SLIDES = [
+    {
+      kicker: "ARGENT SILVER ATELIER",
+      title: "Pure 925 Sterling, Finished for Everyday Light",
+      bg: ["#232734", "#3b3246", "#584355"],
+      accent: "#ffd9e4",
+      cat: "necklaces",
+      variant: 2,
+    },
+    {
+      kicker: "HALLMARKED CRAFTSMANSHIP",
+      title: "Triple-Layer Rhodium Shine That Resists Humidity",
+      bg: ["#282d3a", "#3a4256", "#535b72"],
+      accent: "#e2e8f5",
+      cat: "rings",
+      variant: 2,
+    },
+    {
+      kicker: "BENGALURU STUDIO SMALL BATCHES",
+      title: "Skin-Safe, Nickel-Free Silversmithing Built to Endure",
+      bg: ["#352831", "#523947", "#725260"],
+      accent: "#fde2ea",
+      cat: "bracelets",
+      variant: 0,
+    },
   ];
 
   const OCCASIONS = [
@@ -40,11 +91,14 @@
     { code: "PREPAID5", desc: "Extra 5% savings automatically unlocked on UPI and card checkout." },
   ];
 
+  const RING_SIZES = ["12", "13", "14", "15", "16", "17", "18", "19", "20"];
+
   const TESTIMONIALS = [
     {
       name: "Meera Subramanian",
       city: "Chennai",
       product: "Luna Box Chain Bracelet",
+      productSlug: "luna-box-chain-bracelet",
       rating: 5,
       quote: "Featherlight on the wrist and has not lost a hint of shine after three months of daily wear. The rhodium coat feels genuinely luxe.",
     },
@@ -52,6 +106,7 @@
       name: "Ananya Deshmukh",
       city: "Pune",
       product: "Clover Bead Adjustable Toe Rings",
+      productSlug: "clover-bead-toe-rings",
       rating: 5,
       quote: "Finally found toe rings that never pinch inside closed shoes. The subtle beadwork catches sunlight without looking bulky.",
     },
@@ -59,6 +114,7 @@
       name: "Rhea Chatterjee",
       city: "Kolkata",
       product: "Aurora Pearl Bar Necklace",
+      productSlug: "aurora-pearl-bar-pendant",
       rating: 5,
       quote: "Wore this to a work summit and an evening dinner back-to-back. Packaging arrived with a crisp 925 certificate and polishing cloth.",
     },
@@ -66,13 +122,15 @@
       name: "Kavita Nair",
       city: "Kochi",
       product: "Whisper Bell Silver Anklet",
+      productSlug: "ghungroo-whisper-anklet",
       rating: 5,
-      quote: "Soft musical chime rather than loud clinking, and the lobster clasp locks securely. Ordered a second pair for my sister the same week.",
+      quote: "Soft musical chime rather than loud clinking, and the clasp locks securely. Ordered a second pair for my sister the same week.",
     },
     {
       name: "Nidhi Malhotra",
       city: "Gurugram",
       product: "Aria Solitaire Promise Ring",
+      productSlug: "aria-solitaire-band-ring",
       rating: 5,
       quote: "The prong setting sits low so it never snags on knits. Everyone at the studio thought it was white gold until I told them it is sterling silver.",
     },
@@ -80,6 +138,7 @@
       name: "Divya Kulkarni",
       city: "Bengaluru",
       product: "Tiny Star Kids Silver Anklets",
+      productSlug: "tiny-star-kids-anklet-pair",
       rating: 5,
       quote: "Smooth edges, zero nickel irritation, and adjustable links that grow with my toddler. Thoughtful craftsmanship from start to finish.",
     },
@@ -97,6 +156,7 @@
       reviewCount: 128,
       bestseller: true,
       inStock: true,
+      lowStockCount: 3,
       occasion: "daily-wear",
       createdAt: "2026-10-12",
       glyphStyle: 0,
@@ -116,12 +176,6 @@
         "Clasp": "Spring Lobster Clasp",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [112, 12, 3, 1, 0],
-      reviews: [
-        { author: "Meera S.", date: "22 Nov 2026", rating: 5, title: "Effortless daily staple", body: "Sits flat on my wrist even while typing all day. The extender makes it easy to layer next to my watch." },
-        { author: "Tanvi R.", date: "14 Nov 2026", rating: 5, title: "True mirror shine", body: "Came in a suede pouch with a 925 stamp clearly visible near the clasp. Zero skin redness." },
-        { author: "Shruti K.", date: "03 Nov 2026", rating: 4, title: "Delicate and neat", body: "Subtle sheen and great gift box. Took one day longer than estimated to reach Jaipur, still worth it." },
-      ],
     },
     {
       slug: "verve-twisted-silver-cuff",
@@ -134,6 +188,7 @@
       reviewCount: 84,
       bestseller: true,
       inStock: true,
+      lowStockCount: 2,
       occasion: "office-wear",
       createdAt: "2026-11-04",
       glyphStyle: 1,
@@ -153,12 +208,6 @@
         "Closure": "Open Slip-On Cuff",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [69, 11, 3, 1, 0],
-      reviews: [
-        { author: "Pallavi M.", date: "28 Nov 2026", rating: 5, title: "Sculptural elegance", body: "Looks substantial without feeling heavy. Slides on easily and holds its shape." },
-        { author: "Aarohi V.", date: "19 Nov 2026", rating: 5, title: "Office favorite", body: "Pairs with both tailored blazers and linen kurtas. Very clean finish along the inner edges." },
-        { author: "Sneha D.", date: "09 Nov 2026", rating: 4, title: "Polished look", body: "Slightly snug for wider wrists initially, gently adjusted once and now fits comfortably." },
-      ],
     },
     {
       slug: "pebble-charm-kids-bracelet",
@@ -171,6 +220,7 @@
       reviewCount: 56,
       bestseller: false,
       inStock: true,
+      lowStockCount: 4,
       occasion: "kids-wear",
       createdAt: "2026-11-28",
       glyphStyle: 2,
@@ -190,12 +240,6 @@
         "Clasp": "Rounded Safety Clasp",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [50, 5, 1, 0, 0],
-      reviews: [
-        { author: "Roshni B.", date: "01 Dec 2026", rating: 5, title: "Safe smooth edges", body: "Bought for my niece's fourth birthday. No sharp corners anywhere and the charm discs are adorable." },
-        { author: "Neha P.", date: "24 Nov 2026", rating: 5, title: "Grows with her", body: "Love the extra jump rings so we won't outgrow it in six months." },
-        { author: "Lakshmi T.", date: "16 Nov 2026", rating: 5, title: "Sweet gift wrap", body: "Arrived ready to gift in a soft blush box." },
-      ],
     },
     {
       slug: "dewdrop-cz-stud-earrings",
@@ -208,6 +252,7 @@
       reviewCount: 194,
       bestseller: true,
       inStock: true,
+      lowStockCount: 5,
       occasion: "daily-wear",
       createdAt: "2026-09-18",
       glyphStyle: 0,
@@ -227,12 +272,6 @@
         "Backing": "Friction Push Back with Silicone Lock",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [173, 16, 4, 1, 0],
-      reviews: [
-        { author: "Ishita G.", date: "29 Nov 2026", rating: 5, title: "Zero earlobe irritation", body: "My ears react to plated brass within an hour, yet I have worn these five days straight with total comfort." },
-        { author: "Swati J.", date: "17 Nov 2026", rating: 5, title: "Subtle sparkle", body: "Just the right size for daily office wear. Catches light beautifully on video calls." },
-        { author: "Preeti L.", date: "08 Nov 2026", rating: 5, title: "Secure backs", body: "Extra silicone backs included in the box were a thoughtful touch." },
-      ],
     },
     {
       slug: "solstice-sculpted-hoops",
@@ -245,6 +284,7 @@
       reviewCount: 112,
       bestseller: true,
       inStock: true,
+      lowStockCount: 3,
       occasion: "office-wear",
       createdAt: "2026-11-22",
       glyphStyle: 1,
@@ -264,12 +304,6 @@
         "Closure": "Integrated Click-Top Hinge",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [92, 14, 4, 2, 0],
-      reviews: [
-        { author: "Ritu A.", date: "01 Dec 2026", rating: 5, title: "Featherlight bold hoop", body: "No pulling on the lobe at all. The hinge clicks firmly shut every time." },
-        { author: "Aditi S.", date: "25 Nov 2026", rating: 5, title: "Instant polish", body: "Elevates a plain white tee in two seconds. Love the tapered silhouette." },
-        { author: "Sonal M.", date: "12 Nov 2026", rating: 4, title: "Great everyday diameter", body: "22 mm is the sweet spot—noticeable without getting caught in scarves." },
-      ],
     },
     {
       slug: "vesper-chandelier-drops",
@@ -282,6 +316,7 @@
       reviewCount: 67,
       bestseller: false,
       inStock: false,
+      lowStockCount: 0,
       occasion: "party-wear",
       createdAt: "2026-10-02",
       glyphStyle: 2,
@@ -301,12 +336,6 @@
         "Backing": "Post & Butterfly Clutch",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [59, 6, 2, 0, 0],
-      reviews: [
-        { author: "Charu N.", date: "20 Nov 2026", rating: 5, title: "Showstopper pair", body: "Wore them to a reception and received compliments all evening. Surprisingly light for the length." },
-        { author: "Malavika P.", date: "11 Nov 2026", rating: 5, title: "Clean craftsmanship", body: "Even the back of the lattice is smoothly finished so it doesn't snag hair." },
-        { author: "Deepa R.", date: "02 Nov 2026", rating: 5, title: "Worth waiting for restock", body: "Grabbed these last month before they sold out. True heirloom sparkle." },
-      ],
     },
     {
       slug: "clover-bead-toe-rings",
@@ -319,6 +348,7 @@
       reviewCount: 215,
       bestseller: true,
       inStock: true,
+      lowStockCount: 6,
       occasion: "daily-wear",
       createdAt: "2026-08-25",
       glyphStyle: 0,
@@ -338,12 +368,6 @@
         "Set Includes": "Pair of 2 Toe Rings",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [193, 17, 4, 1, 0],
-      reviews: [
-        { author: "Ananya D.", date: "30 Nov 2026", rating: 5, title: "Zero pinching", body: "Wear them every day with running shoes and slides alike. The open ends are completely smooth." },
-        { author: "Bhavna K.", date: "21 Nov 2026", rating: 5, title: "Stays bright", body: "Waterproof as promised—survived monsoons and beach walks with zero dullness." },
-        { author: "Hema C.", date: "10 Nov 2026", rating: 5, title: "Dainty detailing", body: "Delicate beadwork looks authentic and refined." },
-      ],
     },
     {
       slug: "marigold-filigree-toe-rings",
@@ -356,6 +380,7 @@
       reviewCount: 91,
       bestseller: false,
       inStock: true,
+      lowStockCount: 4,
       occasion: "party-wear",
       createdAt: "2026-11-15",
       glyphStyle: 1,
@@ -375,12 +400,6 @@
         "Set Includes": "Pair of 2 Toe Rings",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [72, 13, 4, 2, 0],
-      reviews: [
-        { author: "Radhika V.", date: "27 Nov 2026", rating: 5, title: "Festive charm", body: "Wore them with silk sarees during family celebrations. Crisp floral carving." },
-        { author: "Meenal S.", date: "18 Nov 2026", rating: 5, title: "Great fit", body: "Holds adjustment firmly once set to size." },
-        { author: "Gauri T.", date: "06 Nov 2026", rating: 4, title: "Slightly bold motif", body: "A bit wider than minimalist bands, ideal for festive outfits." },
-      ],
     },
     {
       slug: "ribbon-twist-toe-rings",
@@ -393,6 +412,7 @@
       reviewCount: 63,
       bestseller: false,
       inStock: false,
+      lowStockCount: 0,
       occasion: "daily-wear",
       createdAt: "2026-09-09",
       glyphStyle: 2,
@@ -412,12 +432,6 @@
         "Set Includes": "Pair of 2 Toe Rings",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [52, 8, 2, 1, 0],
-      reviews: [
-        { author: "Nandini K.", date: "15 Nov 2026", rating: 5, title: "Sleek and modern", body: "Does not look overly traditional—goes seamlessly with western outfits too." },
-        { author: "Pooja B.", date: "04 Nov 2026", rating: 5, title: "Super comfortable", body: "Forget I even have them on." },
-        { author: "Rekha M.", date: "24 Oct 2026", rating: 4, title: "Nice polish", body: "Clean finish and speedy shipping." },
-      ],
     },
     {
       slug: "aria-solitaire-band-ring",
@@ -430,6 +444,7 @@
       reviewCount: 176,
       bestseller: true,
       inStock: true,
+      lowStockCount: 3,
       occasion: "party-wear",
       createdAt: "2026-10-19",
       glyphStyle: 0,
@@ -445,16 +460,10 @@
         "Metal Purity": "925 Hallmarked Sterling Silver",
         "Weight": "3.4 g",
         "Stone": "6 mm Round Brilliant AAA Zirconia",
-        "Size": "Adjustable US 6\u20138 (Comfort Split)",
+        "Sizes Available": "Indian Ring Sizes 12 to 20",
         "Finish": "Platinum-tone Rhodium Plating",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [158, 13, 4, 1, 0],
-      reviews: [
-        { author: "Nidhi M.", date: "30 Nov 2026", rating: 5, title: "Looks like white gold", body: "The cathedral prongs let light pass right through the stone. Worn daily for weeks without any dulling." },
-        { author: "Sanya K.", date: "23 Nov 2026", rating: 5, title: "Perfect travel ring", body: "Bought this as a worry-free travel solitaire and ended up wearing it everywhere." },
-        { author: "Kriti P.", date: "13 Nov 2026", rating: 5, title: "Sparkle is unreal", body: "Very neatly balanced band width and smooth inside." },
-      ],
     },
     {
       slug: "reed-stackable-silver-ring",
@@ -467,6 +476,7 @@
       reviewCount: 104,
       bestseller: false,
       inStock: true,
+      lowStockCount: 4,
       occasion: "office-wear",
       createdAt: "2026-11-29",
       glyphStyle: 1,
@@ -482,16 +492,10 @@
         "Metal Purity": "925 Hallmarked Sterling Silver",
         "Weight": "2.2 g",
         "Band Width": "2.1 mm",
-        "Size": "Adjustable US 5.5\u20138",
+        "Sizes Available": "Indian Ring Sizes 12 to 20",
         "Finish": "High-gloss Rhodium Coat",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [86, 13, 4, 1, 0],
-      reviews: [
-        { author: "Tanya W.", date: "02 Dec 2026", rating: 5, title: "Stacks seamlessly", body: "Nests right underneath my Aria solitaire ring like a custom bridal set." },
-        { author: "Isha R.", date: "26 Nov 2026", rating: 5, title: "Minimal perfection", body: "Super sleek on the index finger too." },
-        { author: "Mitali J.", date: "19 Nov 2026", rating: 4, title: "Dainty silhouette", body: "Delicate profile and true-to-photo lustre." },
-      ],
     },
     {
       slug: "celeste-emerald-cut-ring",
@@ -504,6 +508,7 @@
       reviewCount: 49,
       bestseller: false,
       inStock: true,
+      lowStockCount: 2,
       occasion: "party-wear",
       createdAt: "2026-11-25",
       glyphStyle: 2,
@@ -519,16 +524,10 @@
         "Metal Purity": "925 Hallmarked Sterling Silver",
         "Weight": "6.1 g",
         "Center Stone": "9 mm x 7 mm Step-Cut AAA Zirconia",
-        "Size": "Adjustable US 6\u20138.5",
+        "Sizes Available": "Indian Ring Sizes 12 to 20",
         "Finish": "Triple Rhodium Mirror Finish",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [44, 4, 1, 0, 0],
-      reviews: [
-        { author: "Devika S.", date: "01 Dec 2026", rating: 5, title: "Art Deco vibe", body: "The step-cut facets reflect soft hall-of-mirrors flashes instead of harsh glare. Gorgeous piece." },
-        { author: "Roshni M.", date: "23 Nov 2026", rating: 5, title: "Luxury weight", body: "Feels substantial and sits squarely without spinning." },
-        { author: "Anjali H.", date: "14 Nov 2026", rating: 5, title: "Evening standout", body: "Arrived in a velvet presentation case." },
-      ],
     },
     {
       slug: "aurora-pearl-bar-pendant",
@@ -541,6 +540,7 @@
       reviewCount: 162,
       bestseller: true,
       inStock: true,
+      lowStockCount: 3,
       occasion: "office-wear",
       createdAt: "2026-10-28",
       glyphStyle: 0,
@@ -560,12 +560,6 @@
         "Finish": "Anti-tarnish Rhodium Polish",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [145, 13, 3, 1, 0],
-      reviews: [
-        { author: "Rhea C.", date: "29 Nov 2026", rating: 5, title: "Boardroom to dinner", body: "Sits cleanly at the collarbone and never flips upside down. The pearls have a lovely soft lustre." },
-        { author: "Nisha V.", date: "20 Nov 2026", rating: 5, title: "Gift hit", body: "Gifted this for my mother's anniversary and she wears it every weekend." },
-        { author: "Smita P.", date: "11 Nov 2026", rating: 5, title: "Tangle-free chain", body: "Fine yet sturdy chain links with an easy-to-hook extender." },
-      ],
     },
     {
       slug: "starlight-layered-chain",
@@ -578,6 +572,7 @@
       reviewCount: 88,
       bestseller: false,
       inStock: true,
+      lowStockCount: 3,
       occasion: "party-wear",
       createdAt: "2026-11-27",
       glyphStyle: 1,
@@ -597,12 +592,6 @@
         "Finish": "Mirror Rhodium Coat",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [73, 11, 3, 1, 0],
-      reviews: [
-        { author: "Aakanksha T.", date: "02 Dec 2026", rating: 5, title: "Zero tangling", body: "Pre-layered spacing is spot-on so both chains stay distinct throughout the evening." },
-        { author: "Zoya F.", date: "24 Nov 2026", rating: 5, title: "Shimmers softly", body: "The satellite beads catch candle light wonderfully." },
-        { author: "Vidya R.", date: "16 Nov 2026", rating: 4, title: "Very chic", body: "Looks great over scoop and V-neck tops." },
-      ],
     },
     {
       slug: "heirloom-herringbone-collar",
@@ -615,6 +604,7 @@
       reviewCount: 41,
       bestseller: false,
       inStock: true,
+      lowStockCount: 2,
       occasion: "party-wear",
       createdAt: "2026-11-30",
       glyphStyle: 2,
@@ -634,12 +624,6 @@
         "Packaging": "Rigid Keepsake Travel Case",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [40, 1, 0, 0, 0],
-      reviews: [
-        { author: "Sanjana K.", date: "03 Dec 2026", rating: 5, title: "Pure liquid silver", body: "Reflects light like a ribbon of mercury. Arrived flat in a dedicated keepsake box." },
-        { author: "Trisha N.", date: "28 Nov 2026", rating: 5, title: "Worth every rupee", body: "Heirloom heft and impeccable clasp tension." },
-        { author: "Madhuri B.", date: "21 Nov 2026", rating: 5, title: "Timeless statement", body: "Needs no other necklace—carries an entire outfit effortlessly." },
-      ],
     },
     {
       slug: "ghungroo-whisper-anklet",
@@ -652,6 +636,7 @@
       reviewCount: 148,
       bestseller: true,
       inStock: true,
+      lowStockCount: 4,
       occasion: "daily-wear",
       createdAt: "2026-09-30",
       glyphStyle: 0,
@@ -671,12 +656,6 @@
         "Clasp": "Heavy-duty S-Hook with Safety Loop",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [131, 13, 3, 1, 0],
-      reviews: [
-        { author: "Kavita N.", date: "29 Nov 2026", rating: 5, title: "Gentle musical chime", body: "Soft whisper sound rather than loud clinking. Worn in the shower daily with zero tarnish." },
-        { author: "Priya E.", date: "19 Nov 2026", rating: 5, title: "Sturdy chain", body: "Feels secure and doesn't pull at ankle hair." },
-        { author: "Arpita S.", date: "07 Nov 2026", rating: 5, title: "Ordered a second one", body: "Loved wearing one so much I came back to make it a pair." },
-      ],
     },
     {
       slug: "tiny-star-kids-anklet-pair",
@@ -689,6 +668,7 @@
       reviewCount: 74,
       bestseller: false,
       inStock: true,
+      lowStockCount: 5,
       occasion: "kids-wear",
       createdAt: "2026-11-18",
       glyphStyle: 1,
@@ -708,12 +688,6 @@
         "Set Includes": "Pair of 2 Kids Anklets",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [67, 6, 1, 0, 0],
-      reviews: [
-        { author: "Divya K.", date: "28 Nov 2026", rating: 5, title: "Baby-soft finish", body: "Checked every star edge by hand—totally smooth and gentle." },
-        { author: "Sushma R.", date: "17 Nov 2026", rating: 5, title: "Stays fastened", body: "My active 3-year-old wears them all day without the clasp opening." },
-        { author: "Anitha M.", date: "05 Nov 2026", rating: 5, title: "Adorable keepsake", body: "Came with a cute care pouch and authenticity card." },
-      ],
     },
     {
       slug: "cascadia-double-strand-anklet",
@@ -726,6 +700,7 @@
       reviewCount: 52,
       bestseller: false,
       inStock: false,
+      lowStockCount: 0,
       occasion: "party-wear",
       createdAt: "2026-11-26",
       glyphStyle: 2,
@@ -745,12 +720,6 @@
         "Finish": "Anti-tarnish Rhodium Finish",
         "Certification": "ARGENT 925 Authenticity Card",
       },
-      histogram: [43, 7, 2, 0, 0],
-      reviews: [
-        { author: "Vanshika G.", date: "22 Nov 2026", rating: 5, title: "Resort-ready shine", body: "Glitters softly against tanned ankles and layers cleanly in one clasp." },
-        { author: "Komal A.", date: "13 Nov 2026", rating: 5, title: "Zero snagging", body: "Bezel settings keep the stones completely smooth against hems." },
-        { author: "Ritika P.", date: "01 Nov 2026", rating: 4, title: "Stunning drape", body: "Hope it restocks soon—my friend wants one too." },
-      ],
     },
   ];
 
@@ -766,9 +735,11 @@
     announcementIdx: 0,
     heroIdx: 0,
     heroTimer: null,
+    brandIdx: 0,
+    brandTimer: null,
     announcementTimer: null,
     testimonialIdx: 0,
-    cart: [], // [{ slug, qty }]
+    cart: [], // [{ slug, qty, size }]
     collectionFilters: {
       inStock: false,
       outOfStock: false,
@@ -782,6 +753,7 @@
     activePdpSlug: null,
     pdpSlideIdx: 0,
     pdpQty: 1,
+    pdpRingSize: "14",
     lastFocusedBeforeDialog: null,
   };
 
@@ -813,7 +785,7 @@
     let out = '<span class="stars-row" aria-label="' + rating + ' out of 5 stars">';
     for (let i = 1; i <= 5; i++) {
       const filled = i <= rounded ? "currentColor" : "none";
-      out += `<svg width="14" height="14" viewBox="0 0 24 24" fill="${filled}" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z"/></svg>`;
+      out += `<svg width="15" height="15" viewBox="0 0 24 24" fill="${filled}" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z"/></svg>`;
     }
     out += "</span>";
     return out;
@@ -1001,7 +973,7 @@
     `;
   }
 
-  function renderJewelleryScene(product, slideIdx = 0) {
+  function renderJewelleryScene(product, slideIdx = 0, aspect = "square") {
     const uid = ++svgUid;
     const bgId = `bg-${uid}`;
     const metalId = `mt-${uid}`;
@@ -1009,42 +981,50 @@
     const palette = product.palettes[slideIdx % product.palettes.length];
     const glyph = jewelleryGlyphPaths(product.category, product.glyphStyle, metalId, accentId);
 
+    const isPortrait = aspect === "portrait";
+    const vbHeight = isPortrait ? 400 : 320;
+    const centerY = isPortrait ? 200 : 160;
+    const yShift = isPortrait ? 40 : 0;
+
     let extraFrame = "";
-    let transform = "";
+    let transform = isPortrait ? `transform="translate(0, ${yShift})"` : "";
 
     if (slideIdx === 1) {
-      extraFrame = `<path d="M0 246 Q160 206 320 250 L320 320 L0 320 Z" fill="#ffffff" opacity="0.45"/>`;
-      transform = `transform="translate(160 160) rotate(-6) scale(1.04) translate(-160 -160)"`;
+      extraFrame = `<path d="M0 ${vbHeight - 74} Q160 ${vbHeight - 114} 320 ${vbHeight - 70} L320 ${vbHeight} L0 ${vbHeight} Z" fill="#ffffff" opacity="0.45"/>`;
+      transform = `transform="translate(160 ${centerY}) rotate(-6) scale(1.04) translate(-160 -160)"`;
     } else if (slideIdx === 2) {
       extraFrame = `
-        <circle cx="160" cy="160" r="118" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.7"/>
-        <circle cx="160" cy="160" r="96" fill="#ffffff" opacity="0.24"/>
+        <circle cx="160" cy="${centerY}" r="118" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.7"/>
+        <circle cx="160" cy="${centerY}" r="96" fill="#ffffff" opacity="0.24"/>
       `;
-      transform = `transform="translate(160 160) scale(1.16) translate(-160 -160)"`;
+      transform = `transform="translate(160 ${centerY}) scale(1.16) translate(-160 -160)"`;
     } else if (slideIdx === 3) {
       extraFrame = `
-        <rect x="34" y="34" width="252" height="252" rx="22" fill="#ffffff" opacity="0.58" stroke="#ffffff" stroke-width="2"/>
-        <rect x="52" y="52" width="216" height="216" rx="16" fill="url(#${bgId})" opacity="0.72"/>
-        <text x="160" y="270" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="4" fill="#595b67">ARGENT GIFT BOX</text>
+        <rect x="34" y="34" width="252" height="${vbHeight - 68}" rx="18" fill="#ffffff" opacity="0.58" stroke="#ffffff" stroke-width="2"/>
+        <rect x="52" y="52" width="216" height="${vbHeight - 104}" rx="12" fill="url(#${bgId})" opacity="0.72"/>
+        <text x="160" y="${vbHeight - 50}" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="4" fill="#595b67">ARGENT GIFT BOX</text>
       `;
-      transform = `transform="translate(160 154) scale(0.86) translate(-160 -160)"`;
+      transform = `transform="translate(160 ${centerY - 6}) scale(0.86) translate(-160 -160)"`;
     } else if (slideIdx === 4) {
       extraFrame = `
-        <rect x="26" y="26" width="268" height="268" rx="18" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
+        <rect x="26" y="26" width="268" height="${vbHeight - 52}" rx="14" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
         <g transform="translate(242, 62)">
           <circle cx="0" cy="0" r="24" fill="#ffffff" opacity="0.92"/>
           <circle cx="0" cy="0" r="20" fill="none" stroke="#d63d66" stroke-width="1"/>
           <text x="0" y="3" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#17171c">925</text>
         </g>
-        <text x="160" y="282" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="600" letter-spacing="2.5" fill="#4a4d57">HALLMARKED STERLING SILVER</text>
+        <text x="160" y="${vbHeight - 38}" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="600" letter-spacing="2.5" fill="#4a4d57">HALLMARKED STERLING SILVER</text>
       `;
-      transform = `transform="translate(160 156) scale(0.92) translate(-160 -160)"`;
+      transform = `transform="translate(160 ${centerY - 4}) scale(0.92) translate(-160 -160)"`;
     } else {
-      extraFrame = `<ellipse cx="160" cy="242" rx="84" ry="14" fill="#242833" opacity="0.07"/>`;
+      extraFrame = `
+        <path d="M0 ${vbHeight - 90} Q160 ${vbHeight - 125} 320 ${vbHeight - 85} L320 ${vbHeight} L0 ${vbHeight} Z" fill="#ffffff" opacity="0.34"/>
+        <ellipse cx="160" cy="${centerY + 86}" rx="86" ry="14" fill="#242833" opacity="0.07"/>
+      `;
     }
 
     return `
-      <svg viewBox="0 0 320 320" role="img" aria-label="${escapeHTML(product.name)} studio illustration">
+      <svg viewBox="0 0 320 ${vbHeight}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${escapeHTML(product.name)} studio illustration">
         <defs>
           <linearGradient id="${bgId}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${palette[0]}"/>
@@ -1062,49 +1042,20 @@
             <stop offset="100%" stop-color="#c3cbd9"/>
           </radialGradient>
         </defs>
-        <rect width="320" height="320" fill="url(#${bgId})"/>
+        <rect width="320" height="${vbHeight}" fill="url(#${bgId})"/>
         <circle cx="62" cy="58" r="54" fill="#ffffff" opacity="0.28"/>
-        <circle cx="272" cy="264" r="68" fill="#ffffff" opacity="0.2"/>
+        <circle cx="272" cy="${vbHeight - 56}" r="68" fill="#ffffff" opacity="0.2"/>
         ${extraFrame}
         <g ${transform}>
           ${glyph}
         </g>
-        <path d="M242 96 L245 104 L253 107 L245 110 L242 118 L239 110 L231 107 L239 104 Z" fill="#ffffff" opacity="0.88"/>
-        <path d="M84 222 L86 227 L91 229 L86 231 L84 236 L82 231 L77 229 L82 227 Z" fill="#ffffff" opacity="0.72"/>
+        <path d="M242 ${96 + yShift * 0.4} L245 ${104 + yShift * 0.4} L253 ${107 + yShift * 0.4} L245 ${110 + yShift * 0.4} L242 ${118 + yShift * 0.4} L239 ${110 + yShift * 0.4} L231 ${107 + yShift * 0.4} L239 ${104 + yShift * 0.4} Z" fill="#ffffff" opacity="0.88"/>
+        <path d="M84 ${222 + yShift} L86 ${227 + yShift} L91 ${229 + yShift} L86 ${231 + yShift} L84 ${236 + yShift} L82 ${231 + yShift} L77 ${229 + yShift} L82 ${227 + yShift} Z" fill="#ffffff" opacity="0.72"/>
       </svg>
     `;
   }
 
-  function renderBudgetGlyph(catSlug) {
-    const uid = ++svgUid;
-    const sample = PRODUCTS.find((p) => p.category === catSlug) || PRODUCTS[0];
-    const metalId = `bmt-${uid}`;
-    const accentId = `bac-${uid}`;
-    const glyph = jewelleryGlyphPaths(catSlug, sample.glyphStyle, metalId, accentId);
-
-    return `
-      <svg viewBox="0 0 320 320" aria-hidden="true">
-        <defs>
-          <linearGradient id="${metalId}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="40%" stop-color="#d2d8e4"/>
-            <stop offset="78%" stop-color="#7f899c"/>
-            <stop offset="100%" stop-color="#eef1f6"/>
-          </linearGradient>
-          <radialGradient id="${accentId}" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="65%" stop-color="#f7dce6"/>
-            <stop offset="100%" stop-color="#bcc5d4"/>
-          </radialGradient>
-        </defs>
-        <g transform="translate(160 160) scale(1.06) translate(-160 -160)">
-          ${glyph}
-        </g>
-      </svg>
-    `;
-  }
-
-  function renderCategoryGlyph(cat) {
+  function renderCategoryPortraitArt(cat) {
     const uid = ++svgUid;
     const sample = PRODUCTS.find((p) => p.category === cat.slug) || PRODUCTS[0];
     const bgId = `cbg-${uid}`;
@@ -1113,7 +1064,7 @@
     const glyph = jewelleryGlyphPaths(cat.slug, sample.glyphStyle, metalId, accentId);
 
     return `
-      <svg viewBox="0 0 320 320" aria-hidden="true">
+      <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <linearGradient id="${bgId}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${cat.bg[0]}"/>
@@ -1131,33 +1082,66 @@
             <stop offset="100%" stop-color="#bcc5d4"/>
           </radialGradient>
         </defs>
-        <rect width="320" height="320" fill="url(#${bgId})"/>
-        <g transform="translate(160 160) scale(1.06) translate(-160 -160)">
+        <rect width="320" height="400" fill="url(#${bgId})"/>
+        <path d="M0 305 Q160 265 320 315 L320 400 L0 400 Z" fill="#ffffff" opacity="0.38"/>
+        <circle cx="160" cy="195" r="102" fill="#ffffff" opacity="0.32"/>
+        <g transform="translate(160 200) scale(1.06) translate(-160 -160)">
           ${glyph}
         </g>
       </svg>
     `;
   }
 
-  function renderHeroArt(slideIdx) {
+  function renderHeroSlideBg(slideIdx) {
     const uid = ++svgUid;
+    const bgId = `hbg-${uid}`;
     const mId = `hm-${uid}`;
     const aId = `ha-${uid}`;
     const configs = [
-      { cat: "necklaces", variant: 0, ring: "#f2a7be" },
-      { cat: "rings", variant: 0, ring: "#b5bcd4" },
-      { cat: "bracelets", variant: 1, ring: "#e5b8b4" },
+      {
+        stops: ["#fff4f8", "#f9d8e5", "#e8c2d3"],
+        orb: "#ffffff",
+        ring: "#d63d66",
+        leftCat: "necklaces",
+        leftVar: 0,
+        rightCat: "bracelets",
+        rightVar: 1,
+      },
+      {
+        stops: ["#f7f6fc", "#e5e3f3", "#cfd6e8"],
+        orb: "#ffffff",
+        ring: "#7e89a8",
+        leftCat: "rings",
+        leftVar: 0,
+        rightCat: "earrings",
+        rightVar: 2,
+      },
+      {
+        stops: ["#fdf7f3", "#f4dfd6", "#e6c9d2"],
+        orb: "#ffffff",
+        ring: "#c47d94",
+        leftCat: "anklets",
+        leftVar: 0,
+        rightCat: "rings",
+        rightVar: 2,
+      },
     ];
     const cfg = configs[slideIdx % configs.length];
-    const glyph = jewelleryGlyphPaths(cfg.cat, cfg.variant, mId, aId);
+    const leftGlyph = jewelleryGlyphPaths(cfg.leftCat, cfg.leftVar, mId, aId);
+    const rightGlyph = jewelleryGlyphPaths(cfg.rightCat, cfg.rightVar, mId, aId);
 
     return `
-      <svg viewBox="0 0 360 300" aria-hidden="true">
+      <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
+          <linearGradient id="${bgId}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${cfg.stops[0]}"/>
+            <stop offset="52%" stop-color="${cfg.stops[1]}"/>
+            <stop offset="100%" stop-color="${cfg.stops[2]}"/>
+          </linearGradient>
           <linearGradient id="${mId}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="35%" stop-color="#dce1eb"/>
-            <stop offset="72%" stop-color="#8791a4"/>
+            <stop offset="38%" stop-color="#dce2ec"/>
+            <stop offset="74%" stop-color="#8791a4"/>
             <stop offset="100%" stop-color="#f2f5fa"/>
           </linearGradient>
           <radialGradient id="${aId}" cx="35%" cy="30%" r="70%">
@@ -1166,14 +1150,139 @@
             <stop offset="100%" stop-color="#c3cbd9"/>
           </radialGradient>
         </defs>
-        <rect x="20" y="16" width="320" height="268" rx="28" fill="#ffffff" opacity="0.46"/>
-        <circle cx="180" cy="150" r="108" fill="#ffffff" opacity="0.58"/>
-        <circle cx="180" cy="150" r="120" fill="none" stroke="${cfg.ring}" stroke-width="1.6" stroke-dasharray="5 6"/>
-        <g transform="translate(20, -10)">
+        <rect width="1440" height="520" fill="url(#${bgId})"/>
+        <path d="M0 370 Q380 290 760 365 T1440 340 L1440 520 L0 520 Z" fill="#ffffff" opacity="0.32"/>
+        <circle cx="720" cy="260" r="240" fill="${cfg.orb}" opacity="0.32"/>
+        <circle cx="240" cy="260" r="158" fill="#ffffff" opacity="0.34"/>
+        <circle cx="240" cy="260" r="176" fill="none" stroke="${cfg.ring}" stroke-width="1.2" stroke-dasharray="5 7" opacity="0.38"/>
+        <circle cx="1200" cy="260" r="158" fill="#ffffff" opacity="0.34"/>
+        <circle cx="1200" cy="260" r="176" fill="none" stroke="${cfg.ring}" stroke-width="1.2" stroke-dasharray="5 7" opacity="0.38"/>
+        <g transform="translate(80, 96) scale(1.02)">
+          ${leftGlyph}
+        </g>
+        <g transform="translate(1038, 102) scale(1.02)">
+          ${rightGlyph}
+        </g>
+        <path d="M460 112 L464 124 L476 128 L464 132 L460 144 L456 132 L444 128 L456 124 Z" fill="#ffffff" opacity="0.9"/>
+        <path d="M982 372 L985 381 L994 384 L985 387 L982 396 L979 387 L970 384 L979 381 Z" fill="#ffffff" opacity="0.86"/>
+      </svg>
+    `;
+  }
+
+  function buildSmoothScallopSeal(cx, cy, lobes, baseR, amp) {
+    const pts = lobes * 4;
+    const coords = [];
+    for (let i = 0; i < pts; i++) {
+      const theta = (i * Math.PI * 2) / pts;
+      const r = baseR + amp * Math.cos(lobes * theta);
+      coords.push([cx + r * Math.cos(theta), cy + r * Math.sin(theta)]);
+    }
+    let d = `M ${coords[0][0].toFixed(2)} ${coords[0][1].toFixed(2)}`;
+    for (let i = 1; i < coords.length; i++) {
+      d += ` L ${coords[i][0].toFixed(2)} ${coords[i][1].toFixed(2)}`;
+    }
+    return d + " Z";
+  }
+
+  const SCALLOP_SEAL_PATH = buildSmoothScallopSeal(100, 100, 16, 84, 7.5);
+
+  function renderScallopedBudgetBadge(tier) {
+    const uid = ++svgUid;
+    const gradId = `sc-${uid}`;
+    return `
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <radialGradient id="${gradId}" cx="38%" cy="32%" r="72%">
+            <stop offset="0%" stop-color="#ffedf3"/>
+            <stop offset="60%" stop-color="#fbd4e2"/>
+            <stop offset="100%" stop-color="#f3b8cd"/>
+          </radialGradient>
+        </defs>
+        <path d="${SCALLOP_SEAL_PATH}" fill="url(#${gradId})" stroke="#ee9fb9" stroke-width="1.5"/>
+        <circle cx="100" cy="100" r="68" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.9"/>
+        <text x="100" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600" letter-spacing="3" fill="#4a4d57">UNDER</text>
+        <text x="100" y="118" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="400" fill="#17171c">${tier.shortPrice}</text>
+      </svg>
+    `;
+  }
+
+  function renderTriptychArt(panel) {
+    const uid = ++svgUid;
+    const bgId = `tbg-${uid}`;
+    const mId = `tm-${uid}`;
+    const aId = `ta-${uid}`;
+    const glyph = jewelleryGlyphPaths(panel.cat, panel.variant, mId, aId);
+
+    return `
+      <svg viewBox="0 0 480 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="${bgId}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${panel.bg[0]}"/>
+            <stop offset="55%" stop-color="${panel.bg[1]}"/>
+            <stop offset="100%" stop-color="${panel.bg[2]}"/>
+          </linearGradient>
+          <linearGradient id="${mId}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="40%" stop-color="#dce1eb"/>
+            <stop offset="76%" stop-color="#8791a4"/>
+            <stop offset="100%" stop-color="#f3f5fa"/>
+          </linearGradient>
+          <radialGradient id="${aId}" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="60%" stop-color="#f9dde8"/>
+            <stop offset="100%" stop-color="#c3cbd9"/>
+          </radialGradient>
+        </defs>
+        <rect width="480" height="560" fill="url(#${bgId})"/>
+        <circle cx="240" cy="245" r="165" fill="#ffffff" opacity="0.28"/>
+        <path d="M0 400 Q240 345 480 410 L480 560 L0 560 Z" fill="#ffffff" opacity="0.18"/>
+        <g transform="translate(240 245) scale(1.42) translate(-160 -160)">
           ${glyph}
         </g>
-        <path d="M274 72 L277 82 L287 85 L277 88 L274 98 L271 88 L261 85 L271 82 Z" fill="#ffffff"/>
-        <path d="M84 212 L86 218 L92 220 L86 222 L84 228 L82 222 L76 220 L82 218 Z" fill="#ffffff" opacity="0.85"/>
+        <path d="M356 122 L360 132 L370 136 L360 140 L356 150 L352 140 L342 136 L352 132 Z" fill="#ffffff" opacity="0.88"/>
+      </svg>
+    `;
+  }
+
+  function renderBrandSlideBg(slide) {
+    const uid = ++svgUid;
+    const bgId = `bsbg-${uid}`;
+    const mId = `bsm-${uid}`;
+    const aId = `bsa-${uid}`;
+    const glyph = jewelleryGlyphPaths(slide.cat, slide.variant, mId, aId);
+
+    return `
+      <svg viewBox="0 0 1440 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="${bgId}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${slide.bg[0]}"/>
+            <stop offset="55%" stop-color="${slide.bg[1]}"/>
+            <stop offset="100%" stop-color="${slide.bg[2]}"/>
+          </linearGradient>
+          <linearGradient id="${mId}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="45%" stop-color="#d8dfe9"/>
+            <stop offset="100%" stop-color="#9ca6b8"/>
+          </linearGradient>
+          <radialGradient id="${aId}" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="65%" stop-color="${slide.accent}"/>
+            <stop offset="100%" stop-color="#a8b2c4"/>
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="440" fill="url(#${bgId})"/>
+        <circle cx="260" cy="220" r="190" fill="#ffffff" opacity="0.06"/>
+        <circle cx="1180" cy="220" r="210" fill="${slide.accent}" opacity="0.09"/>
+        <circle cx="720" cy="220" r="260" fill="none" stroke="${slide.accent}" stroke-width="1" stroke-dasharray="4 8" opacity="0.28"/>
+        <path d="M0 340 Q420 275 840 345 T1440 310 L1440 440 L0 440 Z" fill="#ffffff" opacity="0.05"/>
+        <g transform="translate(110, 62) scale(0.95)" opacity="0.48">
+          ${glyph}
+        </g>
+        <g transform="translate(1030, 58) scale(0.95)" opacity="0.48">
+          ${glyph}
+        </g>
+        <path d="M368 92 L371 101 L380 104 L371 107 L368 116 L365 107 L356 104 L365 101 Z" fill="${slide.accent}" opacity="0.8"/>
+        <path d="M1076 320 L1079 329 L1088 332 L1079 335 L1076 344 L1073 335 L1064 332 L1073 329 Z" fill="${slide.accent}" opacity="0.72"/>
       </svg>
     `;
   }
@@ -1187,7 +1296,7 @@
     const glyph = jewelleryGlyphPaths(occ.cat, variantMap[occ.slug] || 0, mId, aId);
 
     return `
-      <svg viewBox="0 0 320 240" aria-hidden="true">
+      <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <linearGradient id="${bgId}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="${occ.bg[0]}"/>
@@ -1214,46 +1323,28 @@
     `;
   }
 
-  function renderBrandBannerArt() {
-    const uid = ++svgUid;
-    const mId = `bm-${uid}`;
-    return `
-      <svg viewBox="0 0 260 220" aria-hidden="true">
-        <defs>
-          <linearGradient id="${mId}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="45%" stop-color="#d8dee9"/>
-            <stop offset="100%" stop-color="#9ca6b8"/>
-          </linearGradient>
-        </defs>
-        <circle cx="130" cy="110" r="90" fill="none" stroke="rgba(255,217,228,0.35)" stroke-width="1.5" stroke-dasharray="4 6"/>
-        <circle cx="130" cy="110" r="70" fill="rgba(255,255,255,0.06)" stroke="url(#${mId})" stroke-width="2.5"/>
-        <circle cx="130" cy="110" r="56" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-        <path d="M130 62 L134 73 L145 77 L134 81 L130 92 L126 81 L115 77 L126 73 Z" fill="#ffd9e4"/>
-        <text x="130" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="600" letter-spacing="4" fill="#ffffff">925</text>
-        <text x="130" y="143" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="600" letter-spacing="2.5" fill="#ffd9e4">STERLING SILVER</text>
-      </svg>
-    `;
-  }
-
   /* ========================================================================
      Shared Component Renderers
      ======================================================================== */
 
-  function renderProductCard(product) {
+  function renderProductCard(product, options = {}) {
+    const { showBestseller = true, showAddToCart = true } = options;
     const pct = discountPercent(product);
-    const badgeHTML = product.bestseller
-      ? `<span class="bestseller-badge">BESTSELLER</span>`
+    const badgeHTML =
+      showBestseller && product.bestseller
+        ? `<span class="bestseller-badge">BESTSELLER</span>`
+        : "";
+    const ctaHTML = showAddToCart
+      ? product.inStock
+        ? `<button type="button" class="btn-pink product-card-cta" data-add-to-cart="${escapeHTML(product.slug)}">ADD TO CART</button>`
+        : `<button type="button" class="btn-pink product-card-cta" disabled>SOLD OUT</button>`
       : "";
-    const ctaHTML = product.inStock
-      ? `<button type="button" class="btn-pink product-card-cta" data-add-to-cart="${escapeHTML(product.slug)}">ADD TO CART</button>`
-      : `<button type="button" class="btn-pink product-card-cta" disabled>SOLD OUT</button>`;
 
     return `
       <article class="product-card">
         <a href="#/product/${escapeHTML(product.slug)}" class="product-media-link" aria-label="View ${escapeHTML(product.name)}">
           ${badgeHTML}
-          ${renderJewelleryScene(product, 0)}
+          ${renderJewelleryScene(product, 0, "portrait")}
           <span class="rating-pill" aria-label="Rated ${product.rating} out of 5">
             <span>${product.rating.toFixed(1)}</span>
             <span class="star-icon" aria-hidden="true">&#9733;</span>
@@ -1275,7 +1366,7 @@
   }
 
   /* ========================================================================
-     HOME VIEW (10 Sections in Exact Brief Order)
+     HOME VIEW
      ======================================================================== */
 
   function renderHomeView() {
@@ -1285,30 +1376,9 @@
       .slice(0, 4);
 
     const heroSlides = [
-      {
-        cls: "hero-slide-1",
-        eyebrow: "PURE 925 STERLING SILVER",
-        heading: "Luminous Silver, Crafted for Every Day",
-        copy: "Hallmarked rhodium-finished silhouettes designed to move effortlessly from sunlit mornings to evening celebrations.",
-        ctaLabel: "SHOP NOW",
-        ctaHref: "#/collection",
-      },
-      {
-        cls: "hero-slide-2",
-        eyebrow: "THE SOLITAIRE EDIT",
-        heading: "Modern Rings That Stack With Ease",
-        copy: "Low-profile prongs, whisper-smooth shanks, and diamond-grade sparkle engineered for effortless comfort.",
-        ctaLabel: "SHOP RINGS",
-        ctaHref: "#/collection?category=rings",
-      },
-      {
-        cls: "hero-slide-3",
-        eyebrow: "GIFTING ATELIER",
-        heading: "Keepsake Silver Gifts Under \u20B92,999",
-        copy: "Every piece arrives in our signature blush box with a 925 authenticity card and complimentary polishing cloth.",
-        ctaLabel: "EXPLORE GIFTS",
-        ctaHref: "#/collection?maxPrice=2999",
-      },
+      { headline: "Pure 925 Sterling Silver" },
+      { headline: "The Solitaire Ring Edit" },
+      { headline: "Timeless Silver Gifting" },
     ];
 
     const trustItems = [
@@ -1332,60 +1402,40 @@
 
     const main = document.getElementById("main-content");
     main.innerHTML = `
-      <!-- 1. Hero Carousel -->
-      <section class="hero-section" aria-label="Featured highlights" id="hero-carousel">
+      <!-- 1. Full-Bleed Hero Slider (Edge Arrows, Short Headline Only) -->
+      <section class="hero-section" aria-roledescription="carousel" aria-label="Featured sterling collections" id="hero-carousel">
         <div class="hero-track" id="hero-track">
           ${heroSlides
             .map(
               (slide, i) => `
-            <div class="hero-slide ${slide.cls}" role="group" aria-roledescription="slide" aria-label="Slide ${i + 1} of ${heroSlides.length}">
-              <div class="hero-slide-inner">
-                <div class="hero-card">
-                  <span class="hero-eyebrow">${slide.eyebrow}</span>
-                  ${i === 0 ? `<h1 class="hero-heading">${slide.heading}</h1>` : `<h2 class="hero-heading">${slide.heading}</h2>`}
-                  <p class="hero-copy">${slide.copy}</p>
-                  <a href="${slide.ctaHref}" class="btn-pill-black">${slide.ctaLabel}</a>
-                </div>
-                <div class="hero-artwork">
-                  ${renderHeroArt(i)}
-                </div>
+            <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${heroSlides.length}">
+              <div class="hero-slide-bg">${renderHeroSlideBg(i)}</div>
+              <div class="hero-headline-wrap">
+                ${i === 0 ? `<h1 class="hero-headline">${slide.headline}</h1>` : `<h2 class="hero-headline">${slide.headline}</h2>`}
               </div>
             </div>
           `
             )
             .join("")}
         </div>
-        <button type="button" class="hero-arrow hero-arrow-prev" id="hero-prev" aria-label="Previous slide">
+        <button type="button" class="hero-arrow hero-arrow-prev" id="hero-prev" aria-label="Previous hero slide">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <button type="button" class="hero-arrow hero-arrow-next" id="hero-next" aria-label="Next slide">
+        <button type="button" class="hero-arrow hero-arrow-next" id="hero-next" aria-label="Next hero slide">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
         </button>
-        <div class="hero-dots" role="tablist" aria-label="Hero slide controls">
-          ${heroSlides
-            .map(
-              (_, i) =>
-                `<button type="button" class="hero-dot" role="tab" data-hero-dot="${i}" aria-label="Go to slide ${i + 1}" aria-selected="${i === 0 ? "true" : "false"}"></button>`
-            )
-            .join("")}
-        </div>
+        <p class="visually-hidden" id="hero-status" role="status" aria-live="polite"></p>
       </section>
 
-      <!-- 2. Category Circles -->
-      <section class="section-block" aria-labelledby="cat-heading">
+      <!-- 2. Categories (Rectangular Portrait Tiles, No Heading/Subtitle) -->
+      <section class="category-section" aria-label="Shop by category">
         <div class="container">
-          <div class="section-header section-header-center">
-            <h2 class="section-title" id="cat-heading">Shop by Category</h2>
-            <p class="section-subtitle">Explore hallmarked 925 sterling silver across six signature silhouettes</p>
-          </div>
           <div class="category-grid">
             ${CATEGORIES.map(
               (cat) => `
-              <a href="#/collection?category=${cat.slug}" class="category-circle-card">
-                <div class="category-ring">
-                  <div class="category-circle-inner">
-                    ${renderCategoryGlyph(cat)}
-                  </div>
+              <a href="#/collection?category=${cat.slug}" class="category-tile-card">
+                <div class="category-portrait-frame">
+                  ${renderCategoryPortraitArt(cat)}
                 </div>
                 <span class="category-label">${cat.label}</span>
               </a>
@@ -1399,29 +1449,29 @@
       <section class="section-block" style="padding-top: 0;" aria-labelledby="bestsellers-heading">
         <div class="container">
           <div class="section-header">
-            <div>
-              <h2 class="section-title" id="bestsellers-heading">Best Sellers</h2>
-            </div>
-            <a href="#/collection?sort=best-selling" class="section-link">View all</a>
+            <h2 class="section-title" id="bestsellers-heading">Best Sellers</h2>
           </div>
           <div class="product-grid">
-            ${bestSellers.map(renderProductCard).join("")}
+            ${bestSellers.map((p) => renderProductCard(p, { showBestseller: true, showAddToCart: true })).join("")}
+          </div>
+          <div class="section-footer-cta">
+            <a href="#/collection?sort=best-selling" class="btn-view-all">View all</a>
           </div>
         </div>
       </section>
 
-      <!-- 4. Trust Bar -->
-      <section class="trust-bar-section" aria-label="Atelier guarantees">
-        <div class="container">
-          <ul class="trust-bar-grid">
+      <!-- 4. Trust Strip (4 Large Pink Rounded Cards, Wide Container) -->
+      <section class="trust-cards-section" aria-label="Atelier guarantees">
+        <div class="wide-container">
+          <ul class="trust-cards-grid">
             ${trustItems
               .map(
                 (item) => `
-              <li class="trust-bar-item">
-                <span class="trust-icon-circle" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+              <li class="trust-pink-card">
+                <span class="trust-pink-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
                 </span>
-                <span class="trust-bar-label">${item.label}</span>
+                <span class="trust-pink-label">${item.label}</span>
               </li>
             `
               )
@@ -1430,67 +1480,87 @@
         </div>
       </section>
 
-      <!-- 5. Shop Under Budget -->
+      <!-- 5. Shop Under Budget (Pink Scalloped Circular Badges + Repeated Label Below) -->
       <section class="section-block" aria-labelledby="budget-heading">
         <div class="container">
-          <div class="section-header section-header-center">
+          <div class="section-header">
             <h2 class="section-title" id="budget-heading">Shop Under Budget</h2>
-            <p class="section-subtitle">Curated pure silver finds thoughtfully priced for gifting and self-treats</p>
           </div>
           <div class="budget-grid">
-            ${BUDGET_TIERS.map((tier) => `
-                <a href="#/collection?maxPrice=${tier.maxPrice}" class="budget-tile ${tier.cls}">
-                  <span class="budget-kicker">${tier.kicker}</span>
-                  <div class="budget-svg-wrap">
-                    ${renderBudgetGlyph(tier.cat)}
-                  </div>
-                  <span class="budget-price">${tier.label}</span>
-                </a>
-              `).join("")}
+            ${BUDGET_TIERS.map(
+              (tier) => `
+              <a href="#/collection?maxPrice=${tier.maxPrice}" class="budget-badge-card">
+                <div class="budget-scallop-wrap">
+                  ${renderScallopedBudgetBadge(tier)}
+                </div>
+                <span class="budget-below-label">${tier.label}</span>
+              </a>
+            `
+            ).join("")}
           </div>
         </div>
       </section>
 
-      <!-- 6. New Arrivals -->
-      <section class="section-block" style="padding-top: 0;" aria-labelledby="new-arrivals-heading">
+      <!-- 6. Full-Bleed Triptych Banner (3 Panels) -->
+      <section class="triptych-section" aria-label="Editorial silver highlights">
+        <div class="triptych-grid">
+          ${TRIPTYCH_PANELS.map(
+            (panel) => `
+            <a href="${panel.href}" class="triptych-panel">
+              ${renderTriptychArt(panel)}
+              <div class="triptych-caption">
+                <span class="triptych-title">${panel.title}</span>
+              </div>
+            </a>
+          `
+          ).join("")}
+        </div>
+      </section>
+
+      <!-- 7. New Arrivals -->
+      <section class="section-block" aria-labelledby="new-arrivals-heading">
         <div class="container">
           <div class="section-header">
-            <div>
-              <h2 class="section-title" id="new-arrivals-heading">New Arrivals</h2>
-            </div>
-            <a href="#/collection?sort=date-new-old" class="section-link">View all</a>
+            <h2 class="section-title" id="new-arrivals-heading">New Arrivals</h2>
           </div>
           <div class="product-grid">
-            ${newArrivals.map(renderProductCard).join("")}
+            ${newArrivals.map((p) => renderProductCard(p, { showBestseller: true, showAddToCart: true })).join("")}
+          </div>
+          <div class="section-footer-cta">
+            <a href="#/collection?sort=date-new-old" class="btn-view-all">View all</a>
           </div>
         </div>
       </section>
 
-      <!-- 7. Brand Banner -->
-      <section class="brand-banner-wrap" aria-labelledby="brand-banner-heading">
-        <div class="container">
-          <div class="brand-banner">
-            <div>
-              <p class="brand-banner-eyebrow">ARGENT SILVER ATELIER</p>
-              <h2 class="brand-banner-title" id="brand-banner-heading">Pure 925 Sterling, Finished to Endure</h2>
-              <p class="brand-banner-text">
-                Every ARGENT piece begins with ethically refined 92.5% pure silver and receives a skin-safe rhodium finish that shrugs off daily humidity. Hallmarked, hypoallergenic, and designed to stay luminous season after season.
-              </p>
-              <a href="#/collection" class="btn-banner-light">Explore Collection</a>
+      <!-- 8. Full-Bleed Brand Slideshow Band -->
+      <section class="brand-slideshow-section" aria-roledescription="carousel" aria-label="ARGENT craftsmanship showcase" id="brand-carousel">
+        <div class="brand-track" id="brand-track">
+          ${BRAND_SLIDES.map(
+            (slide, i) => `
+            <div class="brand-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${BRAND_SLIDES.length}">
+              <div class="brand-slide-bg">${renderBrandSlideBg(slide)}</div>
+              <div class="brand-slide-overlay">
+                <p class="brand-slide-kicker">${slide.kicker}</p>
+                <h2 class="brand-slide-title">${slide.title}</h2>
+              </div>
             </div>
-            <div class="brand-banner-art">
-              ${renderBrandBannerArt()}
-            </div>
-          </div>
+          `
+          ).join("")}
         </div>
+        <button type="button" class="hero-arrow hero-arrow-prev" id="brand-prev" aria-label="Previous brand story slide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="hero-arrow hero-arrow-next" id="brand-next" aria-label="Next brand story slide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <p class="visually-hidden" id="brand-status" role="status" aria-live="polite"></p>
       </section>
 
-      <!-- 8. Shop By Occasion -->
-      <section class="section-block" style="padding-top: var(--space-4);" aria-labelledby="occasion-heading">
+      <!-- 9. Shop By Occasion -->
+      <section class="section-block" aria-labelledby="occasion-heading">
         <div class="container">
-          <div class="section-header section-header-center">
+          <div class="section-header">
             <h2 class="section-title" id="occasion-heading">Shop By Occasion</h2>
-            <p class="section-subtitle">Effortless sterling styles matched to every moment on your calendar</p>
           </div>
           <div class="occasion-grid">
             ${OCCASIONS.map(
@@ -1501,7 +1571,6 @@
                 </div>
                 <div class="occasion-caption">
                   <span>${occ.label}</span>
-                  <span aria-hidden="true">&rarr;</span>
                 </div>
               </a>
             `
@@ -1510,29 +1579,25 @@
         </div>
       </section>
 
-      <!-- 9. Testimonials -->
-      <section class="section-block testimonials-section" aria-labelledby="testimonials-heading">
+      <!-- 10. Single-Review Testimonials Carousel -->
+      <section class="section-block testimonials-section" aria-roledescription="carousel" aria-labelledby="testimonials-heading">
         <div class="container">
-          <div class="section-header section-header-center">
-            <h2 class="section-title" id="testimonials-heading">Loved by Silver Collectors</h2>
-            <div class="testimonial-summary">
-              ${renderStarsHTML(5)}
-              <span><strong>4.9 / 5</strong> &middot; Based on 1,240+ verified reviews</span>
-            </div>
+          <div class="section-header">
+            <h2 class="section-title" id="testimonials-heading">What Our Customers Say</h2>
           </div>
-          <div class="testimonial-controls">
-            <button type="button" class="carousel-circle-btn" id="testimonial-prev" aria-label="Previous testimonials">
+          <div class="testimonial-carousel">
+            <button type="button" class="carousel-circle-btn" id="testimonial-prev" aria-label="Previous customer review">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
-            <button type="button" class="carousel-circle-btn" id="testimonial-next" aria-label="Next testimonials">
+            <div class="testimonial-single" id="testimonial-single" aria-live="polite"></div>
+            <button type="button" class="carousel-circle-btn" id="testimonial-next" aria-label="Next customer review">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           </div>
-          <div class="testimonial-grid" id="testimonial-grid"></div>
         </div>
       </section>
 
-      <!-- 10. SEO Text Block -->
+      <!-- 11. SEO Text Block -->
       <section class="seo-section" aria-labelledby="seo-heading">
         <div class="container">
           <div class="seo-inner">
@@ -1549,40 +1614,31 @@
     `;
 
     state.heroIdx = 0;
+    state.brandIdx = 0;
     state.testimonialIdx = 0;
     bindHomeCarousels();
-    renderTestimonialCards();
+    renderSingleTestimonial();
   }
 
   function bindHomeCarousels() {
-    const track = document.getElementById("hero-track");
-    const prevBtn = document.getElementById("hero-prev");
-    const nextBtn = document.getElementById("hero-next");
-    const dots = document.querySelectorAll("[data-hero-dot]");
-    const section = document.getElementById("hero-carousel");
-    const slideCount = 3;
+    // 1. Hero Slider
+    const heroTrack = document.getElementById("hero-track");
+    const heroSection = document.getElementById("hero-carousel");
+    const heroStatus = document.getElementById("hero-status");
+    const heroCount = 3;
 
-    const updateHero = (idx) => {
-      state.heroIdx = (idx + slideCount) % slideCount;
-      if (track) {
-        track.style.transform = `translateX(-${state.heroIdx * 100}%)`;
+    const updateHero = (idx, announce = false) => {
+      state.heroIdx = (idx + heroCount) % heroCount;
+      if (heroTrack) {
+        heroTrack.style.transform = `translateX(-${state.heroIdx * 100}%)`;
       }
-      dots.forEach((dot, i) => {
-        dot.setAttribute("aria-selected", i === state.heroIdx ? "true" : "false");
-      });
+      if (announce && heroStatus) {
+        heroStatus.textContent = `Slide ${state.heroIdx + 1} of ${heroCount}`;
+      }
     };
 
-    prevBtn?.addEventListener("click", () => updateHero(state.heroIdx - 1));
-    nextBtn?.addEventListener("click", () => updateHero(state.heroIdx + 1));
-    dots.forEach((dot) => {
-      dot.addEventListener("click", () => updateHero(Number(dot.dataset.heroDot)));
-    });
-
-    const startHeroTimer = () => {
-      stopHeroTimer();
-      if (prefersReducedMotion()) return;
-      state.heroTimer = window.setInterval(() => updateHero(state.heroIdx + 1), 6000);
-    };
+    document.getElementById("hero-prev")?.addEventListener("click", () => updateHero(state.heroIdx - 1, true));
+    document.getElementById("hero-next")?.addEventListener("click", () => updateHero(state.heroIdx + 1, true));
 
     const stopHeroTimer = () => {
       if (state.heroTimer) {
@@ -1590,50 +1646,79 @@
         state.heroTimer = null;
       }
     };
+    const startHeroTimer = () => {
+      stopHeroTimer();
+      if (prefersReducedMotion()) return;
+      state.heroTimer = window.setInterval(() => updateHero(state.heroIdx + 1, false), 6000);
+    };
 
-    section?.addEventListener("pointerenter", stopHeroTimer);
-    section?.addEventListener("pointerleave", startHeroTimer);
-    section?.addEventListener("focusin", stopHeroTimer);
-    section?.addEventListener("focusout", startHeroTimer);
+    heroSection?.addEventListener("pointerenter", stopHeroTimer);
+    heroSection?.addEventListener("pointerleave", startHeroTimer);
+    heroSection?.addEventListener("focusin", stopHeroTimer);
+    heroSection?.addEventListener("focusout", startHeroTimer);
     startHeroTimer();
 
+    // 2. Full-Bleed Brand Slideshow Band
+    const brandTrack = document.getElementById("brand-track");
+    const brandSection = document.getElementById("brand-carousel");
+    const brandStatus = document.getElementById("brand-status");
+    const brandCount = BRAND_SLIDES.length;
+
+    const updateBrand = (idx, announce = false) => {
+      state.brandIdx = (idx + brandCount) % brandCount;
+      if (brandTrack) {
+        brandTrack.style.transform = `translateX(-${state.brandIdx * 100}%)`;
+      }
+      if (announce && brandStatus) {
+        brandStatus.textContent = `Atelier slide ${state.brandIdx + 1} of ${brandCount}`;
+      }
+    };
+
+    document.getElementById("brand-prev")?.addEventListener("click", () => updateBrand(state.brandIdx - 1, true));
+    document.getElementById("brand-next")?.addEventListener("click", () => updateBrand(state.brandIdx + 1, true));
+
+    const stopBrandTimer = () => {
+      if (state.brandTimer) {
+        window.clearInterval(state.brandTimer);
+        state.brandTimer = null;
+      }
+    };
+    const startBrandTimer = () => {
+      stopBrandTimer();
+      if (prefersReducedMotion()) return;
+      state.brandTimer = window.setInterval(() => updateBrand(state.brandIdx + 1, false), 5500);
+    };
+
+    brandSection?.addEventListener("pointerenter", stopBrandTimer);
+    brandSection?.addEventListener("pointerleave", startBrandTimer);
+    brandSection?.addEventListener("focusin", stopBrandTimer);
+    brandSection?.addEventListener("focusout", startBrandTimer);
+    startBrandTimer();
+
+    // 3. Single-Review Testimonials Carousel
     document.getElementById("testimonial-prev")?.addEventListener("click", () => {
       state.testimonialIdx = (state.testimonialIdx - 1 + TESTIMONIALS.length) % TESTIMONIALS.length;
-      renderTestimonialCards();
+      renderSingleTestimonial();
     });
 
     document.getElementById("testimonial-next")?.addEventListener("click", () => {
       state.testimonialIdx = (state.testimonialIdx + 1) % TESTIMONIALS.length;
-      renderTestimonialCards();
+      renderSingleTestimonial();
     });
   }
 
-  function renderTestimonialCards() {
-    const grid = document.getElementById("testimonial-grid");
-    if (!grid) return;
-    const isDesktop = window.innerWidth >= 820;
-    const count = isDesktop ? 3 : 1;
-    const items = [];
-    for (let i = 0; i < count; i++) {
-      items.push(TESTIMONIALS[(state.testimonialIdx + i) % TESTIMONIALS.length]);
-    }
-    grid.innerHTML = items
-      .map(
-        (t) => `
-      <article class="testimonial-card">
-        ${renderStarsHTML(t.rating)}
-        <p class="testimonial-quote">&ldquo;${escapeHTML(t.quote)}&rdquo;</p>
-        <div class="testimonial-author">
-          <div>
-            <div class="testimonial-name">${escapeHTML(t.name)}</div>
-            <div class="testimonial-meta">${escapeHTML(t.city)} &middot; ${escapeHTML(t.product)}</div>
-          </div>
-          <span class="verified-tag">Verified</span>
-        </div>
-      </article>
-    `
-      )
-      .join("");
+  function renderSingleTestimonial() {
+    const slot = document.getElementById("testimonial-single");
+    if (!slot) return;
+    const t = TESTIMONIALS[state.testimonialIdx % TESTIMONIALS.length];
+    slot.innerHTML = `
+      ${renderStarsHTML(t.rating)}
+      <p class="testimonial-quote">&ldquo;${escapeHTML(t.quote)}&rdquo;</p>
+      <div class="testimonial-reviewer">
+        <span class="testimonial-name">${escapeHTML(t.name)} &middot; ${escapeHTML(t.city)}</span>
+        <a href="#/product/${escapeHTML(t.productSlug)}" class="testimonial-product-link">${escapeHTML(t.product)}</a>
+      </div>
+    `;
   }
 
   /* ========================================================================
@@ -1772,19 +1857,34 @@
     const filtered = getFilteredProducts();
     const heading = getCollectionHeading();
     const countLabel = `${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+    const sortOptions = [
+      { value: "featured", label: "Featured" },
+      { value: "best-selling", label: "Best selling" },
+      { value: "alpha-az", label: "Alphabetically, A-Z" },
+      { value: "alpha-za", label: "Alphabetically, Z-A" },
+      { value: "price-low-high", label: "Price, low to high" },
+      { value: "price-high-low", label: "Price, high to low" },
+      { value: "date-old-new", label: "Date, old to new" },
+      { value: "date-new-old", label: "Date, new to old" },
+    ];
 
     const main = document.getElementById("main-content");
     main.innerHTML = `
       <section class="collection-page">
-        <div class="container">
-          <header class="collection-header">
+        <!-- Full-Width Collection Banner -->
+        <header class="collection-banner">
+          <div class="container">
+            <span class="collection-banner-offer">Atelier Offer &middot; Flat 10% Off First Order &middot; Code ARGENT10</span>
             <h1 class="collection-title">${escapeHTML(heading)}</h1>
-            <p class="collection-desc">Certified 925 sterling silver pieces finished with skin-safe rhodium coating and backed by our 6-month warranty.</p>
-          </header>
+            <p class="collection-banner-copy">Hallmarked 925 sterling silver finished with skin-safe rhodium plating, insured delivery, and a 6-month finish warranty.</p>
+          </div>
+        </header>
 
+        <div class="collection-container">
+          <!-- Toolbar: Filter Left, Inline Sort By + Product Count Right -->
           <div class="collection-toolbar">
             <button type="button" class="filter-trigger-btn" id="open-filter-drawer" aria-controls="filter-drawer">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="4" y1="6" x2="20" y2="6"/>
                 <circle cx="9" cy="6" r="2.2" fill="#ffffff"/>
                 <line x1="4" y1="12" x2="20" y2="12"/>
@@ -1792,16 +1892,32 @@
                 <line x1="4" y1="18" x2="20" y2="18"/>
                 <circle cx="10" cy="18" r="2.2" fill="#ffffff"/>
               </svg>
-              <span>Filter and sort</span>
+              <span>Filter</span>
             </button>
-            <span class="collection-count" id="collection-count">${countLabel}</span>
+
+            <div class="collection-toolbar-right">
+              <div class="toolbar-sort-wrap">
+                <label class="toolbar-sort-label" for="collection-sort-select">Sort by:</label>
+                <select id="collection-sort-select" class="toolbar-sort-select">
+                  ${sortOptions
+                    .map(
+                      (opt) =>
+                        `<option value="${opt.value}" ${state.collectionFilters.sort === opt.value ? "selected" : ""}>${opt.label}</option>`
+                    )
+                    .join("")}
+                </select>
+              </div>
+              <span class="collection-count" id="collection-count">${countLabel}</span>
+            </div>
           </div>
 
           ${renderActiveFilterPills()}
 
           ${
             filtered.length > 0
-              ? `<div class="product-grid" id="collection-grid">${filtered.map(renderProductCard).join("")}</div>`
+              ? `<div class="product-grid" id="collection-grid">${filtered
+                  .map((p) => renderProductCard(p, { showBestseller: false, showAddToCart: true }))
+                  .join("")}</div>`
               : `
             <div class="empty-state">
               <h2 class="empty-state-title">No silver pieces match your filters</h2>
@@ -1815,6 +1931,10 @@
     `;
 
     document.getElementById("open-filter-drawer")?.addEventListener("click", openFilterDrawer);
+    document.getElementById("collection-sort-select")?.addEventListener("change", (e) => {
+      state.collectionFilters.sort = e.target.value;
+      renderCollectionView();
+    });
     document.getElementById("inline-clear-filters")?.addEventListener("click", resetCollectionFilters);
     document.getElementById("empty-clear-filters")?.addEventListener("click", resetCollectionFilters);
 
@@ -1848,17 +1968,22 @@
     document.getElementById("filter-out-of-stock").checked = f.outOfStock;
     document.getElementById("filter-price-from").value = f.priceFrom;
     document.getElementById("filter-price-to").value = f.priceTo;
-    document.getElementById("filter-sort-select").value = f.sort;
 
     const chipsWrap = document.getElementById("filter-category-chips");
-    chipsWrap.innerHTML = CATEGORIES.map(
-      (cat) => `
-      <label class="filter-chip-label">
-        <input type="checkbox" name="category" value="${cat.slug}" ${f.categories.includes(cat.slug) ? "checked" : ""}>
-        <span>${cat.label}</span>
-      </label>
-    `
-    ).join("");
+    chipsWrap.innerHTML = CATEGORIES.map((cat) => {
+      const catCount = PRODUCTS.filter((p) => p.category === cat.slug).length;
+      return `
+        <label class="checkbox-row">
+          <input type="checkbox" name="category" value="${cat.slug}" ${f.categories.includes(cat.slug) ? "checked" : ""}>
+          <span>${cat.label} <span class="muted-count">(${catCount})</span></span>
+        </label>
+      `;
+    }).join("");
+
+    // Keep all facet rows collapsed by default when opening the drawer
+    document.querySelectorAll("#filter-drawer .filter-facet").forEach((d) => {
+      d.open = false;
+    });
 
     const count = getFilteredProducts().length;
     document.getElementById("filter-drawer-count").textContent =
@@ -1879,7 +2004,7 @@
       categories: [],
       occasion: "",
       query: "",
-      sort: "featured",
+      sort: state.collectionFilters.sort || "featured",
     };
     if (window.location.hash !== "#/collection") {
       window.location.hash = "#/collection";
@@ -1897,45 +2022,45 @@
     state.activePdpSlug = product.slug;
     state.pdpSlideIdx = 0;
     state.pdpQty = 1;
+    state.pdpRingSize = "14";
 
+    const isRing = product.category === "rings";
     const savings = product.comparePrice - product.salePrice;
     const related = [
       ...PRODUCTS.filter((p) => p.category === product.category && p.slug !== product.slug),
       ...PRODUCTS.filter((p) => p.category !== product.category && p.bestseller),
     ].slice(0, 4);
 
-    const totalHist = product.histogram.reduce((a, b) => a + b, 0) || 1;
+    const ringSizeHTML = isRing
+      ? `
+        <div class="ring-size-block" role="group" aria-labelledby="ring-size-label">
+          <span class="ring-size-label" id="ring-size-label">Ring Size: <strong id="selected-ring-size">${state.pdpRingSize}</strong></span>
+          <div class="ring-size-pills">
+            ${RING_SIZES.map(
+              (sz) => `
+              <button type="button" class="size-pill ${sz === state.pdpRingSize ? "is-selected" : ""}" data-ring-size="${sz}" aria-pressed="${sz === state.pdpRingSize ? "true" : "false"}">${sz}</button>
+            `
+            ).join("")}
+          </div>
+        </div>
+      `
+      : "";
 
     const main = document.getElementById("main-content");
     main.innerHTML = `
       <article class="product-page">
         <div class="container">
-          <nav class="breadcrumbs" aria-label="Breadcrumb">
-            <a href="#/">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="#/collection?category=${escapeHTML(product.category)}">${escapeHTML(product.categoryLabel)}</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">${escapeHTML(product.name)}</span>
-          </nav>
-
           <div class="pdp-grid">
-            <!-- Left Column: Gallery -->
+            <!-- Left Column: Square-Edged Gallery with Side Arrows + Thumbnails Below -->
             <div class="pdp-gallery">
               <div class="pdp-stage-wrap">
-                <button type="button" class="pdp-zoom-btn" id="pdp-zoom-btn" aria-label="Zoom product image">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7"/>
-                    <path d="M21 21l-4.35-4.35"/>
-                    <path d="M11 8v6M8 11h6"/>
-                  </svg>
+                <button type="button" class="pdp-stage-arrow pdp-stage-arrow-prev" id="pdp-prev-slide" aria-label="Previous product image">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
                 </button>
-                <div id="pdp-main-stage">${renderJewelleryScene(product, 0)}</div>
-              </div>
-
-              <div class="pdp-gallery-nav">
-                <button type="button" class="gallery-arrow-btn" id="pdp-prev-slide" aria-label="Previous gallery image">&lsaquo;</button>
-                <span class="pdp-gallery-counter" id="pdp-gallery-counter">1/5</span>
-                <button type="button" class="gallery-arrow-btn" id="pdp-next-slide" aria-label="Next gallery image">&rsaquo;</button>
+                <div id="pdp-main-stage">${renderJewelleryScene(product, 0, "square")}</div>
+                <button type="button" class="pdp-stage-arrow pdp-stage-arrow-next" id="pdp-next-slide" aria-label="Next product image">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
               </div>
 
               <div class="pdp-thumbs" role="tablist" aria-label="Product gallery views">
@@ -1943,7 +2068,7 @@
                   .map(
                     (idx) => `
                   <button type="button" class="pdp-thumb-btn ${idx === 0 ? "is-active" : ""}" data-pdp-thumb="${idx}" role="tab" aria-selected="${idx === 0 ? "true" : "false"}" aria-label="View angle ${idx + 1}">
-                    ${renderJewelleryScene(product, idx)}
+                    ${renderJewelleryScene(product, idx, "square")}
                   </button>
                 `
                   )
@@ -1958,12 +2083,13 @@
                 <p class="pdp-subtitle">MADE WITH PURE STERLING 925 SILVER</p>
               </div>
 
-              <div class="pdp-trust-line">
-                ${renderStarsHTML(product.rating)}
-                <span class="tabular"><strong>${product.rating.toFixed(1)}</strong> (${product.reviewCount} reviews)</span>
-                <span aria-hidden="true">&middot;</span>
-                <a href="#pdp-reviews-anchor" id="jump-to-reviews">Read reviews</a>
-              </div>
+              <p class="pdp-trusted-line">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l7 3v5.5c0 4.6-3 8.1-7 9.5-4-1.4-7-4.9-7-9.5V6l7-3Z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <span>Trusted by 18,000+ sterling collectors across India</span>
+              </p>
 
               <div class="pdp-price-block">
                 <div class="pdp-price-row">
@@ -1974,69 +2100,72 @@
                 <p class="pdp-tax-note">Taxes included.</p>
               </div>
 
-              <div class="pdp-stock-row">
-                <span class="stock-dot ${product.inStock ? "in-stock" : "out-of-stock"}" aria-hidden="true"></span>
-                <span>${product.inStock ? "IN STOCK \u2014 READY TO SHIP" : "OUT OF STOCK \u2014 RESTOCKING SOON"}</span>
-              </div>
+              <p class="pdp-low-stock">
+                <span class="stock-dot ${product.inStock ? "low-stock" : "out-of-stock"}" aria-hidden="true"></span>
+                <span>${
+                  product.inStock
+                    ? `Low stock \u2014 only ${product.lowStockCount || 3} piece${(product.lowStockCount || 3) === 1 ? "" : "s"} left in our Bengaluru studio`
+                    : "Currently sold out \u2014 next small-batch restock in 5 days"
+                }</span>
+              </p>
 
-              <!-- Trust Icons 2x2 Grid -->
-              <div class="pdp-trust-grid" aria-label="Product guarantees">
-                <div class="pdp-trust-cell">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h11a5 5 0 1 1 0 10H9"/><path d="M7 6l-4 4 4 4"/></svg>
-                  <span>Easy 7 Day Return</span>
-                </div>
-                <div class="pdp-trust-cell">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="10" rx="1.5"/><path d="M15 9h4l3 3.5V16h-7V9Z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>
-                  <span>Free Shipping</span>
-                </div>
-                <div class="pdp-trust-cell">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 8.1-7 9.5-4-1.4-7-4.9-7-9.5V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
-                  <span>6 Month Warranty</span>
-                </div>
-                <div class="pdp-trust-cell">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 5-8 13L4 8l8-5Z"/><path d="M4 8h16M9 8l3 13 3-13"/></svg>
-                  <span>Certified 925 Silver</span>
-                </div>
-              </div>
+              ${ringSizeHTML}
 
-              <!-- Quantity Selector -->
-              <div class="pdp-qty-row">
-                <span class="pdp-field-label" id="qty-label">Quantity</span>
-                <div class="qty-stepper" role="group" aria-labelledby="qty-label">
-                  <button type="button" class="qty-btn" id="pdp-qty-dec" aria-label="Decrease quantity" ${product.inStock ? "" : "disabled"}>&minus;</button>
-                  <span class="qty-value" id="pdp-qty-val">1</span>
-                  <button type="button" class="qty-btn" id="pdp-qty-inc" aria-label="Increase quantity" ${product.inStock ? "" : "disabled"}>+</button>
+              <!-- Buy Box: Stepper + White Outline Add to Cart side by side; Black Buy It Now below -->
+              <div class="pdp-buy-box">
+                <div class="pdp-buy-row">
+                  <div class="qty-stepper" role="group" aria-label="Quantity">
+                    <button type="button" class="qty-btn" id="pdp-qty-dec" aria-label="Decrease quantity" ${product.inStock ? "" : "disabled"}>&minus;</button>
+                    <span class="qty-value" id="pdp-qty-val">1</span>
+                    <button type="button" class="qty-btn" id="pdp-qty-inc" aria-label="Increase quantity" ${product.inStock ? "" : "disabled"}>+</button>
+                  </div>
+                  ${
+                    product.inStock
+                      ? `<button type="button" class="btn-outline-ink" id="pdp-add-to-cart">Add to cart</button>`
+                      : `<button type="button" class="btn-outline-ink" disabled>Sold out</button>`
+                  }
                 </div>
-              </div>
-
-              <!-- Primary CTAs -->
-              <div class="pdp-cta-stack">
                 ${
                   product.inStock
-                    ? `
-                  <button type="button" class="btn-pink btn-full" id="pdp-add-to-cart">ADD TO CART</button>
-                  <button type="button" class="btn-black btn-full" id="pdp-buy-now">Buy it now</button>
-                `
-                    : `
-                  <button type="button" class="btn-pink btn-full" disabled>SOLD OUT</button>
-                  <button type="button" class="btn-black btn-full" disabled>Currently unavailable</button>
-                `
+                    ? `<button type="button" class="btn-black btn-full" id="pdp-buy-now">Buy it now</button>`
+                    : `<button type="button" class="btn-black btn-full" disabled>Currently unavailable</button>`
                 }
               </div>
 
-              <!-- Check Delivery Date -->
-              <div class="delivery-checker">
-                <label class="pdp-field-label" for="delivery-pincode">Check Delivery Date</label>
-                <form class="delivery-form" id="delivery-form" novalidate>
-                  <input type="text" id="delivery-pincode" class="text-input" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit pincode" autocomplete="postal-code">
-                  <button type="submit" class="btn-outline">Check</button>
+              <!-- Plain 2x2 Line-Icon Guarantees (No Cards) -->
+              <ul class="pdp-guarantees" aria-label="Product guarantees">
+                <li class="pdp-guarantee-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h11a5 5 0 1 1 0 10H9"/><path d="M7 6l-4 4 4 4"/></svg>
+                  <span>Easy 7 Day Return</span>
+                </li>
+                <li class="pdp-guarantee-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="10" rx="1.5"/><path d="M15 9h4l3 3.5V16h-7V9Z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>
+                  <span>Free Shipping</span>
+                </li>
+                <li class="pdp-guarantee-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 8.1-7 9.5-4-1.4-7-4.9-7-9.5V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+                  <span>6 Month Warranty</span>
+                </li>
+                <li class="pdp-guarantee-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 5-8 13L4 8l8-5Z"/><path d="M4 8h16M9 8l3 13 3-13"/></svg>
+                  <span>Certified 925 Silver</span>
+                </li>
+              </ul>
+
+              <!-- Delivery Estimator (Date Range + Attached Pink Check Button) -->
+              <div class="delivery-block">
+                <p class="delivery-eta-text">Estimated delivery: <strong>Wed, 9 Dec &ndash; Fri, 11 Dec</strong></p>
+                <form class="delivery-input-group" id="delivery-form" novalidate>
+                  <label class="visually-hidden" for="delivery-pincode">Enter 6-digit delivery pincode</label>
+                  <input type="text" id="delivery-pincode" class="delivery-pincode-input" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit pincode" autocomplete="postal-code">
+                  <button type="submit" class="btn-pink-attached">Check</button>
                 </form>
                 <p class="delivery-result" id="delivery-result" aria-live="polite"></p>
               </div>
 
-              <!-- OFFERS FOR YOU -->
-              <section class="offers-panel" aria-labelledby="offers-panel-title">
-                <h2 class="offers-heading" id="offers-panel-title">OFFERS FOR YOU</h2>
+              <!-- Offers in Plain Gray Box -->
+              <section class="offers-box" aria-labelledby="offers-panel-title">
+                <h2 class="offers-heading" id="offers-panel-title">Offers for you</h2>
                 <div class="offers-list">
                   ${OFFERS.map(
                     (offer) => `
@@ -2052,24 +2181,24 @@
                 </div>
               </section>
 
-              <!-- Native Accordions -->
+              <!-- Payment Methods Line -->
+              <p class="pdp-payment-line">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="10" rx="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <span>Pay securely with UPI, Visa, Mastercard, RuPay, NetBanking, or Cash on Delivery.</span>
+              </p>
+
+              <!-- Native Accordions (All Collapsed by Default: Description / Jewellery Care / Share) -->
               <div class="pdp-accordions" aria-label="Product information">
-                <details class="pdp-accordion-item" open>
+                <details class="pdp-accordion-item">
                   <summary>
                     <span>Description</span>
-                    <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                   </summary>
                   <div class="pdp-accordion-content">
                     <p>${escapeHTML(product.description)}</p>
-                  </div>
-                </details>
-
-                <details class="pdp-accordion-item">
-                  <summary>
-                    <span>Product details</span>
-                    <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-                  </summary>
-                  <div class="pdp-accordion-content">
                     <ul class="pdp-spec-list">
                       ${Object.entries(product.details)
                         .map(
@@ -2087,78 +2216,42 @@
 
                 <details class="pdp-accordion-item">
                   <summary>
-                    <span>Delivery &amp; Returns</span>
-                    <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <span>Jewellery Care</span>
+                    <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                   </summary>
                   <div class="pdp-accordion-content">
-                    <p>Orders dispatch from our Bengaluru studio within 24 business hours via insured express courier. Shipping is complimentary on orders above &#8377;1,499. Enjoy effortless 7-day returns and exchanges on unworn pieces in original packaging, plus a 6-month finish and rhodium warranty.</p>
+                    <ul class="pdp-care-list">
+                      <li>Gently wipe your 925 sterling silver piece with the included soft lint-free cloth after wearing.</li>
+                      <li>Store flat inside your ARGENT anti-tarnish pouch away from direct sunlight and humidity.</li>
+                      <li>Apply perfumes, sprays, and lotions before fastening your jewellery to preserve rhodium brilliance.</li>
+                      <li>Covered by our complimentary 6-month finish polish and clasp care service.</li>
+                    </ul>
+                  </div>
+                </details>
+
+                <details class="pdp-accordion-item">
+                  <summary>
+                    <span>Share</span>
+                    <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                  </summary>
+                  <div class="pdp-accordion-content">
+                    <div class="pdp-share-row">
+                      <span>Share ${escapeHTML(product.name)} with a friend or save for your wishlist.</span>
+                      <button type="button" class="offer-copy-btn" id="pdp-share-copy">Copy link</button>
+                    </div>
                   </div>
                 </details>
               </div>
             </div>
           </div>
 
-          <!-- Reviews Section -->
-          <section class="pdp-reviews-section" id="pdp-reviews-anchor" aria-labelledby="reviews-heading">
-            <div class="section-header">
-              <h2 class="section-title" id="reviews-heading">Customer Reviews</h2>
-            </div>
-
-            <div class="reviews-overview">
-              <div class="reviews-score-box">
-                <div class="reviews-big-score">${product.rating.toFixed(1)}</div>
-                ${renderStarsHTML(product.rating)}
-                <p class="reviews-total-label">Based on ${product.reviewCount} verified reviews</p>
-              </div>
-
-              <div class="histogram-list" aria-label="Rating breakdown">
-                ${[5, 4, 3, 2, 1]
-                  .map((star, idx) => {
-                    const count = product.histogram[idx] || 0;
-                    const pct = Math.round((count / totalHist) * 100);
-                    return `
-                    <div class="histogram-row">
-                      <span>${star} &#9733;</span>
-                      <div class="histogram-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${star} star ratings: ${pct}%">
-                        <div class="histogram-fill" style="width: ${pct}%;"></div>
-                      </div>
-                      <span class="histogram-count">${count}</span>
-                    </div>
-                  `;
-                  })
-                  .join("")}
-              </div>
-            </div>
-
-            <div class="review-cards-grid">
-              ${product.reviews
-                .map(
-                  (rev) => `
-                <article class="review-card">
-                  <div class="review-card-top">
-                    ${renderStarsHTML(rev.rating)}
-                    <span class="review-date">${escapeHTML(rev.date)}</span>
-                  </div>
-                  <h3 class="review-title">${escapeHTML(rev.title)}</h3>
-                  <p class="review-body">${escapeHTML(rev.body)}</p>
-                  <div class="review-author">
-                    ${escapeHTML(rev.author)} <span class="verified-tag">Verified Buyer</span>
-                  </div>
-                </article>
-              `
-                )
-                .join("")}
-            </div>
-          </section>
-
-          <!-- You May Also Like -->
+          <!-- Related Products (No Add to Cart Buttons, No Explore All Link) -->
           <section class="related-section" aria-labelledby="related-heading">
             <div class="section-header">
               <h2 class="section-title" id="related-heading">You may also like</h2>
-              <a href="#/collection" class="section-link">Explore all</a>
             </div>
             <div class="product-grid">
-              ${related.map(renderProductCard).join("")}
+              ${related.map((p) => renderProductCard(p, { showBestseller: false, showAddToCart: false })).join("")}
             </div>
           </section>
         </div>
@@ -2172,9 +2265,7 @@
     const updateGallery = (idx) => {
       state.pdpSlideIdx = (idx + 5) % 5;
       const stage = document.getElementById("pdp-main-stage");
-      const counter = document.getElementById("pdp-gallery-counter");
-      if (stage) stage.innerHTML = renderJewelleryScene(product, state.pdpSlideIdx);
-      if (counter) counter.textContent = `${state.pdpSlideIdx + 1}/5`;
+      if (stage) stage.innerHTML = renderJewelleryScene(product, state.pdpSlideIdx, "square");
       document.querySelectorAll("[data-pdp-thumb]").forEach((btn, i) => {
         const active = i === state.pdpSlideIdx;
         btn.classList.toggle("is-active", active);
@@ -2188,14 +2279,18 @@
       btn.addEventListener("click", () => updateGallery(Number(btn.dataset.pdpThumb)));
     });
 
-    document.getElementById("pdp-zoom-btn")?.addEventListener("click", () => {
-      renderZoomModal(product);
-      openDialog(document.getElementById("zoom-dialog"));
-    });
-
-    document.getElementById("jump-to-reviews")?.addEventListener("click", (e) => {
-      e.preventDefault();
-      document.getElementById("pdp-reviews-anchor")?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    // Ring size pill selection
+    document.querySelectorAll("[data-ring-size]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.pdpRingSize = btn.dataset.ringSize;
+        const label = document.getElementById("selected-ring-size");
+        if (label) label.textContent = state.pdpRingSize;
+        document.querySelectorAll("[data-ring-size]").forEach((pill) => {
+          const active = pill.dataset.ringSize === state.pdpRingSize;
+          pill.classList.toggle("is-selected", active);
+          pill.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      });
     });
 
     const qtyVal = document.getElementById("pdp-qty-val");
@@ -2212,12 +2307,14 @@
       }
     });
 
+    const chosenSize = () => (product.category === "rings" ? state.pdpRingSize : "");
+
     document.getElementById("pdp-add-to-cart")?.addEventListener("click", () => {
-      addToCart(product.slug, state.pdpQty);
+      addToCart(product.slug, state.pdpQty, true, chosenSize());
     });
 
     document.getElementById("pdp-buy-now")?.addEventListener("click", () => {
-      addToCart(product.slug, state.pdpQty, false);
+      addToCart(product.slug, state.pdpQty, false, chosenSize());
       renderCartDrawer();
       openDialog(document.getElementById("cart-drawer"));
     });
@@ -2233,14 +2330,15 @@
         return;
       }
       const firstDigit = Number(pin[0]);
-      const days = firstDigit === 5 || firstDigit === 4 || firstDigit === 1 ? 3 : 5;
-      const eta = new Date(2026, 11, 6 + days);
-      const formatted = eta.toLocaleDateString("en-IN", {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-      });
-      result.textContent = `Estimated delivery to ${pin} by ${formatted} \u00B7 Free insured shipping & COD available.`;
+      const startDays = firstDigit === 5 || firstDigit === 4 || firstDigit === 1 ? 2 : 4;
+      const endDays = startDays + 2;
+      const fmt = (d) =>
+        new Date(2026, 11, 6 + d).toLocaleDateString("en-IN", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+        });
+      result.textContent = `Delivery to ${pin} estimated between ${fmt(startDays)} \u2013 ${fmt(endDays)} \u00B7 Free insured shipping & COD available.`;
       result.className = "delivery-result is-ok";
     });
 
@@ -2255,31 +2353,40 @@
         }, 1800);
       });
     });
-  }
 
-  function renderZoomModal(product) {
-    const stage = document.getElementById("zoom-stage");
-    const counter = document.getElementById("zoom-counter");
-    if (stage) stage.innerHTML = renderJewelleryScene(product, state.pdpSlideIdx);
-    if (counter) counter.textContent = `${state.pdpSlideIdx + 1} / 5`;
+    document.getElementById("pdp-share-copy")?.addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      copyText(window.location.href);
+      btn.textContent = "Link copied";
+      showToast("Product link copied to clipboard");
+      window.setTimeout(() => {
+        btn.textContent = "Copy link";
+      }, 1800);
+    });
   }
 
   /* ========================================================================
      Cart & Toast System
      ======================================================================== */
 
-  function addToCart(slug, qty = 1, notify = true) {
+  function cartItemKey(slug, size = "") {
+    return size ? `${slug}::${size}` : slug;
+  }
+
+  function addToCart(slug, qty = 1, notify = true, size = "") {
     const product = PRODUCTS.find((p) => p.slug === slug);
     if (!product || !product.inStock) return;
-    const existing = state.cart.find((item) => item.slug === slug);
+    const key = cartItemKey(slug, size);
+    const existing = state.cart.find((item) => cartItemKey(item.slug, item.size) === key);
     if (existing) {
       existing.qty = Math.min(20, existing.qty + qty);
     } else {
-      state.cart.push({ slug, qty });
+      state.cart.push({ slug, qty, size });
     }
     updateCartBadge();
     if (notify) {
-      showToast(`Added "${product.name}" to your bag`);
+      const sizeText = size ? ` (Size ${size})` : "";
+      showToast(`Added "${product.name}"${sizeText} to your bag`);
     }
   }
 
@@ -2319,20 +2426,22 @@
       .map((entry) => {
         const product = PRODUCTS.find((p) => p.slug === entry.slug);
         if (!product) return "";
+        const key = cartItemKey(entry.slug, entry.size);
         subtotal += product.salePrice * entry.qty;
         return `
           <div class="cart-item">
-            <div class="cart-thumb">${renderJewelleryScene(product, 0)}</div>
+            <div class="cart-thumb">${renderJewelleryScene(product, 0, "square")}</div>
             <div class="cart-item-info">
               <a href="#/product/${escapeHTML(product.slug)}" class="cart-item-title" data-cart-nav>${escapeHTML(product.name)}</a>
+              ${entry.size ? `<span class="cart-item-meta">Ring Size: ${escapeHTML(entry.size)}</span>` : ""}
               <div class="cart-item-price">${formatINR(product.salePrice * entry.qty)}</div>
               <div class="cart-item-controls">
                 <div class="cart-mini-qty">
-                  <button type="button" data-cart-dec="${escapeHTML(product.slug)}" aria-label="Decrease quantity">&minus;</button>
+                  <button type="button" data-cart-dec="${escapeHTML(key)}" aria-label="Decrease quantity">&minus;</button>
                   <span>${entry.qty}</span>
-                  <button type="button" data-cart-inc="${escapeHTML(product.slug)}" aria-label="Increase quantity">+</button>
+                  <button type="button" data-cart-inc="${escapeHTML(key)}" aria-label="Increase quantity">+</button>
                 </div>
-                <button type="button" class="cart-remove-btn" data-cart-remove="${escapeHTML(product.slug)}">Remove</button>
+                <button type="button" class="cart-remove-btn" data-cart-remove="${escapeHTML(key)}">Remove</button>
               </div>
             </div>
           </div>
@@ -2348,17 +2457,19 @@
     });
     body.querySelectorAll("[data-cart-dec]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const item = state.cart.find((c) => c.slug === btn.dataset.cartDec);
+        const item = state.cart.find((c) => cartItemKey(c.slug, c.size) === btn.dataset.cartDec);
         if (!item) return;
         item.qty -= 1;
-        if (item.qty <= 0) state.cart = state.cart.filter((c) => c.slug !== item.slug);
+        if (item.qty <= 0) {
+          state.cart = state.cart.filter((c) => cartItemKey(c.slug, c.size) !== btn.dataset.cartDec);
+        }
         updateCartBadge();
         renderCartDrawer();
       });
     });
     body.querySelectorAll("[data-cart-inc]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const item = state.cart.find((c) => c.slug === btn.dataset.cartInc);
+        const item = state.cart.find((c) => cartItemKey(c.slug, c.size) === btn.dataset.cartInc);
         if (!item) return;
         item.qty = Math.min(20, item.qty + 1);
         updateCartBadge();
@@ -2367,7 +2478,7 @@
     });
     body.querySelectorAll("[data-cart-remove]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.cart = state.cart.filter((c) => c.slug !== btn.dataset.cartRemove);
+        state.cart = state.cart.filter((c) => cartItemKey(c.slug, c.size) !== btn.dataset.cartRemove);
         updateCartBadge();
         renderCartDrawer();
       });
@@ -2392,7 +2503,6 @@
     toast.querySelector(".toast-close")?.addEventListener("click", dismiss);
     region.appendChild(toast);
 
-    // Keep at most 2 stacked toasts
     while (region.children.length > 2) {
       region.firstElementChild?.remove();
     }
@@ -2448,6 +2558,15 @@
     });
   }
 
+  function openSearchOverlay(initialQuery = "") {
+    const searchDialog = document.getElementById("search-dialog");
+    const searchInput = document.getElementById("overlay-search-input");
+    if (searchInput) searchInput.value = initialQuery;
+    renderSearchResults(initialQuery);
+    openDialog(searchDialog);
+    searchInput?.focus();
+  }
+
   function renderSearchResults(query) {
     const container = document.getElementById("overlay-search-results");
     if (!container) return;
@@ -2471,7 +2590,7 @@
       .map(
         (p) => `
       <a href="#/product/${escapeHTML(p.slug)}" class="search-result-row" data-close-search>
-        <div class="search-result-thumb">${renderJewelleryScene(p, 0)}</div>
+        <div class="search-result-thumb">${renderJewelleryScene(p, 0, "square")}</div>
         <div>
           <div class="search-result-name">${escapeHTML(p.name)}</div>
           <div class="search-result-cat">${escapeHTML(p.categoryLabel)} &middot; ${p.inStock ? "In stock" : "Sold out"}</div>
@@ -2538,23 +2657,32 @@
   function updateDesktopNavActive(path, params) {
     document.querySelectorAll(".desktop-nav .nav-link").forEach((el) => el.classList.remove("is-active"));
     if (path === "/collection") {
-      if (params.get("sort") === "best-selling") {
+      const cat = params.get("category");
+      if (cat && !cat.includes(",")) {
+        document.querySelector(`[data-nav="${cat}"]`)?.classList.add("is-active");
+      } else if (params.get("sort") === "best-selling") {
         document.querySelector('[data-nav="bestsellers"]')?.classList.add("is-active");
       } else if (params.get("sort") === "date-new-old") {
         document.querySelector('[data-nav="new"]')?.classList.add("is-active");
-      } else if (params.get("maxPrice") === "2999") {
-        document.querySelector('[data-nav="gift"]')?.classList.add("is-active");
       } else {
-        document.querySelector('[data-nav="category"]')?.classList.add("is-active");
+        document.querySelector('[data-nav="all"]')?.classList.add("is-active");
       }
     }
   }
 
-  function handleRoute() {
+  function clearPageTimers() {
     if (state.heroTimer) {
       window.clearInterval(state.heroTimer);
       state.heroTimer = null;
     }
+    if (state.brandTimer) {
+      window.clearInterval(state.brandTimer);
+      state.brandTimer = null;
+    }
+  }
+
+  function handleRoute() {
+    clearPageTimers();
 
     const { path, params } = parseRoute();
     updateDesktopNavActive(path, params);
@@ -2608,7 +2736,7 @@
   }
 
   function initGlobalEvents() {
-    // Delegated Add to Cart on product cards across all views
+    // Delegated Add to Cart on product cards across views
     document.getElementById("main-content")?.addEventListener("click", (e) => {
       const addBtn = e.target.closest("[data-add-to-cart]");
       if (addBtn && !addBtn.disabled) {
@@ -2617,7 +2745,7 @@
     });
 
     // Dialog backdrop dismiss
-    ["mobile-drawer", "filter-drawer", "cart-drawer", "search-dialog", "zoom-dialog", "info-dialog"].forEach((id) => {
+    ["mobile-drawer", "filter-drawer", "cart-drawer", "search-dialog", "info-dialog"].forEach((id) => {
       const dlg = document.getElementById(id);
       if (dlg) setupBackdropDismiss(dlg);
     });
@@ -2651,7 +2779,18 @@
       }
     });
 
-    // Filter drawer
+    // Desktop centered pill search -> opens search overlay cleanly
+    const desktopSearchForm = document.getElementById("desktop-search-form");
+    const desktopSearchInput = document.getElementById("desktop-search-input");
+    desktopSearchInput?.addEventListener("click", () => {
+      openSearchOverlay(desktopSearchInput.value.trim());
+    });
+    desktopSearchForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      openSearchOverlay((desktopSearchInput?.value || "").trim());
+    });
+
+    // Filter drawer (no sort inside drawer)
     const filterDrawer = document.getElementById("filter-drawer");
     document.getElementById("close-filter-drawer")?.addEventListener("click", () => closeDialog(filterDrawer));
     document.getElementById("filter-clear-btn")?.addEventListener("click", () => {
@@ -2665,7 +2804,6 @@
       state.collectionFilters.outOfStock = document.getElementById("filter-out-of-stock").checked;
       state.collectionFilters.priceFrom = document.getElementById("filter-price-from").value.trim();
       state.collectionFilters.priceTo = document.getElementById("filter-price-to").value.trim();
-      state.collectionFilters.sort = document.getElementById("filter-sort-select").value;
       state.collectionFilters.categories = Array.from(
         document.querySelectorAll('#filter-category-chips input[type="checkbox"]:checked')
       ).map((cb) => cb.value);
@@ -2690,29 +2828,10 @@
     const searchDialog = document.getElementById("search-dialog");
     const searchInput = document.getElementById("overlay-search-input");
     document.getElementById("open-search")?.addEventListener("click", () => {
-      if (searchInput) searchInput.value = "";
-      renderSearchResults("");
-      openDialog(searchDialog);
-      searchInput?.focus();
+      openSearchOverlay("");
     });
     document.getElementById("close-search-dialog")?.addEventListener("click", () => closeDialog(searchDialog));
     searchInput?.addEventListener("input", () => renderSearchResults(searchInput.value));
-
-    // Zoom modal
-    const zoomDialog = document.getElementById("zoom-dialog");
-    document.getElementById("close-zoom-dialog")?.addEventListener("click", () => closeDialog(zoomDialog));
-    document.getElementById("zoom-prev")?.addEventListener("click", () => {
-      const product = PRODUCTS.find((p) => p.slug === state.activePdpSlug);
-      if (!product) return;
-      state.pdpSlideIdx = (state.pdpSlideIdx + 4) % 5;
-      renderZoomModal(product);
-    });
-    document.getElementById("zoom-next")?.addEventListener("click", () => {
-      const product = PRODUCTS.find((p) => p.slug === state.activePdpSlug);
-      if (!product) return;
-      state.pdpSlideIdx = (state.pdpSlideIdx + 1) % 5;
-      renderZoomModal(product);
-    });
 
     // Info modal & Header/Footer actions
     const infoDialog = document.getElementById("info-dialog");
@@ -2722,7 +2841,7 @@
       openInfoModal(
         "ARGENT Member Atelier",
         `<p>Sign in to view saved sterling wishlists, warranty cards, and past orders.</p>
-         <p style="font-size:13px; color:var(--ink-muted);">This is a self-contained static storefront demonstration — no external login or data storage is active.</p>`
+         <p style="font-size:13px; color:var(--ink-muted);">This is a self-contained static storefront demonstration \u2014 no external login or data storage is active.</p>`
       );
     });
 
@@ -2740,19 +2859,9 @@
       });
     });
 
-    // Floating chat button (decorative with polite toast)
+    // Floating chat button
     document.getElementById("floating-chat-btn")?.addEventListener("click", () => {
       showToast("ARGENT Stylist Desk is available Mon\u2013Sat, 10 AM \u2013 7 PM IST.");
-    });
-
-    // Re-render testimonials grid cleanly across breakpoint changes
-    let resizeRaf = null;
-    window.addEventListener("resize", () => {
-      if (resizeRaf) return;
-      resizeRaf = window.requestAnimationFrame(() => {
-        resizeRaf = null;
-        renderTestimonialCards();
-      });
     });
 
     window.addEventListener("hashchange", handleRoute);

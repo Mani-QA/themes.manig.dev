@@ -1,15 +1,18 @@
 ---
 version: alpha
 name: Argent Store
-description: "A self-contained 925 sterling silver jewellery storefront theme featuring hash-routed Home, Collection, and Product Detail views, bespoke inline SVG studio scenes, interactive carousels, a live Filter & Sort drawer, shopping bag state, and verified review histograms."
+description: "A self-contained 925 sterling silver jewellery storefront theme featuring a two-row non-sticky desktop header with centered pill search, full-bleed hero/triptych/brand-story carousels, 4:5 portrait product cards, scalloped budget badges, single-review testimonials, narrowed collection grid with toolbar sorting and collapsible facet drawer, and a square-edged product detail view with ring-size pills."
 colors:
   bg: "#ffffff"
   surface: "#ffffff"
   surface-soft: "#faf6f8"
   surface-muted: "#f4eff1"
+  surface-gray: "#f5f5f7"
+  border-gray: "#e5e5ea"
   pink-bar: "#ffd9e4"
   pink-soft: "#fde2ea"
   pink-soft-hover: "#f9cddb"
+  pink-badge: "#f8c8d8"
   pink-ring: "#f2a7be"
   badge-rose: "#d63d66"
   discount-red: "#c52840"
@@ -25,32 +28,33 @@ colors:
   footer-muted: "#b4bac8"
   star-gold: "#e5a51d"
   stock-green: "#198754"
+  stock-amber: "#b45309"
   chat-green: "#25d366"
   disabled-bg: "#f6eaee"
   disabled-text: "#97858d"
 typography:
   wordmark:
     fontFamily: 'Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif'
-    fontSize: 24px
+    fontSize: 25px
     fontWeight: 600
     lineHeight: 1.0
     letterSpacing: "0.2em"
-  hero-heading:
+  hero-headline:
     fontFamily: 'Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif'
-    fontSize: 38px
-    fontWeight: 600
+    fontSize: 54px
+    fontWeight: 400
     lineHeight: 1.18
   section-title:
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
     fontSize: 28px
-    fontWeight: 700
+    fontWeight: 400
     lineHeight: 1.25
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.01em"
   pdp-title:
-    fontFamily: 'Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif'
-    fontSize: 32px
-    fontWeight: 600
-    lineHeight: 1.2
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+    fontSize: 25px
+    fontWeight: 400
+    lineHeight: 1.28
   body:
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
     fontSize: 15px
@@ -59,12 +63,12 @@ typography:
   card-title:
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
     fontSize: 14.5px
-    fontWeight: 600
+    fontWeight: 400
     lineHeight: 1.35
   micro-label:
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
-    fontSize: 11.5px
-    fontWeight: 600
+    fontSize: 11px
+    fontWeight: 500
     lineHeight: 1.3
     letterSpacing: "0.14em"
 rounded:
@@ -85,76 +89,82 @@ spacing:
   space-12: 48px
   space-14: 56px
 components:
+  header-search-pill:
+    backgroundColor: "{colors.surface-soft}"
+    borderColor: "{colors.border-strong}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
   button-cart:
     backgroundColor: "{colors.pink-soft}"
     hoverBackgroundColor: "{colors.pink-soft-hover}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.xs}"
+  button-outline-ink:
+    backgroundColor: "#ffffff"
+    borderColor: "{colors.ink}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.xs}"
   button-primary:
     backgroundColor: "{colors.ink}"
     hoverBackgroundColor: "{colors.ink-hover}"
     textColor: "#ffffff"
-    rounded: "{rounded.sm}"
-  button-hero-pill:
-    backgroundColor: "{colors.ink}"
-    textColor: "#ffffff"
-    rounded: "{rounded.pill}"
-  bestseller-badge:
+    rounded: "{rounded.xs}"
+  bestseller-tab:
     backgroundColor: "{colors.badge-rose}"
     textColor: "#ffffff"
-    rounded: "{rounded.xs}"
-  announcement-bar:
-    backgroundColor: "{colors.pink-bar}"
+    rounded: "0 0 6px 0"
+  trust-pink-card:
+    backgroundColor: "{colors.pink-soft}"
     textColor: "{colors.ink}"
-  category-circle:
+    rounded: "{rounded.lg}"
+  budget-scallop-badge:
+    backgroundColor: "{colors.pink-badge}"
     borderColor: "{colors.pink-ring}"
-    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+  offers-box:
+    backgroundColor: "{colors.surface-gray}"
+    borderColor: "{colors.border-gray}"
+    rounded: "{rounded.xs}"
+  size-pill:
+    backgroundColor: "#ffffff"
+    selectedBackgroundColor: "{colors.ink}"
+    borderColor: "{colors.border-strong}"
     rounded: "{rounded.pill}"
-  offers-panel:
-    backgroundColor: "{colors.surface-soft}"
-    borderColor: "{colors.pink-ring}"
-    rounded: "{rounded.md}"
 ---
 
 # Argent Store Design System
 
 ## Overview
 
-Argent Store is a modern, editorial-meets-conversion D2C jewellery storefront tailored for 925 sterling silver collections. It balances airy white product canvases and soft rose-blush merchandising accents with crisp high-contrast ink typography, giving delicate silver silhouettes room to shine on both 390px mobile viewports and 1280px desktop displays.
+Argent Store is a clean, desktop-first D2C 925 sterling silver jewellery storefront balancing airy white merchandising canvases, blush pink signature cards and scalloped seals, and restrained regular-weight typography across 390px mobile and 1280px+ desktop viewports.
 
 ## Colors
 
-The visual hierarchy pairs a pure white page background (`#ffffff`) and blush-tinted secondary bands (`#faf6f8`) with signature rose accents: `#ffd9e4` for the top announcement ribbon, `#fde2ea` for primary `ADD TO CART` buttons, `#f2a7be` for category circle borders and offer frames, and `#d63d66` for `BESTSELLER` badges. Primary typography and decisive checkout actions (`SHOP NOW`, `Buy it now`, `Apply`) use deep charcoal ink (`#17171c`), while the footer anchors the page in dark slate navy (`#242833`). Discount readouts use crimson (`#c52840`) and stock status uses emerald green (`#198754`). All foreground/background pairs maintain WCAG AA contrast or better.
+The visual palette anchors on crisp white (`#ffffff`), soft blush (`#faf6f8`), and neutral gray (`#f5f5f7` for plain product offer panels). Signature rose tones appear in the rotating announcement ribbon (`#ffd9e4`), wide rounded trust cards and home `ADD TO CART` / attached delivery `Check` buttons (`#fde2ea`), scalloped budget seals (`#f8c8d8` / `#f2a7be`), and flush top-left `BESTSELLER` corner tabs (`#d63d66`). Primary copy, `View all` buttons, selected ring-size pills, and `Buy it now` CTAs use deep charcoal ink (`#17171c`), while the footer anchors in dark slate (`#242833`). Discount readouts use crimson (`#c52840`), low-stock dots use amber (`#b45309`), and successful delivery feedback uses emerald green (`#198754`).
 
 ## Typography
 
-The system pairs two native font stacks with zero external font downloads: a refined serif stack (`Georgia`, `Palatino Linotype`) reserved for the uppercase tracked `ARGENT` wordmark, hero display headlines, brand banner title, and product detail titles; and a clean system sans-serif stack (`-apple-system`, `Segoe UI`, `Roboto`) for navigation, product card metadata, filters, and form inputs. Prices, discounts, review counts, and histogram figures use `font-variant-numeric: tabular-nums` so columns stay aligned.
+Two zero-dependency system font stacks define the hierarchy: a refined serif (`Georgia`, `Palatino Linotype`) for the tracked uppercase `ARGENT` wordmark, full-bleed hero/triptych/brand headlines, scalloped badge prices, testimonial quotes, and collection banner titles; and clean system sans-serif (`-apple-system`, `Segoe UI`, `Roboto`) at regular weight (`400`) for centered section headings, product card titles, and product detail titles. All prices, savings, ring sizes, and counts use `font-variant-numeric: tabular-nums`.
 
 ## Layout
 
-Content lives inside a centered `1240px` maximum-width container with `16px` mobile side gutters expanding to `24px` on tablet and desktop. Section cadence uses generous vertical rhythm (`40px` mobile, `56px` desktop). Grids adapt cleanly without horizontal overflow: category circles shift from 3 columns on phones to 6 columns on desktop; product cards, budget tiles, and occasion tiles shift from 2 columns on phones to 4 columns on desktop; and the product detail page shifts from a stacked mobile column to a sticky two-column split (`1.05fr / 0.95fr`) at `920px`.
+Standard page sections sit within a `1240px` container, the Home trust strip expands to a wider `1360px` container so the four rounded pink cards breathe wider than text columns, and the Collection product grid narrows to `1100px` for focused browsing. Hero, Triptych, Brand Slideshow, and Collection Banner bands span full viewport width (`100%`). The header is non-sticky: two rows on desktop (row 1: logo left, centered pill search, account/bag right; row 2: centered category navigation) and a single row on mobile (hamburger, centered logo, action icons, plus search inside the navigation drawer).
 
-## Elevation & Depth
+## Shapes & Elevation
 
-Argent Store keeps surface elevation subtle and tactile. Product cards sit flush on white with `1px` hairline borders (`#ece5e8`) around square media frames, while floating elements such as rating pills, carousel arrows, and testimonial cards use soft ambient shadows (`--shadow-sm`). Hero editorial cards use medium elevation (`--shadow-md`), and native `<dialog>` drawers, search overlays, and zoom lightboxes sit in the top layer with strong shadows (`--shadow-lg`) over a dimmed blurred backdrop.
-
-## Shapes
-
-Corner geometry follows a soft, jewellery-box progression: `6px` (`--radius-xs`) for small tags, payment chips, and copy buttons; `8px` (`--radius-sm`) for buttons, form inputs, and gallery thumbnails; `12px` (`--radius-md`) for square product cards, review panels, and offer cards; `16px` (`--radius-lg`) for hero text cards, budget tiles, and modal frames; and `999px` (`--radius-pill`) for category circles, rating badges, hero CTAs, and icon buttons.
+Product cards use tall `4:5` portrait frames (`8px` radius) with flush top-left corner bestseller tabs (`0 0 6px 0`) and pill rating chips bottom-left. The product detail gallery uses crisp square-edged frames (`0px` radius) for both the main stage and the 5-thumbnail strip beneath. Native `<dialog>` drawers and search/info modals use `--shadow-lg` in the top layer over a subtly dimmed backdrop.
 
 ## Components
 
-- **Product Card**: Square `1:1` rounded media container with top-left rose `BESTSELLER` ribbon, bottom-left white rating pill, single-line truncated title, inline compare/sale/discount pricing row, and full-width pale-pink `ADD TO CART` button (or pale disabled `SOLD OUT` state).
-- **Drawers & Modals**: Implemented via native `<dialog>` elements (`mobile-drawer`, `filter-drawer`, `cart-drawer`, `search-dialog`, `zoom-dialog`, `info-dialog`) with backdrop click dismissal, Escape handling, `overscroll-behavior: contain`, and focus restoration.
-- **Accordions**: Built on native `<details>` and `<summary>` elements with rotating chevron indicators for `Description`, `Product details`, and `Delivery & Returns`.
-- **Toast Notifications**: Non-blocking bottom-center notifications rendered in a polite `role="region"` live container whenever items are added to the bag or offer codes are copied.
+- **Product Card**: `4:5` portrait SVG studio frame, optional flush top-left `BESTSELLER` corner tab (home only; omitted on collection and related grids), bottom-left white rating pill, regular-weight truncated name, tabular compare/sale/discount price row, and optional pale-pink `ADD TO CART` button (omitted on PDP related cards).
+- **Scalloped Budget Badges**: Inline 16-lobe pink rosette SVG seals (`Under ₹1999`, `Under ₹2999`, `Under ₹4999`, `Under ₹7999`) with the price label repeated cleanly below each badge.
+- **Collection Toolbar & Filter Drawer**: Left `Filter` trigger + right inline `Sort by` dropdown and product count; slide-over drawer with collapsed `<details>` facet rows (`Product type`, `Availability`, `Price`) and `Clear all` / `Apply` controls.
+- **PDP Buy Box & Supporting Blocks**: Selectable ring-size pills (`12`–`20`) for ring products, side-by-side quantity stepper + white-outline `Add to cart` row above full-width black `Buy it now`, plain 2x2 line-icon guarantees, estimated delivery range with attached pink `Check` pincode control, plain gray offers box, payment methods line, and three collapsed-by-default `<details>` accordions (`Description`, `Jewellery Care`, `Share`).
 
 ## Do's and Don'ts
 
-- **Do** keep all product imagery, brand marks, and trust icons as self-contained inline SVGs and CSS gradients with zero external URLs.
-- **Do** use `font-variant-numeric: tabular-nums` on every price, savings figure, rating, and counter.
-- **Do** scope hover animations inside `@media (hover: hover)` and honor `@media (prefers-reduced-motion: reduce)`.
-- **Do** maintain at least `40px–44px` hit areas on interactive icon buttons, stepper controls, and drawer triggers.
-- **Don't** introduce external fonts, image CDNs, or third-party scripts.
-- **Don't** allow product card price rows or 2-column mobile grids to cause horizontal overflow at `390px`.
-- **Don't** hard-code un-tokenized pinks, reds, or greys outside the `:root` palette.
+- **Do** keep all jewellery scenes, hero/triptych/brand backdrops, scalloped badges, and icons as self-contained inline SVGs with zero external URLs.
+- **Do** keep the header non-sticky and keep all product accordions and filter drawer facets collapsed by default.
+- **Do** honor `@media (hover: hover)` and `@media (prefers-reduced-motion: reduce)`.
+- **Don't** introduce external fonts, image URLs, or third-party libraries.
+- **Don't** allow horizontal overflow at `390px` or `1280px` on any route.
