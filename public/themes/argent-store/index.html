@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>ARGENT — Pure 925 Sterling Silver Jewellery</title>
+  <meta name="description" content="ARGENT Silver Atelier — contemporary hallmarked 925 sterling silver bracelets, earrings, toe rings, rings, necklaces, and anklets crafted for everyday elegance.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <div class="announcement-inner container">
+      <button type="button" class="announcement-btn" id="announcement-prev" aria-label="Previous announcement">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+      <p class="announcement-text" id="announcement-text" aria-live="polite">
+        Complimentary Insured Shipping on All Orders Above &#8377;1,499
+      </p>
+      <button type="button" class="announcement-btn" id="announcement-next" aria-label="Next announcement">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <div class="header-left">
+        <button type="button" class="icon-btn mobile-menu-btn" id="open-mobile-drawer" aria-label="Open menu" aria-controls="mobile-drawer" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+        <a href="#/" class="brand-logo" aria-label="ARGENT Home">
+          <span class="brand-wordmark">ARGENT</span>
+          <svg class="brand-diamond" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0.5L10.3 5.7L15.5 8L10.3 10.3L8 15.5L5.7 10.3L0.5 8L5.7 5.7Z"/>
+          </svg>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#/collection" class="nav-link" data-nav="category">Shop by Category</a>
+        <a href="#/collection?sort=best-selling" class="nav-link" data-nav="bestsellers">Best Sellers</a>
+        <a href="#/collection?sort=date-new-old" class="nav-link" data-nav="new">New Arrivals</a>
+        <a href="#/collection?maxPrice=2999" class="nav-link" data-nav="gift">Gift</a>
+        <button type="button" class="nav-link nav-link-btn" id="desktop-track-btn">Track Order</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="open-search" aria-label="Search products">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"/>
+            <path d="M20.5 20.5L16.4 16.4"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="open-account" aria-label="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn bag-btn" id="open-cart" aria-label="Shopping bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.6H6.3a1.5 1.5 0 0 1-1.5-1.6L6 8Z"/>
+            <path d="M9 8V6.2a3 3 0 0 1 6 0V8"/>
+          </svg>
+          <span class="cart-badge" id="cart-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Routed Content -->
+  <main id="main-content" class="site-main" tabindex="-1"></main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <!-- Footer Trust Strip (6 items) -->
+    <div class="footer-trust-wrap">
+      <div class="container">
+        <ul class="footer-trust-grid" aria-label="Store assurances">
+          <li class="footer-trust-item">
+            <span class="footer-trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10h11a5 5 0 1 1 0 10H9"/>
+                <path d="M7 6l-4 4 4 4"/>
+              </svg>
+            </span>
+            <span>Easy 7 Day Return</span>
+          </li>
+          <li class="footer-trust-item">
+            <span class="footer-trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="13" height="10" rx="1.5"/>
+                <path d="M15 9h4l3 3.5V16h-7V9Z"/>
+                <circle cx="6.5" cy="17.5" r="2"/>
+                <circle cx="17.5" cy="17.5" r="2"/>
+              </svg>
+            </span>
+            <span>Free Shipping</span>
+          </li>
+          <li class="footer-trust-item">
+            <span class="footer-trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v5.5c0 4.6-3 8.1-7 9.5-4-1.4-7-4.9-7-9.5V6l7-3Z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </span>
+            <span>6 Month Warranty</span>
+          </li>
+          <li class="footer-trust-item">
+            <span class="footer-trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l8 5-8 13L4 8l8-5Z"/>
+                <path d="M4 8h16M9 8l3 13 3-13"/>
+              </svg>
+            </span>
+            <span>Certified 925 Silver</span>
+          </li>
+          <li class="footer-trust-item">
+            <span class="footer-trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20.5s-7-4.5-7-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7 3.3c0 5.7-7 10.2-7 10.2Z"/>
+              </svg>
+            </span>
+            <span>Hypoallergenic</span>
+          </li>
+          <li class="footer-trust-item">
+            <span class="footer-trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3s6 6.8 6 11a6 6 0 1 1-12 0c0-4.2 6-11 6-11Z"/>
+                <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>
+              </svg>
+            </span>
+            <span>Waterproof</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer Columns -->
+    <div class="footer-body container">
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h2 class="footer-heading">Quick links</h2>
+          <ul class="footer-links">
+            <li><a href="#/">Home</a></li>
+            <li><a href="#/collection">All Collections</a></li>
+            <li><a href="#/collection?sort=best-selling">Best Sellers</a></li>
+            <li><a href="#/collection?sort=date-new-old">New Arrivals</a></li>
+            <li><button type="button" class="footer-link-btn" data-action="track">Track Your Order</button></li>
+            <li><button type="button" class="footer-link-btn" data-action="care">Silver Care Guide</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Shop Now</h2>
+          <ul class="footer-links">
+            <li><a href="#/collection?category=bracelets">Bracelets</a></li>
+            <li><a href="#/collection?category=earrings">Earrings</a></li>
+            <li><a href="#/collection?category=toe-rings">Toe Rings</a></li>
+            <li><a href="#/collection?category=rings">Rings</a></li>
+            <li><a href="#/collection?category=necklaces">Necklaces</a></li>
+            <li><a href="#/collection?category=anklets">Anklets</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col-about">
+          <h2 class="footer-heading">About us</h2>
+          <div class="footer-brand-row">
+            <span class="brand-wordmark footer-wordmark">ARGENT</span>
+            <svg class="brand-diamond" width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0.5L10.3 5.7L15.5 8L10.3 10.3L8 15.5L5.7 10.3L0.5 8L5.7 5.7Z"/>
+            </svg>
+          </div>
+          <p class="footer-about-text">
+            ARGENT Silver Atelier designs heirloom-grade 925 sterling silver pieces finished with skin-safe rhodium plating. Every silhouette is crafted in small batches in our Bengaluru studio for effortless daily elegance and lasting shine.
+          </p>
+          <p class="footer-about-meta">
+            Atelier Concierge: Mon–Sat, 10 AM – 7 PM IST · Studio 14, Indiranagar, Bengaluru
+          </p>
+        </div>
+      </div>
+
+      <!-- Payment Badges Row -->
+      <div class="footer-bottom">
+        <ul class="payment-badges" aria-label="Accepted payment methods">
+          <li class="payment-chip">UPI</li>
+          <li class="payment-chip">VISA</li>
+          <li class="payment-chip">Mastercard</li>
+          <li class="payment-chip">RuPay</li>
+          <li class="payment-chip">NetBanking</li>
+          <li class="payment-chip">Cash on Delivery</li>
+        </ul>
+        <p class="footer-copyright">
+          &copy; 2026 ARGENT Silver Atelier. All rights reserved. Original fictional placeholder storefront.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Decorative Chat Button -->
+  <button type="button" class="floating-chat-btn" id="floating-chat-btn" aria-label="Chat with ARGENT concierge">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2.5A9.5 9.5 0 0 0 3.7 16.7L2.5 21.5l4.9-1.2A9.5 9.5 0 1 0 12 2.5Zm4.7 13.1c-.2.6-1.2 1.1-1.7 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.2.6.8 2.1.9 2.2.1.2.1.3 0 .5-.1.2-.2.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.2.1.9-.1 1.5Z"/>
+    </svg>
+  </button>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog class="drawer drawer-left" id="mobile-drawer" aria-label="Mobile navigation">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <a href="#/" class="brand-logo drawer-logo" data-close-drawer>
+          <span class="brand-wordmark">ARGENT</span>
+          <svg class="brand-diamond" width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0.5L10.3 5.7L15.5 8L10.3 10.3L8 15.5L5.7 10.3L0.5 8L5.7 5.7Z"/>
+          </svg>
+        </a>
+        <button type="button" class="icon-btn" id="close-mobile-drawer" aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form class="drawer-search-form" id="drawer-search-form" role="search">
+        <label class="visually-hidden" for="drawer-search-input">Search silver jewellery</label>
+        <input type="search" id="drawer-search-input" class="text-input" placeholder="Search bracelets, rings, anklets..." autocomplete="off">
+        <button type="submit" class="drawer-search-submit" aria-label="Submit search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"/>
+            <path d="M20.5 20.5L16.4 16.4"/>
+          </svg>
+        </button>
+      </form>
+
+      <nav class="drawer-nav" aria-label="Mobile menu links">
+        <a href="#/" class="drawer-nav-item" data-close-drawer>Home</a>
+        <a href="#/collection" class="drawer-nav-item" data-close-drawer>Shop by Category</a>
+        <div class="drawer-sublinks">
+          <a href="#/collection?category=bracelets" class="drawer-sublink" data-close-drawer>Bracelets</a>
+          <a href="#/collection?category=earrings" class="drawer-sublink" data-close-drawer>Earrings</a>
+          <a href="#/collection?category=toe-rings" class="drawer-sublink" data-close-drawer>Toe Rings</a>
+          <a href="#/collection?category=rings" class="drawer-sublink" data-close-drawer>Rings</a>
+          <a href="#/collection?category=necklaces" class="drawer-sublink" data-close-drawer>Necklaces</a>
+          <a href="#/collection?category=anklets" class="drawer-sublink" data-close-drawer>Anklets</a>
+        </div>
+        <a href="#/collection?sort=best-selling" class="drawer-nav-item" data-close-drawer>Best Sellers</a>
+        <a href="#/collection?sort=date-new-old" class="drawer-nav-item" data-close-drawer>New Arrivals</a>
+        <a href="#/collection?maxPrice=2999" class="drawer-nav-item" data-close-drawer>Gift Under &#8377;2,999</a>
+        <button type="button" class="drawer-nav-item drawer-nav-btn" id="drawer-track-btn">Track Order</button>
+      </nav>
+    </div>
+  </dialog>
+
+  <!-- Filter & Sort Drawer (Collection Page) -->
+  <dialog class="drawer drawer-right" id="filter-drawer" aria-labelledby="filter-drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="filter-drawer-title">Filter and sort</h2>
+          <p class="drawer-subtitle" id="filter-drawer-count">18 products</p>
+        </div>
+        <button type="button" class="icon-btn" id="close-filter-drawer" aria-label="Close filter drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form class="filter-form" id="filter-form">
+        <div class="filter-body">
+          <fieldset class="filter-group">
+            <legend class="filter-legend">Availability</legend>
+            <label class="checkbox-row">
+              <input type="checkbox" name="availability" value="in-stock" id="filter-in-stock">
+              <span>In stock <span class="muted-count" id="count-in-stock">(15)</span></span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" name="availability" value="out-of-stock" id="filter-out-of-stock">
+              <span>Out of stock <span class="muted-count" id="count-out-of-stock">(3)</span></span>
+            </label>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend class="filter-legend">Price</legend>
+            <p class="filter-note" id="filter-highest-price-note">The highest price is &#8377;7,499</p>
+            <div class="price-range-row">
+              <div class="price-input-field">
+                <label for="filter-price-from">From (&#8377;)</label>
+                <input type="number" id="filter-price-from" class="text-input" min="0" step="100" placeholder="0" inputmode="numeric">
+              </div>
+              <div class="price-input-field">
+                <label for="filter-price-to">To (&#8377;)</label>
+                <input type="number" id="filter-price-to" class="text-input" min="0" step="100" placeholder="7499" inputmode="numeric">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend class="filter-legend">Category</legend>
+            <div class="category-chip-grid" id="filter-category-chips"></div>
+          </fieldset>
+
+          <div class="filter-group">
+            <label class="filter-legend" for="filter-sort-select">Sort by</label>
+            <select id="filter-sort-select" class="select-input">
+              <option value="featured">Featured</option>
+              <option value="best-selling">Best selling</option>
+              <option value="alpha-az">Alphabetically, A-Z</option>
+              <option value="alpha-za">Alphabetically, Z-A</option>
+              <option value="price-low-high">Price, low to high</option>
+              <option value="price-high-low">Price, high to low</option>
+              <option value="date-old-new">Date, old to new</option>
+              <option value="date-new-old">Date, new to old</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="drawer-footer filter-footer">
+          <button type="button" class="btn-outline" id="filter-clear-btn">Clear all</button>
+          <button type="submit" class="btn-black" id="filter-apply-btn">Apply</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Cart Drawer -->
+  <dialog class="drawer drawer-right" id="cart-drawer" aria-labelledby="cart-drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="cart-drawer-title">Your Bag</h2>
+          <p class="drawer-subtitle" id="cart-drawer-subtitle">0 items</p>
+        </div>
+        <button type="button" class="icon-btn" id="close-cart-drawer" aria-label="Close shopping bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="cart-body" id="cart-drawer-body"></div>
+      <div class="drawer-footer cart-footer" id="cart-drawer-footer" hidden>
+        <div class="cart-subtotal-row">
+          <span>Estimated Total</span>
+          <strong id="cart-subtotal-value">&#8377;0</strong>
+        </div>
+        <p class="cart-shipping-note">Complimentary insured shipping &amp; 925 certificate included.</p>
+        <button type="button" class="btn-black btn-full" id="cart-checkout-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Search Overlay Modal -->
+  <dialog class="modal-dialog search-modal" id="search-dialog" aria-labelledby="search-dialog-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="search-dialog-title">Search ARGENT</h2>
+        <button type="button" class="icon-btn" id="close-search-dialog" aria-label="Close search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="search-input-wrap">
+        <svg class="search-modal-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"/>
+          <path d="M20.5 20.5L16.4 16.4"/>
+        </svg>
+        <label class="visually-hidden" for="overlay-search-input">Search by product name or category</label>
+        <input type="search" id="overlay-search-input" class="text-input search-modal-input" placeholder="Search Luna bracelet, toe rings, pearl necklace..." autocomplete="off">
+      </div>
+      <div class="search-results" id="overlay-search-results"></div>
+    </div>
+  </dialog>
+
+  <!-- Lightbox Zoom Dialog (Product Gallery) -->
+  <dialog class="modal-dialog zoom-modal" id="zoom-dialog" aria-label="Enlarged product view">
+    <div class="zoom-card">
+      <button type="button" class="icon-btn zoom-close-btn" id="close-zoom-dialog" aria-label="Close zoom view">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="zoom-stage" id="zoom-stage"></div>
+      <div class="zoom-controls">
+        <button type="button" class="gallery-arrow-btn" id="zoom-prev" aria-label="Previous image">&lsaquo;</button>
+        <span class="zoom-counter" id="zoom-counter">1 / 5</span>
+        <button type="button" class="gallery-arrow-btn" id="zoom-next" aria-label="Next image">&rsaquo;</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Track Order / Care Info Modal -->
+  <dialog class="modal-dialog info-modal" id="info-dialog" aria-labelledby="info-dialog-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="info-dialog-title">Track Your Order</h2>
+        <button type="button" class="icon-btn" id="close-info-dialog" aria-label="Close dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="info-modal-body" id="info-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-region" id="toast-region" role="region" aria-label="Notifications" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

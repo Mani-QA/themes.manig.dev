@@ -1,5 +1,5 @@
 {
-  "count": 18,
+  "count": 19,
   "categories": [
     "Archive",
     "Directory",
@@ -8,6 +8,25 @@
     "Storefront"
   ],
   "themes": [
+    {
+      "slug": "argent-store",
+      "name": "Argent Store",
+      "description": "A self-contained 925 sterling silver jewellery storefront theme featuring hash-routed Home, Collection, and Product Detail views, bespoke inline SVG jewellery studio scenes, rotating announcement and hero carousels, a live Filter & Sort drawer, shopping bag state, pincode delivery checker, and verified review histograms.",
+      "category": "Storefront",
+      "tags": [
+        "storefront",
+        "ecommerce",
+        "jewellery",
+        "hash routing",
+        "filter drawer",
+        "carousel",
+        "no dependencies"
+      ],
+      "preview": "themes/argent-store/img/preview.png",
+      "path": "themes/argent-store/",
+      "sourceNote": "Original self-contained sterling silver jewellery storefront theme built with plain HTML, CSS, inline SVG studio artwork, and vanilla JavaScript. Brand name ARGENT, 18 products, prices, offers, and reviews are entirely fictional placeholder content.",
+      "createdAt": "2026-12-06"
+    },
     {
       "slug": "mcp-shelf",
       "name": "MCP Shelf",
