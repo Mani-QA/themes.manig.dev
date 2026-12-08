@@ -175,11 +175,10 @@
   const unlockForm = document.getElementById("unlock-form");
   const linkInput = document.getElementById("x-post-link");
   const unlockFeedback = document.getElementById("unlock-feedback");
-  const unlockBadge = document.getElementById("unlock-badge");
   const unlockStepTwo = document.getElementById("unlock-step-two");
   const openKitBtn = document.getElementById("open-kit-btn");
-  const openKitHint = document.getElementById("open-kit-hint");
   const kitContent = document.getElementById("kit-content");
+  const footerDisclosure = document.getElementById("footer-disclosure");
 
   const X_STATUS_RE = /(?:x\.com|twitter\.com)\S*\/status\//i;
   let isUnlocked = false;
@@ -204,18 +203,11 @@
       unlockFeedback.textContent = "Link checked. One step left.";
       unlockFeedback.dataset.tone = "success";
     }
-    if (unlockBadge) {
-      unlockBadge.textContent = "VERIFIED";
-      unlockBadge.dataset.state = "unlocked";
-    }
     if (unlockStepTwo) {
       unlockStepTwo.dataset.unlocked = "true";
     }
     if (openKitBtn) {
       openKitBtn.disabled = false;
-    }
-    if (openKitHint) {
-      openKitHint.textContent = "Ready — tap to open the full kit below.";
     }
   }
 
@@ -251,10 +243,10 @@
     openKitBtn.addEventListener("click", () => {
       if (!isUnlocked) return;
       kitContent.hidden = false;
-      openKitBtn.setAttribute("aria-expanded", "true");
-      if (openKitHint) {
-        openKitHint.textContent = "Kit is open below.";
+      if (footerDisclosure) {
+        footerDisclosure.hidden = false;
       }
+      openKitBtn.setAttribute("aria-expanded", "true");
       kitContent.scrollIntoView({
         behavior: prefersReducedMotion() ? "auto" : "smooth",
         block: "start",
@@ -513,9 +505,9 @@
     const done = stepCheckboxes.filter((cb) => cb.checked).length;
 
     stepCheckboxes.forEach((cb) => {
-      const card = cb.closest(".step-card");
-      if (card) {
-        card.dataset.done = String(cb.checked);
+      const item = cb.closest(".step-item");
+      if (item) {
+        item.dataset.done = String(cb.checked);
       }
     });
 
@@ -540,14 +532,12 @@
     btn.addEventListener("click", async () => {
       const hookText = btn.dataset.hook || "";
       const ok = await writeClipboard(hookText);
-      const actionEl = btn.querySelector(".hook-action");
 
       const prevTimer = hookTimers.get(btn);
       if (prevTimer) window.clearTimeout(prevTimer);
 
       if (ok) {
         btn.setAttribute("data-copied", "");
-        if (actionEl) actionEl.textContent = "Copied";
         showToast("Copied");
       } else {
         showToast("Copy failed");
@@ -555,7 +545,6 @@
 
       const timer = window.setTimeout(() => {
         btn.removeAttribute("data-copied");
-        if (actionEl) actionEl.textContent = "Copy";
       }, 1800);
       hookTimers.set(btn, timer);
     });

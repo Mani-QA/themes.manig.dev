@@ -40,10 +40,6 @@
         <div class="container">
           <div class="unlock-card" id="unlock-card">
             <div class="unlock-step">
-              <div class="unlock-step-head">
-                <span class="unlock-kicker">STEP 01 · VERIFY</span>
-                <span class="unlock-badge" id="unlock-badge" data-state="locked">LOCKED</span>
-              </div>
               <h2 id="unlock-step-1-heading" class="unlock-heading">1 — Drop in my post link</h2>
               <p class="unlock-copy">
                 Open the X post, tap the share icon, choose Copy link, and paste it below to unlock the full kit.
@@ -75,13 +71,7 @@
             <div class="unlock-divider" aria-hidden="true"></div>
 
             <div class="unlock-step unlock-step-two" id="unlock-step-two" data-unlocked="false">
-              <div class="unlock-step-head">
-                <span class="unlock-kicker">STEP 02 · ACCESS</span>
-              </div>
               <h2 class="unlock-heading">2 — Grab your kit</h2>
-              <p class="unlock-copy">
-                Once your post link is checked above, open the kit to reveal the walkthrough, all five build steps, twenty hooks, and budget plans.
-              </p>
               <div class="unlock-actions">
                 <button
                   type="button"
@@ -93,7 +83,6 @@
                 >
                   OPEN THE KIT
                 </button>
-                <span class="unlock-hint" id="open-kit-hint">Paste an X status link above to enable.</span>
               </div>
             </div>
           </div>
@@ -120,9 +109,8 @@
         </section>
 
         <!-- 5. Jump to a section anchor pills -->
-        <nav class="jump-section" aria-labelledby="jump-heading">
+        <nav class="jump-section" aria-label="Jump to a section">
           <div class="container">
-            <h2 id="jump-heading" class="jump-label">Jump to a section</h2>
             <ul class="jump-pills">
               <li><a href="#video" class="jump-pill" data-jump-target="video">Video</a></li>
               <li><a href="#step-1" class="jump-pill" data-jump-target="step-1">Step 1</a></li>
@@ -247,7 +235,6 @@
           <div class="container">
             <div class="steps-header">
               <div>
-                <span class="section-eyebrow">WORKFLOW</span>
                 <h2 id="steps-heading" class="section-title">Make your first video in 5 steps</h2>
               </div>
               <div class="progress-summary" aria-live="polite">
@@ -258,12 +245,12 @@
               </div>
             </div>
 
-            <div class="steps-stack">
+            <div class="steps-list">
               <!-- Step 1 -->
-              <article id="step-1" class="step-card" data-step="1">
-                <div class="step-top">
-                  <span class="step-num">STEP 01</span>
-                  <h3 class="step-title">Create your AI creator</h3>
+              <article id="step-1" class="step-item" data-step="1">
+                <div class="step-head">
+                  <input type="checkbox" id="step-check-1" class="step-checkbox" data-step-check="1">
+                  <h3 class="step-title"><label for="step-check-1">1. Create your AI creator</label></h3>
                 </div>
                 <p class="step-copy">
                   Open a free image generator — options like Gemini, Leonardo AI, or Dreamina let you test without paying upfront. Generate four candidate portraits from the prompt below, select the face that looks most approachable and realistic, and save it as your master reference image so your creator keeps the exact same likeness in every clip.
@@ -284,18 +271,13 @@
                   </div>
                   <pre class="prompt-code" id="prompt-step-1">Candid smartphone selfie portrait of a [AGE]-year-old [GENDER] with [HAIR], wearing [CLOTHING], sitting in [LOCATION]. Shot handheld at eye level on a front-facing phone camera with soft natural window light, realistic skin texture, slight everyday background clutter, relaxed friendly expression looking straight into the lens. No studio lighting, no glossy retouching, authentic social video aesthetic, vertical 9:16 aspect ratio.</pre>
                 </div>
-
-                <label class="step-check">
-                  <input type="checkbox" class="step-checkbox" data-step-check="1">
-                  <span>Mark step 1 done</span>
-                </label>
               </article>
 
               <!-- Step 2 -->
-              <article id="step-2" class="step-card" data-step="2">
-                <div class="step-top">
-                  <span class="step-num">STEP 02</span>
-                  <h3 class="step-title">Write the script with Claude</h3>
+              <article id="step-2" class="step-item" data-step="2">
+                <div class="step-head">
+                  <input type="checkbox" id="step-check-2" class="step-checkbox" data-step-check="2">
+                  <h3 class="step-title"><label for="step-check-2">2. Write the script with Claude</label></h3>
                 </div>
                 <p class="step-copy">
                   Keep your first draft under 20 seconds when read aloud. Organic UGC works because it feels like a friend sending a casual tip, never a polished broadcast commercial. Use the brief below to generate a tight script and three opening angles.
@@ -323,18 +305,13 @@
 
 Use plain spoken English — no ad buzzwords or dramatic hype. Also give me 3 distinct opening hooks to test with the same body.</pre>
                 </div>
-
-                <label class="step-check">
-                  <input type="checkbox" class="step-checkbox" data-step-check="2">
-                  <span>Mark step 2 done</span>
-                </label>
               </article>
 
               <!-- Step 3 -->
-              <article id="step-3" class="step-card" data-step="3">
-                <div class="step-top">
-                  <span class="step-num">STEP 03</span>
-                  <h3 class="step-title">Turn the script into a voice</h3>
+              <article id="step-3" class="step-item" data-step="3">
+                <div class="step-head">
+                  <input type="checkbox" id="step-check-3" class="step-checkbox" data-step-check="3">
+                  <h3 class="step-title"><label for="step-check-3">3. Turn the script into a voice</label></h3>
                 </div>
                 <p class="step-copy">
                   Turn your lines into clean spoken audio. ElevenLabs gives you 10,000 free characters per month (roughly 10 minutes of speech; note that its free tier is non-commercial only). TTSMaker provides a free weekly character allowance that supports commercial publishing — always check current terms before running ads. Pick an unhurried, natural voice, set speed between 1.0 and 1.05, and export an MP3 file.
@@ -355,18 +332,13 @@ Use plain spoken English — no ad buzzwords or dramatic hype. Also give me 3 di
                   </div>
                   <pre class="prompt-code" id="prompt-step-3">Delivery style: relaxed, warm friend sharing an honest quick find in a quiet room. Keep speed at 1.0 to 1.05 with a short breath pause after the opening hook and right before the result. Light curiosity on questions, grounded conversational tone on the takeaway, zero broadcaster polish or over-excited sales cadence.</pre>
                 </div>
-
-                <label class="step-check">
-                  <input type="checkbox" class="step-checkbox" data-step-check="3">
-                  <span>Mark step 3 done</span>
-                </label>
               </article>
 
               <!-- Step 4 -->
-              <article id="step-4" class="step-card" data-step="4">
-                <div class="step-top">
-                  <span class="step-num">STEP 04</span>
-                  <h3 class="step-title">Animate and lip-sync</h3>
+              <article id="step-4" class="step-item" data-step="4">
+                <div class="step-head">
+                  <input type="checkbox" id="step-check-4" class="step-checkbox" data-step-check="4">
+                  <h3 class="step-title"><label for="step-check-4">4. Animate and lip-sync</label></h3>
                 </div>
                 <p class="step-copy">
                   Start with the free route inside the video generator site: toggle on Free mode, open the Video generator, sign in with Google, paste your prompt, and tap Generate. You get up to 100 short vertical clips a day with synced audio — typically around 8 seconds long at roughly 480p, though queues can stretch during peak hours. Keep reliable backups handy: Google Flow, Kling, or PixVerse for motion clips, and Dreamina, Hedra, or Magic Hour when lip-syncing directly from your MP3 file. Render in short segments and stitch them cleanly in the edit.
@@ -409,18 +381,13 @@ Spoken line: "[PASTE YOUR 8-SECOND SCRIPT SEGMENT HERE]"
 Audio: clear natural speaking voice, light indoor ambience, no music bed.</pre>
                   </div>
                 </div>
-
-                <label class="step-check">
-                  <input type="checkbox" class="step-checkbox" data-step-check="4">
-                  <span>Mark step 4 done</span>
-                </label>
               </article>
 
               <!-- Step 5 -->
-              <article id="step-5" class="step-card" data-step="5">
-                <div class="step-top">
-                  <span class="step-num">STEP 05</span>
-                  <h3 class="step-title">Edit, caption, export</h3>
+              <article id="step-5" class="step-item" data-step="5">
+                <div class="step-head">
+                  <input type="checkbox" id="step-check-5" class="step-checkbox" data-step-check="5">
+                  <h3 class="step-title"><label for="step-check-5">5. Edit, caption, export</label></h3>
                 </div>
                 <p class="step-copy">
                   Bring your generated clips, voice track, and product shots into CapCut (free) to polish the final vertical cut:
@@ -433,22 +400,16 @@ Audio: clear natural speaking voice, light indoor ambience, no music bed.</pre>
                   <li>Layer a subtle background track underneath at around 10% volume so speech stays effortless to hear.</li>
                   <li>Export at 1080×1920 vertical resolution, watch once from start to finish, then post.</li>
                 </ul>
-
-                <label class="step-check">
-                  <input type="checkbox" class="step-checkbox" data-step-check="5">
-                  <span>Mark step 5 done</span>
-                </label>
               </article>
             </div>
 
             <!-- Note: When free credits run out -->
-            <aside class="note-card" aria-labelledby="credits-note-heading">
-              <span class="note-kicker">TIP</span>
+            <div class="credits-note">
               <h3 id="credits-note-heading" class="note-title">When free credits run out</h3>
               <p class="note-copy">
                 Free allowances reset daily or monthly and providers adjust their caps frequently, so check current limits before starting a batch. Rotate across two or three backup tools, schedule a focused clip-generation session on refresh day, and confirm each platform's active quota before rendering a full series.
               </p>
-            </aside>
+            </div>
           </div>
         </section>
 
@@ -465,115 +426,55 @@ Audio: clear natural speaking voice, light indoor ambience, no music bed.</pre>
               <!-- Group 1: Skincare -->
               <div class="hook-group">
                 <h3 class="hook-group-title">Skincare</h3>
-                <div class="hook-grid">
-                  <button type="button" class="hook-btn" data-hook="I cleared half my bathroom shelf the week I switched to [product].">
-                    <span class="hook-text">I cleared half my bathroom shelf the week I switched to [product].</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="Nobody mentions why your morning routine feels tight by noon until you try [product].">
-                    <span class="hook-text">Nobody mentions why your morning routine feels tight by noon until you try [product].</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="Three minutes before a video call and my skin looked dull, so I tested [product] right here.">
-                    <span class="hook-text">Three minutes before a video call and my skin looked dull, so I tested [product] right here.</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="I assumed [product] was all internet noise until day seven in normal window light.">
-                    <span class="hook-text">I assumed [product] was all internet noise until day seven in normal window light.</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
+                <div class="hook-list">
+                  <button type="button" class="hook-btn" data-hook="I cleared half my bathroom shelf the week I switched to [product].">I cleared half my bathroom shelf the week I switched to [product].</button>
+                  <button type="button" class="hook-btn" data-hook="Nobody mentions why your morning routine feels tight by noon until you try [product].">Nobody mentions why your morning routine feels tight by noon until you try [product].</button>
+                  <button type="button" class="hook-btn" data-hook="Three minutes before a video call and my skin looked dull, so I tested [product] right here.">Three minutes before a video call and my skin looked dull, so I tested [product] right here.</button>
+                  <button type="button" class="hook-btn" data-hook="I assumed [product] was all internet noise until day seven in normal window light.">I assumed [product] was all internet noise until day seven in normal window light.</button>
                 </div>
               </div>
 
               <!-- Group 2: Fashion -->
               <div class="hook-group">
                 <h3 class="hook-group-title">Fashion</h3>
-                <div class="hook-grid">
-                  <button type="button" class="hook-btn" data-hook="This is the one piece I keep grabbing off the chair every single morning: [product].">
-                    <span class="hook-text">This is the one piece I keep grabbing off the chair every single morning: [product].</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="If you hate steaming clothes before work, look how [product] hangs straight out of a weekend bag.">
-                    <span class="hook-text">If you hate steaming clothes before work, look how [product] hangs straight out of a weekend bag.</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="I styled [product] three ways in sixty seconds and the second outfit surprised me.">
-                    <span class="hook-text">I styled [product] three ways in sixty seconds and the second outfit surprised me.</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="Honest update: I ordered [product] for one dinner and ended up wearing it four days straight.">
-                    <span class="hook-text">Honest update: I ordered [product] for one dinner and ended up wearing it four days straight.</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
+                <div class="hook-list">
+                  <button type="button" class="hook-btn" data-hook="This is the one piece I keep grabbing off the chair every single morning: [product].">This is the one piece I keep grabbing off the chair every single morning: [product].</button>
+                  <button type="button" class="hook-btn" data-hook="If you hate steaming clothes before work, look how [product] hangs straight out of a weekend bag.">If you hate steaming clothes before work, look how [product] hangs straight out of a weekend bag.</button>
+                  <button type="button" class="hook-btn" data-hook="I styled [product] three ways in sixty seconds and the second outfit surprised me.">I styled [product] three ways in sixty seconds and the second outfit surprised me.</button>
+                  <button type="button" class="hook-btn" data-hook="Honest update: I ordered [product] for one dinner and ended up wearing it four days straight.">Honest update: I ordered [product] for one dinner and ended up wearing it four days straight.</button>
                 </div>
               </div>
 
               <!-- Group 3: Food -->
               <div class="hook-group">
                 <h3 class="hook-group-title">Food</h3>
-                <div class="hook-grid">
-                  <button type="button" class="hook-btn" data-hook="I swapped my 3 p.m. coffee-shop pastry for [product] and actually stayed full until dinner.">
-                    <span class="hook-text">I swapped my 3 p.m. coffee-shop pastry for [product] and actually stayed full until dinner.</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="Five minutes, one bowl, and [product] — this is my laziest weeknight win.">
-                    <span class="hook-text">Five minutes, one bowl, and [product] — this is my laziest weeknight win.</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="I had my picky roommate blind-taste [product] before telling them the main ingredient.">
-                    <span class="hook-text">I had my picky roommate blind-taste [product] before telling them the main ingredient.</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="If your weekday pantry snacks taste like dry cardboard, put [product] on your list.">
-                    <span class="hook-text">If your weekday pantry snacks taste like dry cardboard, put [product] on your list.</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
+                <div class="hook-list">
+                  <button type="button" class="hook-btn" data-hook="I swapped my 3 p.m. coffee-shop pastry for [product] and actually stayed full until dinner.">I swapped my 3 p.m. coffee-shop pastry for [product] and actually stayed full until dinner.</button>
+                  <button type="button" class="hook-btn" data-hook="Five minutes, one bowl, and [product] — this is my laziest weeknight win.">Five minutes, one bowl, and [product] — this is my laziest weeknight win.</button>
+                  <button type="button" class="hook-btn" data-hook="I had my picky roommate blind-taste [product] before telling them the main ingredient.">I had my picky roommate blind-taste [product] before telling them the main ingredient.</button>
+                  <button type="button" class="hook-btn" data-hook="If your weekday pantry snacks taste like dry cardboard, put [product] on your list.">If your weekday pantry snacks taste like dry cardboard, put [product] on your list.</button>
                 </div>
               </div>
 
               <!-- Group 4: Gadgets -->
               <div class="hook-group">
                 <h3 class="hook-group-title">Gadgets</h3>
-                <div class="hook-grid">
-                  <button type="button" class="hook-btn" data-hook="I replaced four tangled desk cables with one tiny switch to [product].">
-                    <span class="hook-text">I replaced four tangled desk cables with one tiny switch to [product].</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="Watch how much cleaner my carry-on packs since I swapped my old charger for [product].">
-                    <span class="hook-text">Watch how much cleaner my carry-on packs since I swapped my old charger for [product].</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="I almost scrolled past [product], and now it is the first thing I plug in every morning.">
-                    <span class="hook-text">I almost scrolled past [product], and now it is the first thing I plug in every morning.</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="Here is the quiet little desk upgrade nobody notices until they borrow my [product].">
-                    <span class="hook-text">Here is the quiet little desk upgrade nobody notices until they borrow my [product].</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
+                <div class="hook-list">
+                  <button type="button" class="hook-btn" data-hook="I replaced four tangled desk cables with one tiny switch to [product].">I replaced four tangled desk cables with one tiny switch to [product].</button>
+                  <button type="button" class="hook-btn" data-hook="Watch how much cleaner my carry-on packs since I swapped my old charger for [product].">Watch how much cleaner my carry-on packs since I swapped my old charger for [product].</button>
+                  <button type="button" class="hook-btn" data-hook="I almost scrolled past [product], and now it is the first thing I plug in every morning.">I almost scrolled past [product], and now it is the first thing I plug in every morning.</button>
+                  <button type="button" class="hook-btn" data-hook="Here is the quiet little desk upgrade nobody notices until they borrow my [product].">Here is the quiet little desk upgrade nobody notices until they borrow my [product].</button>
                 </div>
               </div>
 
               <!-- Group 5: Fitness -->
               <div class="hook-group">
                 <h3 class="hook-group-title">Fitness</h3>
-                <div class="hook-grid">
-                  <button type="button" class="hook-btn" data-hook="My twenty-minute living-room session felt completely different once I started using [product].">
-                    <span class="hook-text">My twenty-minute living-room session felt completely different once I started using [product].</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="If you keep skipping workouts by Thursday, this quick routine with [product] might save your streak.">
-                    <span class="hook-text">If you keep skipping workouts by Thursday, this quick routine with [product] might save your streak.</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="I tracked my soreness for two weeks after adding [product] — here is what actually changed.">
-                    <span class="hook-text">I tracked my soreness for two weeks after adding [product] — here is what actually changed.</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
-                  <button type="button" class="hook-btn" data-hook="Zero gym commute needed: just a yoga mat, fifteen minutes, and [product].">
-                    <span class="hook-text">Zero gym commute needed: just a yoga mat, fifteen minutes, and [product].</span>
-                    <span class="hook-action" aria-hidden="true">Copy</span>
-                  </button>
+                <div class="hook-list">
+                  <button type="button" class="hook-btn" data-hook="My twenty-minute living-room session felt completely different once I started using [product].">My twenty-minute living-room session felt completely different once I started using [product].</button>
+                  <button type="button" class="hook-btn" data-hook="If you keep skipping workouts by Thursday, this quick routine with [product] might save your streak.">If you keep skipping workouts by Thursday, this quick routine with [product] might save your streak.</button>
+                  <button type="button" class="hook-btn" data-hook="I tracked my soreness for two weeks after adding [product] — here is what actually changed.">I tracked my soreness for two weeks after adding [product] — here is what actually changed.</button>
+                  <button type="button" class="hook-btn" data-hook="Zero gym commute needed: just a yoga mat, fifteen minutes, and [product].">Zero gym commute needed: just a yoga mat, fifteen minutes, and [product].</button>
                 </div>
               </div>
             </div>
@@ -584,7 +485,6 @@ Audio: clear natural speaking voice, light indoor ambience, no music bed.</pre>
         <section id="plan-10" class="kit-section" aria-labelledby="plan-10-heading">
           <div class="container">
             <div class="plan-card">
-              <span class="section-eyebrow">SMALL BUDGET · $10</span>
               <h2 id="plan-10-heading" class="section-title">Got about $10 to spend?</h2>
               <p class="section-sub">Don't spread $10 across five tools. Spend it where the free plan hurts you most and keep everything else free.</p>
 
@@ -619,7 +519,6 @@ Audio: clear natural speaking voice, light indoor ambience, no music bed.</pre>
         <section id="plan-20" class="kit-section" aria-labelledby="plan-20-heading">
           <div class="container">
             <div class="plan-card">
-              <span class="section-eyebrow">GROWTH BUDGET · $20</span>
               <h2 id="plan-20-heading" class="section-title">Got about $20 to spend?</h2>
               <p class="section-sub">$20 lets you fix two weak spots or buy one stronger plan.</p>
 
@@ -628,7 +527,6 @@ Audio: clear natural speaking voice, light indoor ambience, no music bed.</pre>
                 <li>Look for tiers that include clean, watermark-free exports so clips feel native in feeds.</li>
                 <li>Batch one to two full weeks of finished videos in a single focused sitting.</li>
                 <li>Run a simple head-to-head test: post one paid-tier clip and one free-tier clip using the same hook, then compare views and hold rate.</li>
-                <li>Track what actually improves performance and drop any tool that does not earn its spot.</li>
               </ul>
 
               <div class="prompt-box">
@@ -655,7 +553,7 @@ Audio: clear natural speaking voice, light indoor ambience, no music bed.</pre>
     <!-- 11. Footer -->
     <footer class="site-footer">
       <div class="container">
-        <p class="footer-disclosure">
+        <p id="footer-disclosure" class="footer-disclosure" hidden>
           Disclose AI. TikTok, Instagram, YouTube and X all have rules for AI-generated content, and ads usually need a label. Turn on the AI-content label when you post, and never make claims about a product that you haven't verified. Also read each tool's terms: some free plans don't allow commercial use, and free videos often carry a watermark.
         </p>
         <div class="footer-meta">
