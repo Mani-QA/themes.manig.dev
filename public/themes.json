@@ -1,5 +1,5 @@
 {
-  "count": 19,
+  "count": 20,
   "categories": [
     "Archive",
     "Directory",
@@ -8,6 +8,24 @@
     "Storefront"
   ],
   "themes": [
+    {
+      "slug": "loopwell",
+      "name": "Loopwell",
+      "description": "A product-agent landing page: hero wordmark, loop cards, example switcher, PR review, CLI and integrations.",
+      "category": "Documentation",
+      "tags": [
+        "landing page",
+        "product agent",
+        "developer tools",
+        "svg charts",
+        "interactive",
+        "no dependencies"
+      ],
+      "preview": "themes/loopwell/img/preview.png",
+      "path": "themes/loopwell/",
+      "sourceNote": "Original self-contained product-agent landing page theme built with semantic HTML, CSS custom properties, inline SVG wordmark and charts, and vanilla JavaScript. Brand Loopwell, loop metrics, pull requests, and workflow panels are entirely fictional placeholder content.",
+      "createdAt": "2026-12-08"
+    },
     {
       "slug": "argent-store",
       "name": "Argent Store",
