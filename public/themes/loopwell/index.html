@@ -12,19 +12,17 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- 1. Sticky pill header -->
-  <div class="header-shell">
-    <header class="site-header" aria-label="Primary">
-      <a class="brand-lockup" href="#/" id="brand-home-link" aria-label="Loopwell home">
-        <span class="brand-pill" aria-hidden="true">
-          <span class="brand-dot"></span>
-          <span class="brand-dot"></span>
-        </span>
-        <span class="brand-name">Loopwell</span>
-        <span class="experiment-badge">Experiment</span>
-      </a>
-    </header>
-  </div>
+  <!-- 1. Plain centred header row -->
+  <header class="site-header" aria-label="Primary">
+    <a class="brand-lockup" href="#/" id="brand-home-link" aria-label="Loopwell home">
+      <span class="brand-pill" aria-hidden="true">
+        <span class="brand-dot"></span>
+        <span class="brand-dot"></span>
+      </span>
+      <span class="brand-name">Loopwell</span>
+      <span class="experiment-badge">Experiment</span>
+    </a>
+  </header>
 
   <main id="main-content" class="page-main" tabindex="-1">
     <!-- 2. Hero -->
@@ -32,6 +30,16 @@
       <div class="container hero-inner">
         <p class="eyebrow">FIND WHAT MOVES THE NEEDLE</p>
         <h1 class="hero-title" id="hero-heading">Loop until it does.</h1>
+
+        <div class="hero-cta-wrap">
+          <button type="button" class="cta-pill" id="open-waitlist-btn">
+            <span>Join the waitlist</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
         <p class="hero-sub">Loopwell is a product agent that drives outcomes.</p>
 
         <ol class="workflow-steps" aria-label="Four-step product loop">
@@ -52,81 +60,68 @@
             <span>Deploy code</span>
           </li>
         </ol>
+      </div>
 
-        <div class="hero-wordmark-wrap" aria-hidden="true">
-          <svg class="hero-wordmark-svg" viewBox="0 0 740 202" fill="none" role="presentation">
-            <defs>
-              <filter id="wordmark-shadow" x="-6%" y="-10%" width="112%" height="130%">
-                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#14161a" flood-opacity="0.06"/>
-                <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#4f46e5" flood-opacity="0.07"/>
-              </filter>
-              <radialGradient id="orb-halo" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#6c63f6" stop-opacity="0.48"/>
-                <stop offset="55%" stop-color="#22c1b4" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#22c1b4" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="orb-base" x1="15%" y1="12%" x2="88%" y2="88%">
-                <stop offset="0%" stop-color="#c4b5fd"/>
-                <stop offset="34%" stop-color="#6366f1"/>
-                <stop offset="68%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="#2dd4bf"/>
-              </linearGradient>
-              <radialGradient id="orb-sheen" cx="32%" cy="28%" r="58%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
-                <stop offset="36%" stop-color="#e0e7ff" stop-opacity="0.32"/>
-                <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="orb-warm" cx="76%" cy="76%" r="52%">
-                <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.72"/>
-                <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
+      <div class="hero-wordmark-wrap" aria-hidden="true">
+        <svg class="hero-wordmark-svg" viewBox="0 16 740 172" fill="none" role="presentation">
+          <defs>
+            <radialGradient id="orb-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#6c63f6" stop-opacity="0.42"/>
+              <stop offset="55%" stop-color="#22c1b4" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#22c1b4" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="orb-base" x1="15%" y1="12%" x2="88%" y2="88%">
+              <stop offset="0%" stop-color="#c4b5fd"/>
+              <stop offset="34%" stop-color="#6366f1"/>
+              <stop offset="68%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#2dd4bf"/>
+            </linearGradient>
+            <radialGradient id="orb-sheen" cx="32%" cy="28%" r="58%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+              <stop offset="36%" stop-color="#e0e7ff" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="orb-warm" cx="76%" cy="76%" r="52%">
+              <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
 
-            <!-- Soft ambient aura behind the second o orb -->
-            <circle cx="248" cy="107" r="46" fill="url(#orb-halo)"/>
+          <!-- Soft ambient aura behind the second o orb -->
+          <circle cx="248" cy="107" r="46" fill="url(#orb-halo)"/>
 
-            <!-- Outlined white geometric "Loopwell" letterforms -->
-            <g filter="url(#wordmark-shadow)" fill="#ffffff" stroke="#d9d6cf" stroke-width="2.2" stroke-linejoin="round">
-              <!-- L -->
-              <path d="M 22 26 H 41 Q 44 26 44 29 V 124 H 92 Q 95 124 95 127 V 145 Q 95 148 92 148 H 22 Q 19 148 19 145 V 29 Q 19 26 22 26 Z"/>
-              <!-- First o -->
-              <path fill-rule="evenodd" d="M 148 65 A 42 42 0 1 0 148 149 A 42 42 0 1 0 148 65 Z M 148 86 A 21 21 0 1 1 148 128 A 21 21 0 1 1 148 86 Z"/>
-              <!-- Second o (houses gradient orb) -->
-              <path fill-rule="evenodd" d="M 248 65 A 42 42 0 1 0 248 149 A 42 42 0 1 0 248 65 Z M 248 84.5 A 22.5 22.5 0 1 1 248 129.5 A 22.5 22.5 0 1 1 248 84.5 Z"/>
-              <!-- p -->
-              <path fill-rule="evenodd" d="M 309 67 H 331 V 70.1 A 42 42 0 1 1 331 143.9 V 181 H 309 Z M 351 86 A 21 21 0 1 1 351 128 A 21 21 0 1 1 351 86 Z"/>
-              <!-- w -->
-              <path d="M 406 67 H 429 L 445 117 L 460 67 H 482 L 497 117 L 513 67 H 536 L 508 148 H 486 L 471 101 L 456 148 H 434 Z"/>
-              <!-- e -->
-              <path fill-rule="evenodd" d="M 624 131.7 A 42 42 0 1 1 631.2 115 H 570.6 A 21 21 0 0 0 607 119.3 Z M 570.6 99 A 21 21 0 0 1 609.4 99 Z"/>
-              <!-- l -->
-              <rect x="650" y="26" width="23" height="122" rx="3"/>
-              <!-- l -->
-              <rect x="692" y="26" width="23" height="122" rx="3"/>
-            </g>
+          <!-- Hollow outlined geometric "Loopwell" letterforms (transparent fill, stroked outline) -->
+          <g fill="none" stroke="#c8c4bc" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+            <!-- L -->
+            <path d="M 22 26 H 41 Q 44 26 44 29 V 124 H 92 Q 95 124 95 127 V 145 Q 95 148 92 148 H 22 Q 19 148 19 145 V 29 Q 19 26 22 26 Z"/>
+            <!-- First o -->
+            <path fill-rule="evenodd" d="M 148 65 A 42 42 0 1 0 148 149 A 42 42 0 1 0 148 65 Z M 148 86 A 21 21 0 1 1 148 128 A 21 21 0 1 1 148 86 Z"/>
+            <!-- Second o (houses gradient orb) -->
+            <path fill-rule="evenodd" d="M 248 65 A 42 42 0 1 0 248 149 A 42 42 0 1 0 248 65 Z M 248 84.5 A 22.5 22.5 0 1 1 248 129.5 A 22.5 22.5 0 1 1 248 84.5 Z"/>
+            <!-- p -->
+            <path fill-rule="evenodd" d="M 309 67 H 331 V 70.1 A 42 42 0 1 1 331 143.9 V 181 H 309 Z M 351 86 A 21 21 0 1 1 351 128 A 21 21 0 1 1 351 86 Z"/>
+            <!-- w -->
+            <path d="M 406 67 H 429 L 445 117 L 460 67 H 482 L 497 117 L 513 67 H 536 L 508 148 H 486 L 471 101 L 456 148 H 434 Z"/>
+            <!-- e -->
+            <path fill-rule="evenodd" d="M 624 131.7 A 42 42 0 1 1 631.2 115 H 570.6 A 21 21 0 0 0 607 119.3 Z M 570.6 99 A 21 21 0 0 1 609.4 99 Z"/>
+            <!-- l -->
+            <rect x="650" y="26" width="23" height="122" rx="3"/>
+            <!-- l -->
+            <rect x="692" y="26" width="23" height="122" rx="3"/>
+          </g>
 
-            <!-- Multicoloured gradient orb nestled inside the second "o" -->
-            <g class="hero-orb-group">
-              <circle cx="248" cy="107" r="21" fill="url(#orb-base)"/>
-              <circle cx="248" cy="107" r="21" fill="url(#orb-warm)"/>
-              <circle cx="248" cy="107" r="21" fill="url(#orb-sheen)"/>
-              <circle cx="248" cy="107" r="21" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2"/>
-            </g>
-          </svg>
-        </div>
-
-        <div class="hero-cta-wrap">
-          <button type="button" class="cta-pill" id="open-waitlist-btn">
-            <span>Join the waitlist</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
+          <!-- Multicoloured gradient orb nestled inside the second "o" -->
+          <g class="hero-orb-group">
+            <circle cx="248" cy="107" r="21" fill="url(#orb-base)"/>
+            <circle cx="248" cy="107" r="21" fill="url(#orb-warm)"/>
+            <circle cx="248" cy="107" r="21" fill="url(#orb-sheen)"/>
+            <circle cx="248" cy="107" r="21" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2"/>
+          </g>
+        </svg>
       </div>
     </section>
 
-    <!-- 3. Meet your Loops -->
+    <!-- 3. Meet your Loops (1 wide card on top + 3 cards below) -->
     <section class="section" aria-labelledby="meet-loops-heading">
       <div class="container">
         <div class="section-header">
@@ -135,8 +130,8 @@
         </div>
 
         <div class="loops-grid">
-          <!-- Card 1: Security -->
-          <article class="loop-card">
+          <!-- Wide top card: Security -->
+          <article class="loop-card loop-card-featured">
             <div class="loop-card-top">
               <span class="eyebrow-pill">DEBUGGING / BUG PREVENTION</span>
               <h3 class="loop-card-title">Security</h3>
@@ -147,24 +142,26 @@
               </div>
             </div>
 
-            <div class="loop-chart-box">
+            <div class="loop-chart-area">
               <div class="loop-stat-row">
                 <span class="stat-label">4 KNOWN VULNERABILITIES</span>
                 <span class="delta-pill delta-positive">-35%</span>
               </div>
-              <svg class="loop-svg" viewBox="0 0 240 84" fill="none" role="img" aria-label="Security vulnerabilities dropping 35 percent from 4 hours ago to current">
+              <svg class="loop-svg" viewBox="0 0 440 116" fill="none" role="img" aria-label="Security vulnerabilities dropping 35 percent from 4 hours ago to current">
                 <defs>
                   <linearGradient id="sec-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.22"/>
+                    <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.2"/>
                     <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.01"/>
                   </linearGradient>
                 </defs>
-                <line x1="8" y1="20" x2="232" y2="20" stroke="#eceae5" stroke-dasharray="3 3"/>
-                <line x1="8" y1="48" x2="232" y2="48" stroke="#eceae5" stroke-dasharray="3 3"/>
-                <path d="M 12 22 L 62 22 L 88 34 L 140 34 L 176 54 L 228 60 L 228 76 L 12 76 Z" fill="url(#sec-fill)"/>
-                <path d="M 12 22 L 62 22 L 88 34 L 140 34 L 176 54 L 228 60" stroke="#4f46e5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="12" cy="22" r="3.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
-                <circle cx="228" cy="60" r="4.5" fill="#1a9e54" stroke="#ffffff" stroke-width="2"/>
+                <line x1="10" y1="24" x2="430" y2="24" stroke="#e7e5e0" stroke-dasharray="3 3"/>
+                <line x1="10" y1="62" x2="430" y2="62" stroke="#e7e5e0" stroke-dasharray="3 3"/>
+                <line x1="10" y1="98" x2="430" y2="98" stroke="#e7e5e0"/>
+                <path d="M 14 26 L 106 26 L 154 44 L 252 44 L 318 74 L 424 84 L 424 98 L 14 98 Z" fill="url(#sec-fill)"/>
+                <path d="M 14 26 L 106 26 L 154 44 L 252 44 L 318 74 L 424 84" stroke="#4f46e5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="14" cy="26" r="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2.2"/>
+                <circle cx="252" cy="44" r="3.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+                <circle cx="424" cy="84" r="5" fill="#1a9e54" stroke="#ffffff" stroke-width="2"/>
               </svg>
               <div class="chart-axis">
                 <span>4 hours ago</span>
@@ -173,7 +170,7 @@
             </div>
           </article>
 
-          <!-- Card 2: Latency -->
+          <!-- Bottom Card 1: Latency -->
           <article class="loop-card">
             <div class="loop-card-top">
               <span class="eyebrow-pill">PAGE LOADING</span>
@@ -181,14 +178,14 @@
               <p class="loop-card-desc">Spots slow routes in production, trims query waterfalls, and verifies p95 gains.</p>
             </div>
 
-            <div class="loop-chart-box">
+            <div class="loop-chart-area">
               <div class="loop-stat-row">
                 <span class="stat-label">1.1s MEDIAN LCP</span>
                 <span class="delta-pill delta-positive">-42%</span>
               </div>
               <svg class="loop-svg" viewBox="0 0 240 84" fill="none" role="img" aria-label="Bar chart showing page loading latency dropping 42 percent across six runs">
-                <line x1="8" y1="20" x2="232" y2="20" stroke="#eceae5" stroke-dasharray="3 3"/>
-                <line x1="8" y1="48" x2="232" y2="48" stroke="#eceae5" stroke-dasharray="3 3"/>
+                <line x1="8" y1="20" x2="232" y2="20" stroke="#e7e5e0" stroke-dasharray="3 3"/>
+                <line x1="8" y1="48" x2="232" y2="48" stroke="#e7e5e0" stroke-dasharray="3 3"/>
                 <rect x="16" y="14" width="24" height="62" rx="6" fill="#dcd6fb"/>
                 <rect x="52" y="22" width="24" height="54" rx="6" fill="#c7bdf9"/>
                 <rect x="88" y="30" width="24" height="46" rx="6" fill="#a899f5"/>
@@ -203,7 +200,7 @@
             </div>
           </article>
 
-          <!-- Card 3: Accessibility -->
+          <!-- Bottom Card 2: Accessibility -->
           <article class="loop-card">
             <div class="loop-card-top">
               <span class="eyebrow-pill">ACCESSIBILITY SCORE</span>
@@ -211,7 +208,7 @@
               <p class="loop-card-desc">Catches contrast gaps, missing labels, and keyboard focus traps before users hit them.</p>
             </div>
 
-            <div class="loop-chart-box">
+            <div class="loop-chart-area">
               <div class="loop-stat-row">
                 <span class="stat-label">98 / 100 A11Y SCORE</span>
                 <span class="delta-pill delta-positive">+19%</span>
@@ -223,8 +220,8 @@
                     <stop offset="100%" stop-color="#1a9e54" stop-opacity="0.01"/>
                   </linearGradient>
                 </defs>
-                <line x1="8" y1="20" x2="232" y2="20" stroke="#eceae5" stroke-dasharray="3 3"/>
-                <line x1="8" y1="48" x2="232" y2="48" stroke="#eceae5" stroke-dasharray="3 3"/>
+                <line x1="8" y1="20" x2="232" y2="20" stroke="#e7e5e0" stroke-dasharray="3 3"/>
+                <line x1="8" y1="48" x2="232" y2="48" stroke="#e7e5e0" stroke-dasharray="3 3"/>
                 <path d="M 12 62 C 52 60, 74 44, 118 36 C 158 29, 188 18, 228 14 L 228 76 L 12 76 Z" fill="url(#a11y-fill)"/>
                 <path d="M 12 62 C 52 60, 74 44, 118 36 C 158 29, 188 18, 228 14" stroke="#1a9e54" stroke-width="2.4" stroke-linecap="round"/>
                 <circle cx="12" cy="62" r="3.5" fill="#ffffff" stroke="#6b6f76" stroke-width="2"/>
@@ -237,7 +234,7 @@
             </div>
           </article>
 
-          <!-- Card 4: Pick your own loop -->
+          <!-- Bottom Card 3: Pick your own loop -->
           <article class="loop-card loop-card-custom">
             <div class="loop-card-top">
               <span class="eyebrow-pill">CUSTOM METRIC</span>
@@ -245,7 +242,7 @@
               <p class="loop-card-desc">Watches for opportunities in the background, opens PRs, tracks production signals.</p>
             </div>
 
-            <div class="loop-chart-box">
+            <div class="loop-chart-area">
               <div class="loop-stat-row">
                 <span class="stat-label">94% CUSTOM GOAL ACHIEVED</span>
                 <span class="delta-pill delta-positive">+38%</span>
@@ -258,8 +255,8 @@
                     <stop offset="100%" stop-color="#1fb8a6"/>
                   </linearGradient>
                 </defs>
-                <line x1="8" y1="22" x2="232" y2="22" stroke="#eceae5" stroke-dasharray="3 3"/>
-                <line x1="8" y1="52" x2="232" y2="52" stroke="#eceae5" stroke-dasharray="3 3"/>
+                <line x1="8" y1="22" x2="232" y2="22" stroke="#e7e5e0" stroke-dasharray="3 3"/>
+                <line x1="8" y1="52" x2="232" y2="52" stroke="#e7e5e0" stroke-dasharray="3 3"/>
                 <!-- Loop on vertical marker -->
                 <line x1="94" y1="28" x2="94" y2="76" stroke="#4f46e5" stroke-opacity="0.35" stroke-dasharray="2 2"/>
                 <rect x="64" y="4" width="60" height="20" rx="10" fill="#ece9fb"/>
@@ -282,7 +279,7 @@
       </div>
     </section>
 
-    <!-- 4. Make your own Loop -->
+    <!-- 4. Make your own Loop (Horizontal Scroll-Snap Carousel) -->
     <section class="section" aria-labelledby="make-loop-heading">
       <div class="container">
         <div class="section-header">
@@ -290,191 +287,473 @@
           <p class="section-sub">Loopwell turns scattered signals into one clear priority, gathering the evidence and doing the work for you.</p>
         </div>
 
-        <div class="example-tabs" role="tablist" aria-label="Loop examples" id="example-tablist">
-          <!-- Buttons hydrated and bound by script.js, also pre-rendered in HTML for instant first paint -->
-          <button type="button" class="example-tab" role="tab" id="tab-support" aria-controls="example-panel" aria-selected="true" data-example-id="support">Cut support tickets</button>
-          <button type="button" class="example-tab" role="tab" id="tab-payments" aria-controls="example-panel" aria-selected="false" tabindex="-1" data-example-id="payments">Reduce failed payments</button>
-          <button type="button" class="example-tab" role="tab" id="tab-onboarding" aria-controls="example-panel" aria-selected="false" tabindex="-1" data-example-id="onboarding">Fix onboarding drop-off</button>
-          <button type="button" class="example-tab" role="tab" id="tab-errors" aria-controls="example-panel" aria-selected="false" tabindex="-1" data-example-id="errors">Squash top errors</button>
-          <button type="button" class="example-tab" role="tab" id="tab-deals" aria-controls="example-panel" aria-selected="false" tabindex="-1" data-example-id="deals">Close deal blockers</button>
-          <button type="button" class="example-tab" role="tab" id="tab-speed" aria-controls="example-panel" aria-selected="false" tabindex="-1" data-example-id="speed">Speed up slow pages</button>
-          <button type="button" class="example-tab" role="tab" id="tab-community" aria-controls="example-panel" aria-selected="false" tabindex="-1" data-example-id="community">Ship community asks</button>
-        </div>
+        <div class="example-carousel" id="example-carousel" role="region" aria-roledescription="carousel" aria-label="Loop examples">
+          <div class="carousel-toolbar">
+            <p class="carousel-counter" id="carousel-counter" aria-hidden="true">01 / 07</p>
+            <div class="carousel-controls">
+              <button type="button" class="carousel-btn" id="carousel-prev" data-direction="previous" aria-label="Previous example">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M11.25 4.5L6.75 9L11.25 13.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="button" class="carousel-btn" id="carousel-next" data-direction="next" aria-label="Next example">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M6.75 4.5L11.25 9L6.75 13.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
 
-        <div class="example-panel card" id="example-panel" role="tabpanel" aria-labelledby="tab-support" tabindex="0">
-          <!-- Populated dynamically by script.js; default content rendered immediately on load -->
+          <div class="carousel-track" id="example-carousel-track" tabindex="0" role="group" aria-label="Loop example slides">
+            <!-- Slide 1: Cut support tickets -->
+            <article class="example-card card" role="group" aria-roledescription="slide" aria-label="1 of 7" data-example-id="support" data-marker-name="Go to example 1: Cut support tickets">
+              <div class="example-panel-head">
+                <div class="example-head-copy">
+                  <span class="eyebrow-pill">SUGGESTION</span>
+                  <h3 class="example-title">Cut support tickets</h3>
+                  <p class="example-desc">Clusters recurring refund and billing questions into one UI fix that eliminates confusion before users reach support.</p>
+                </div>
+                <div class="example-metric-box">
+                  <span class="example-metric-label">TICKETS / ACTIVE USERS 0.12</span>
+                  <span class="example-metric-delta">-22% PER WEEK</span>
+                </div>
+              </div>
+              <div class="example-body-grid">
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">EVIDENCE GATHERED</span>
+                    <span class="source-chip">DeskStream Queue</span>
+                  </div>
+                  <ul class="evidence-list">
+                    <li class="evidence-item"><span>Invoice download link hidden behind collapsed plan drawer</span><span class="evidence-count">64 tickets</span></li>
+                    <li class="evidence-item"><span>Duplicate seat-proration confusion on mid-cycle upgrades</span><span class="evidence-count">41 tickets</span></li>
+                    <li class="evidence-item"><span>Help article bounce rate on /billing/invoices</span><span class="evidence-count">68% exit</span></li>
+                  </ul>
+                </div>
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">PROPOSED FIX &amp; OUTCOME</span>
+                    <span class="eyebrow-pill">SUGGESTION</span>
+                  </div>
+                  <p class="fix-copy">Surface a one-click PDF invoice action directly in the billing header and display an inline proration preview before plan confirmation.</p>
+                  <div class="pr-status-stack">
+                    <div class="status-line"><span class="status-bullet bullet-indigo" aria-hidden="true"></span><span>PR #418 opened — Ready for review (+84 −19)</span></div>
+                    <div class="status-line status-line-merged"><span class="status-bullet bullet-green" aria-hidden="true"></span><span>Merged PR #418 — Support tickets down −22% this week</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 2: Reduce failed payments -->
+            <article class="example-card card" role="group" aria-roledescription="slide" aria-label="2 of 7" data-example-id="payments" data-marker-name="Go to example 2: Reduce failed payments">
+              <div class="example-panel-head">
+                <div class="example-head-copy">
+                  <span class="eyebrow-pill">SUGGESTION</span>
+                  <h3 class="example-title">Reduce failed payments</h3>
+                  <p class="example-desc">Detects silent checkout declines by card issuer and ships targeted retry guidance with fallback payment methods.</p>
+                </div>
+                <div class="example-metric-box">
+                  <span class="example-metric-label">FAILED CHARGE RATE 1.4%</span>
+                  <span class="example-metric-delta">-17% PER WEEK</span>
+                </div>
+              </div>
+              <div class="example-body-grid">
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">EVIDENCE GATHERED</span>
+                    <span class="source-chip">LedgerPulse Gateway</span>
+                  </div>
+                  <ul class="evidence-list">
+                    <li class="evidence-item"><span>3DS challenge modal timing out on mobile Safari sessions</span><span class="evidence-count">118 declines</span></li>
+                    <li class="evidence-item"><span>Expired card retry banner missing deep link to billing update</span><span class="evidence-count">74 retries</span></li>
+                    <li class="evidence-item"><span>Postal code mismatch validation firing on UK alphanumerics</span><span class="evidence-count">39 blocks</span></li>
+                  </ul>
+                </div>
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">PROPOSED FIX &amp; OUTCOME</span>
+                    <span class="eyebrow-pill">SUGGESTION</span>
+                  </div>
+                  <p class="fix-copy">Relax postal validation to ISO country patterns, extend 3DS session handoff, and add an instant wallet fallback when a card declines.</p>
+                  <div class="pr-status-stack">
+                    <div class="status-line"><span class="status-bullet bullet-indigo" aria-hidden="true"></span><span>PR #431 opened — Ready for review (+112 −34)</span></div>
+                    <div class="status-line status-line-merged"><span class="status-bullet bullet-green" aria-hidden="true"></span><span>Merged PR #431 — Payment recovery up +17% this week</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 3: Fix onboarding drop-off -->
+            <article class="example-card card" role="group" aria-roledescription="slide" aria-label="3 of 7" data-example-id="onboarding" data-marker-name="Go to example 3: Fix onboarding drop-off">
+              <div class="example-panel-head">
+                <div class="example-head-copy">
+                  <span class="eyebrow-pill">SUGGESTION</span>
+                  <h3 class="example-title">Fix onboarding drop-off</h3>
+                  <p class="example-desc">Finds where new workspaces stall during first-run setup and streamlines activation to first live result.</p>
+                </div>
+                <div class="example-metric-box">
+                  <span class="example-metric-label">STEP-2 COMPLETION 78%</span>
+                  <span class="example-metric-delta">+24% PER WEEK</span>
+                </div>
+              </div>
+              <div class="example-body-grid">
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">EVIDENCE GATHERED</span>
+                    <span class="source-chip">FunnelGrid Analytics</span>
+                  </div>
+                  <ul class="evidence-list">
+                    <li class="evidence-item"><span>Step 2 repository picker requires manual webhook copy-paste</span><span class="evidence-count">46% drop</span></li>
+                    <li class="evidence-item"><span>Empty dashboard state shows blank table instead of starter loop</span><span class="evidence-count">31% exit</span></li>
+                    <li class="evidence-item"><span>Invite teammates modal blocks solo evaluators</span><span class="evidence-count">23% stall</span></li>
+                  </ul>
+                </div>
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">PROPOSED FIX &amp; OUTCOME</span>
+                    <span class="eyebrow-pill">SUGGESTION</span>
+                  </div>
+                  <p class="fix-copy">Replace manual webhook setup with one-click OAuth callback registration and pre-load a sandbox metric loop for immediate preview.</p>
+                  <div class="pr-status-stack">
+                    <div class="status-line"><span class="status-bullet bullet-indigo" aria-hidden="true"></span><span>PR #439 opened — Ready for review (+148 −52)</span></div>
+                    <div class="status-line status-line-merged"><span class="status-bullet bullet-green" aria-hidden="true"></span><span>Merged PR #439 — Day-1 activation up +24% this week</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 4: Squash top errors -->
+            <article class="example-card card" role="group" aria-roledescription="slide" aria-label="4 of 7" data-example-id="errors" data-marker-name="Go to example 4: Squash top errors">
+              <div class="example-panel-head">
+                <div class="example-head-copy">
+                  <span class="eyebrow-pill">SUGGESTION</span>
+                  <h3 class="example-title">Squash top errors</h3>
+                  <p class="example-desc">Ranks production exceptions by affected active users, writes a regression test, and patches the root cause.</p>
+                </div>
+                <div class="example-metric-box">
+                  <span class="example-metric-label">CRASH-FREE SESSIONS 99.94%</span>
+                  <span class="example-metric-delta">-68% ERRORS</span>
+                </div>
+              </div>
+              <div class="example-body-grid">
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">EVIDENCE GATHERED</span>
+                    <span class="source-chip">TraceVault Telemetry</span>
+                  </div>
+                  <ul class="evidence-list">
+                    <li class="evidence-item"><span>TypeError reading null workspace.plan in stale tab hydration</span><span class="evidence-count">1,420 events</span></li>
+                    <li class="evidence-item"><span>AbortError unhandled rejection during rapid filter switches</span><span class="evidence-count">690 events</span></li>
+                    <li class="evidence-item"><span>Rate-limit 429 retry loop without jitter on export endpoint</span><span class="evidence-count">310 events</span></li>
+                  </ul>
+                </div>
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">PROPOSED FIX &amp; OUTCOME</span>
+                    <span class="eyebrow-pill">SUGGESTION</span>
+                  </div>
+                  <p class="fix-copy">Guard hydration state against expired session payloads, cancel superseded fetch controllers cleanly, and add exponential retry backoff.</p>
+                  <div class="pr-status-stack">
+                    <div class="status-line"><span class="status-bullet bullet-indigo" aria-hidden="true"></span><span>PR #444 opened — Ready for review (+63 −21)</span></div>
+                    <div class="status-line status-line-merged"><span class="status-bullet bullet-green" aria-hidden="true"></span><span>Merged PR #444 — Crash-free sessions at 99.94% this week</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 5: Close deal blockers -->
+            <article class="example-card card" role="group" aria-roledescription="slide" aria-label="5 of 7" data-example-id="deals" data-marker-name="Go to example 5: Close deal blockers">
+              <div class="example-panel-head">
+                <div class="example-head-copy">
+                  <span class="eyebrow-pill">SUGGESTION</span>
+                  <h3 class="example-title">Close deal blockers</h3>
+                  <p class="example-desc">Synthesizes enterprise evaluation notes and ships missing security or compliance controls blocking signature.</p>
+                </div>
+                <div class="example-metric-box">
+                  <span class="example-metric-label">BLOCKED PIPELINE $180K</span>
+                  <span class="example-metric-delta">-62% BLOCKERS</span>
+                </div>
+              </div>
+              <div class="example-body-grid">
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">EVIDENCE GATHERED</span>
+                    <span class="source-chip">PipelineNotes CRM</span>
+                  </div>
+                  <ul class="evidence-list">
+                    <li class="evidence-item"><span>Audit log CSV export requested by 5 active security reviews</span><span class="evidence-count">5 deals</span></li>
+                    <li class="evidence-item"><span>Custom session timeout selector missing in org settings</span><span class="evidence-count">3 deals</span></li>
+                    <li class="evidence-item"><span>SAML metadata XML preview unavailable before enforcement</span><span class="evidence-count">3 deals</span></li>
+                  </ul>
+                </div>
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">PROPOSED FIX &amp; OUTCOME</span>
+                    <span class="eyebrow-pill">SUGGESTION</span>
+                  </div>
+                  <p class="fix-copy">Add streaming audit-log CSV export scoped by date range and expose configurable idle session timeouts in organization security settings.</p>
+                  <div class="pr-status-stack">
+                    <div class="status-line"><span class="status-bullet bullet-indigo" aria-hidden="true"></span><span>PR #452 opened — Ready for review (+176 −14)</span></div>
+                    <div class="status-line status-line-merged"><span class="status-bullet bullet-green" aria-hidden="true"></span><span>Merged PR #452 — 4 enterprise pilots unblocked this week</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 6: Speed up slow pages -->
+            <article class="example-card card" role="group" aria-roledescription="slide" aria-label="6 of 7" data-example-id="speed" data-marker-name="Go to example 6: Speed up slow pages">
+              <div class="example-panel-head">
+                <div class="example-head-copy">
+                  <span class="eyebrow-pill">SUGGESTION</span>
+                  <h3 class="example-title">Speed up slow pages</h3>
+                  <p class="example-desc">Profiles Core Web Vitals on high-traffic routes and eliminates render-blocking queries and oversized bundles.</p>
+                </div>
+                <div class="example-metric-box">
+                  <span class="example-metric-label">MEDIAN LCP 1.2s</span>
+                  <span class="example-metric-delta">-69% LOAD TIME</span>
+                </div>
+              </div>
+              <div class="example-body-grid">
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">EVIDENCE GATHERED</span>
+                    <span class="source-chip">VitalsBeacon RUM</span>
+                  </div>
+                  <ul class="evidence-list">
+                    <li class="evidence-item"><span>/pricing loads 420KB chart library above the fold synchronously</span><span class="evidence-count">3.9s LCP</span></li>
+                    <li class="evidence-item"><span>Sequential currency and catalog API calls block SSR stream</span><span class="evidence-count">1.6s TTFB</span></li>
+                    <li class="evidence-item"><span>Unindexed workspace lookup triggers full scan on /dashboard</span><span class="evidence-count">890ms p95</span></li>
+                  </ul>
+                </div>
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">PROPOSED FIX &amp; OUTCOME</span>
+                    <span class="eyebrow-pill">SUGGESTION</span>
+                  </div>
+                  <p class="fix-copy">Lazy-load below-the-fold charts, parallelize SSR data loaders, and add a composite index on workspace activity timestamps.</p>
+                  <div class="pr-status-stack">
+                    <div class="status-line"><span class="status-bullet bullet-indigo" aria-hidden="true"></span><span>PR #459 opened — Ready for review (+91 −47)</span></div>
+                    <div class="status-line status-line-merged"><span class="status-bullet bullet-green" aria-hidden="true"></span><span>Merged PR #459 — Median LCP dropped 3.9s → 1.2s this week</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 7: Ship community asks -->
+            <article class="example-card card" role="group" aria-roledescription="slide" aria-label="7 of 7" data-example-id="community" data-marker-name="Go to example 7: Ship community asks">
+              <div class="example-panel-head">
+                <div class="example-head-copy">
+                  <span class="eyebrow-pill">SUGGESTION</span>
+                  <h3 class="example-title">Ship community asks</h3>
+                  <p class="example-desc">Groups upvoted forum requests and Discord threads into scoped quality-of-life improvements users notice immediately.</p>
+                </div>
+                <div class="example-metric-box">
+                  <span class="example-metric-label">COMMUNITY CSAT 92</span>
+                  <span class="example-metric-delta">+19 PTS</span>
+                </div>
+              </div>
+              <div class="example-body-grid">
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">EVIDENCE GATHERED</span>
+                    <span class="source-chip">ForumPulse Threads</span>
+                  </div>
+                  <ul class="evidence-list">
+                    <li class="evidence-item"><span>Keyboard shortcut palette for switching active loops quickly</span><span class="evidence-count">92 upvotes</span></li>
+                    <li class="evidence-item"><span>Shareable read-only snapshot links for weekly product reviews</span><span class="evidence-count">67 upvotes</span></li>
+                    <li class="evidence-item"><span>Compact density toggle for large metric tables</span><span class="evidence-count">48 upvotes</span></li>
+                  </ul>
+                </div>
+                <div class="example-subcard">
+                  <div class="subcard-meta">
+                    <span class="subcard-label">PROPOSED FIX &amp; OUTCOME</span>
+                    <span class="eyebrow-pill">SUGGESTION</span>
+                  </div>
+                  <p class="fix-copy">Implement a zero-dependency command palette triggered by '/' and add expiring read-only snapshot links for loop reports.</p>
+                  <div class="pr-status-stack">
+                    <div class="status-line"><span class="status-bullet bullet-indigo" aria-hidden="true"></span><span>PR #465 opened — Ready for review (+134 −12)</span></div>
+                    <div class="status-line status-line-merged"><span class="status-bullet bullet-green" aria-hidden="true"></span><span>Merged PR #465 — Community CSAT rose +19 pts this week</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <p class="visually-hidden" role="status" aria-live="polite" id="carousel-status"></p>
+
+          <nav class="carousel-markers" id="carousel-markers" aria-label="Choose an example"></nav>
         </div>
       </div>
     </section>
 
-    <!-- 5. Proactive by default -->
+    <!-- 5. Proactive by default (Single grey card: copy left, steps right) -->
     <section class="section" aria-labelledby="proactive-heading">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" id="proactive-heading">Proactive by default so you stop being the glue</h2>
-          <p class="section-sub">Other tools wait for you to ask and leave you stitching steps together. Loopwell watches, ships, and monitors.</p>
-        </div>
+        <div class="feature-band feature-band-copy-left">
+          <div class="feature-band-copy">
+            <span class="eyebrow-pill">PROACTIVE BY DEFAULT</span>
+            <h2 class="section-title feature-band-title" id="proactive-heading">Proactive by default so you stop being the glue</h2>
+            <p class="section-sub feature-band-sub">Other tools wait for you to ask and leave you stitching steps together. Loopwell watches, ships, and monitors.</p>
+          </div>
 
-        <div class="proactive-grid">
-          <article class="proactive-card card">
-            <div class="proactive-step-head">
-              <span class="step-badge">01</span>
-              <span class="eyebrow-inline">PROACTIVE INSPECTION</span>
-            </div>
-            <h3 class="proactive-title">Flags /checkout at 4.2s unprompted</h3>
-            <p class="proactive-copy">Continuously correlates route timings, error traces, and funnel shifts before anyone opens a ticket.</p>
-            <div class="mini-signal-box">
-              <div class="mini-signal-row">
-                <span class="signal-dot signal-warn" aria-hidden="true"></span>
-                <code class="mono-inline">/checkout</code>
-                <span class="mini-metric-warn">4.2s p95</span>
+          <ol class="proactive-steps-list" aria-label="Proactive loop steps">
+            <li class="proactive-step-item">
+              <div class="proactive-step-head">
+                <span class="step-badge">01</span>
+                <span class="eyebrow-inline">PROACTIVE INSPECTION</span>
               </div>
-              <p class="mini-caption">Detected +1.9s regression after release v4.18.2</p>
-            </div>
-          </article>
-
-          <article class="proactive-card card">
-            <div class="proactive-step-head">
-              <span class="step-badge">02</span>
-              <span class="eyebrow-inline">IMPLEMENT SOLUTION</span>
-            </div>
-            <h3 class="proactive-title">Adds logs, prototypes &amp; opens the PR</h3>
-            <p class="proactive-copy">Instruments the bottleneck, verifies a minimal fix in a clean branch, and prepares a review-ready diff.</p>
-            <div class="mini-signal-box mini-code-preview">
-              <div class="diff-line diff-del">− await fetchTaxRate(cart.region);</div>
-              <div class="diff-line diff-add">+ const [tax, promo] = await Promise.all([…]);</div>
-            </div>
-          </article>
-
-          <article class="proactive-card card">
-            <div class="proactive-step-head">
-              <span class="step-badge">03</span>
-              <span class="eyebrow-inline">MONITOR PROGRESS</span>
-            </div>
-            <h3 class="proactive-title">Watches p95 across every PR → 1.1s</h3>
-            <p class="proactive-copy">Tracks live production telemetry after merge to confirm the needle moved and logs what worked.</p>
-            <div class="mini-signal-box">
-              <div class="mini-signal-row">
-                <span class="signal-dot signal-ok" aria-hidden="true"></span>
-                <span class="mono-inline">p95 latency</span>
-                <span class="mini-metric-ok">4.2s → 1.1s</span>
+              <h3 class="proactive-title">Flags /checkout at 4.2s unprompted</h3>
+              <p class="proactive-copy">Continuously correlates route timings, error traces, and funnel shifts before anyone opens a ticket.</p>
+              <div class="mini-signal-box">
+                <div class="mini-signal-row">
+                  <span class="signal-dot signal-warn" aria-hidden="true"></span>
+                  <code class="mono-inline">/checkout</code>
+                  <span class="mini-metric-warn">4.2s p95</span>
+                </div>
+                <p class="mini-caption">Detected +1.9s regression after release v4.18.2</p>
               </div>
-              <svg class="mini-spark" viewBox="0 0 220 34" fill="none" role="img" aria-label="Sparkline showing latency falling from 4.2s to 1.1s">
-                <path d="M 4 8 L 48 10 L 82 9 L 116 20 L 160 24 L 216 27" stroke="#1a9e54" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="216" cy="27" r="3.5" fill="#1a9e54"/>
-              </svg>
-            </div>
-          </article>
+            </li>
+
+            <li class="proactive-step-item">
+              <div class="proactive-step-head">
+                <span class="step-badge">02</span>
+                <span class="eyebrow-inline">IMPLEMENT SOLUTION</span>
+              </div>
+              <h3 class="proactive-title">Adds logs, prototypes &amp; opens the PR</h3>
+              <p class="proactive-copy">Instruments the bottleneck, verifies a minimal fix in a clean branch, and prepares a review-ready diff.</p>
+              <div class="mini-signal-box mini-code-preview">
+                <div class="diff-line diff-del">− await fetchTaxRate(cart.region);</div>
+                <div class="diff-line diff-add">+ const [tax, promo] = await Promise.all([…]);</div>
+              </div>
+            </li>
+
+            <li class="proactive-step-item">
+              <div class="proactive-step-head">
+                <span class="step-badge">03</span>
+                <span class="eyebrow-inline">MONITOR PROGRESS</span>
+              </div>
+              <h3 class="proactive-title">Watches p95 across every PR → 1.1s</h3>
+              <p class="proactive-copy">Tracks live production telemetry after merge to confirm the needle moved and logs what worked.</p>
+              <div class="mini-signal-box">
+                <div class="mini-signal-row">
+                  <span class="signal-dot signal-ok" aria-hidden="true"></span>
+                  <span class="mono-inline">p95 latency</span>
+                  <span class="mini-metric-ok">4.2s → 1.1s</span>
+                </div>
+                <svg class="mini-spark" viewBox="0 0 220 34" fill="none" role="img" aria-label="Sparkline showing latency falling from 4.2s to 1.1s">
+                  <path d="M 4 8 L 48 10 L 82 9 L 116 20 L 160 24 L 216 27" stroke="#1a9e54" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="216" cy="27" r="3.5" fill="#1a9e54"/>
+                </svg>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- 6. Get pull requests delivered to your door -->
+    <!-- 6. Get pull requests delivered to your door (Single grey card: PR mock left, copy right) -->
     <section class="section" aria-labelledby="pr-heading">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" id="pr-heading">Get pull requests delivered to your door</h2>
-          <p class="section-sub">Loopwell plugs into GitHub to surface your pull requests, leaves you in full control of the merge, and makes review easy.</p>
-        </div>
-
-        <article class="pr-card card" aria-label="Pull request review demo">
-          <div class="pr-header">
-            <div class="pr-meta-left">
-              <div class="pr-repo-line">
-                <span class="pr-state-pill">Open</span>
-                <span class="pr-repo-name">northstar-retail/storefront-web</span>
-                <span class="pr-number">#427</span>
+        <div class="feature-band feature-band-copy-right">
+          <article class="pr-mock-panel" aria-label="Pull request review demo">
+            <div class="pr-header">
+              <div class="pr-meta-left">
+                <div class="pr-repo-line">
+                  <span class="pr-state-pill">Open</span>
+                  <span class="pr-repo-name">northstar-retail/storefront-web</span>
+                  <span class="pr-number">#427</span>
+                </div>
+                <h3 class="pr-title">Batch checkout tax lookup &amp; defer third-party telemetry script</h3>
+                <p class="pr-branch-line">
+                  <span>loopwell-bot</span> wants to merge 2 commits into <code class="branch-chip">main</code> from <code class="branch-chip">loopwell/checkout-p95-batch</code>
+                </p>
               </div>
-              <h3 class="pr-title">Batch checkout tax lookup &amp; defer third-party telemetry script</h3>
-              <p class="pr-branch-line">
-                <span>loopwell-bot</span> wants to merge 2 commits into <code class="branch-chip">main</code> from <code class="branch-chip">loopwell/checkout-p95-batch</code>
-              </p>
+
+              <div class="pr-stats-group" aria-label="Diff summary">
+                <span class="diff-stat-add">+96</span>
+                <span class="diff-stat-del">−28</span>
+                <span class="diff-files-count">3 files</span>
+                <span class="checks-pill">All 6 checks passed</span>
+              </div>
             </div>
 
-            <div class="pr-stats-group" aria-label="Diff summary">
-              <span class="diff-stat-add">+96</span>
-              <span class="diff-stat-del">−28</span>
-              <span class="diff-files-count">3 files</span>
-              <span class="checks-pill">All 6 checks passed</span>
+            <div class="pr-diff-box" aria-label="Sample code diff">
+              <div class="pr-diff-file">src/checkout/loadSummary.ts</div>
+              <div class="pr-diff-lines">
+                <div class="pr-diff-row pr-diff-ctx"><span class="ln">41</span><code>export async function loadCheckoutSummary(cartId: string) {</code></div>
+                <div class="pr-diff-row pr-diff-rem"><span class="ln">42</span><code>- const shipping = await quoteShipping(cartId);</code></div>
+                <div class="pr-diff-row pr-diff-rem"><span class="ln">43</span><code>- const tax = await computeRegionalTax(cartId);</code></div>
+                <div class="pr-diff-row pr-diff-add"><span class="ln">42</span><code>+ const [shipping, tax] = await Promise.all([</code></div>
+                <div class="pr-diff-row pr-diff-add"><span class="ln">43</span><code>+   quoteShipping(cartId),</code></div>
+                <div class="pr-diff-row pr-diff-add"><span class="ln">44</span><code>+   computeRegionalTax(cartId),</code></div>
+                <div class="pr-diff-row pr-diff-add"><span class="ln">45</span><code>+ ]);</code></div>
+              </div>
             </div>
-          </div>
 
-          <div class="pr-diff-box" aria-label="Sample code diff">
-            <div class="pr-diff-file">src/checkout/loadSummary.ts</div>
-            <div class="pr-diff-lines">
-              <div class="pr-diff-row pr-diff-ctx"><span class="ln">41</span><code>export async function loadCheckoutSummary(cartId: string) {</code></div>
-              <div class="pr-diff-row pr-diff-rem"><span class="ln">42</span><code>- const shipping = await quoteShipping(cartId);</code></div>
-              <div class="pr-diff-row pr-diff-rem"><span class="ln">43</span><code>- const tax = await computeRegionalTax(cartId);</code></div>
-              <div class="pr-diff-row pr-diff-add"><span class="ln">42</span><code>+ const [shipping, tax] = await Promise.all([</code></div>
-              <div class="pr-diff-row pr-diff-add"><span class="ln">43</span><code>+   quoteShipping(cartId),</code></div>
-              <div class="pr-diff-row pr-diff-add"><span class="ln">44</span><code>+   computeRegionalTax(cartId),</code></div>
-              <div class="pr-diff-row pr-diff-add"><span class="ln">45</span><code>+ ]);</code></div>
+            <div class="pr-footer">
+              <div class="pr-review-status" id="pr-review-status" aria-live="polite">
+                <span class="pr-status-dot" aria-hidden="true"></span>
+                <span id="pr-review-status-text">Awaiting your review · Predicted impact: /checkout p95 −2.8s</span>
+              </div>
+              <div class="pr-actions">
+                <button type="button" class="btn-secondary pr-action-btn" data-pr-action="changes">Request changes</button>
+                <button type="button" class="btn-primary pr-action-btn" data-pr-action="approve">Approve</button>
+              </div>
             </div>
-          </div>
+          </article>
 
-          <div class="pr-footer">
-            <div class="pr-review-status" id="pr-review-status" aria-live="polite">
-              <span class="pr-status-dot" aria-hidden="true"></span>
-              <span id="pr-review-status-text">Awaiting your review · Predicted impact: /checkout p95 −2.8s</span>
-            </div>
-            <div class="pr-actions">
-              <button type="button" class="btn-secondary pr-action-btn" data-pr-action="changes">Request changes</button>
-              <button type="button" class="btn-primary pr-action-btn" data-pr-action="approve">Approve</button>
-            </div>
+          <div class="feature-band-copy">
+            <span class="eyebrow-pill">PULL REQUEST DELIVERY</span>
+            <h2 class="section-title feature-band-title" id="pr-heading">Get pull requests delivered to your door</h2>
+            <p class="section-sub feature-band-sub">Loopwell plugs into GitHub to surface your pull requests, leaves you in full control of the merge, and makes review easy.</p>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- 7. Learns from every loop -->
+    <!-- 7. Learns from every loop (Single grey card: copy left, entries right, no vertical timeline rail) -->
     <section class="section" aria-labelledby="learns-heading">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" id="learns-heading">Learns from every loop</h2>
-          <p class="section-sub">Most agents stop after one PR. Loopwell checks whether the outcome moved, reflects on what worked and what didn't.</p>
-        </div>
+        <div class="feature-band feature-band-copy-left">
+          <div class="feature-band-copy">
+            <span class="eyebrow-pill">CONTINUOUS REFLECTION</span>
+            <h2 class="section-title feature-band-title" id="learns-heading">Learns from every loop</h2>
+            <p class="section-sub feature-band-sub">Most agents stop after one PR. Loopwell checks whether the outcome moved, reflects on what worked and what didn't.</p>
+          </div>
 
-        <ol class="timeline" aria-label="Loopwell iterative learning timeline">
-          <li class="timeline-item card">
-            <div class="timeline-marker marker-indigo" aria-hidden="true">1</div>
-            <div class="timeline-content">
-              <div class="timeline-head">
+          <ol class="learns-list" aria-label="Loopwell iterative learning log">
+            <li class="learns-entry">
+              <div class="learns-head">
                 <span class="eyebrow-pill">RUN 1 · MERGED</span>
-                <span class="timeline-delta">3.4s → 1.9s</span>
+                <span class="learns-delta">3.4s → 1.9s</span>
               </div>
-              <h3 class="timeline-title">Parallelized API calls · /search p95 3.4s → 1.9s</h3>
-              <p class="timeline-desc">Shipped concurrent facet and inventory queries, cutting server wait time nearly in half on the first merge.</p>
-            </div>
-          </li>
+              <h3 class="learns-title">Parallelized API calls · /search p95 3.4s → 1.9s</h3>
+              <p class="learns-desc">Shipped concurrent facet and inventory queries, cutting server wait time nearly in half on the first merge.</p>
+            </li>
 
-          <li class="timeline-item card">
-            <div class="timeline-marker marker-warn" aria-hidden="true">2</div>
-            <div class="timeline-content">
-              <div class="timeline-head">
+            <li class="learns-entry">
+              <div class="learns-head">
                 <span class="eyebrow-pill eyebrow-warn">REFLECT</span>
-                <span class="timeline-delta timeline-delta-warn">Target &lt;1s</span>
+                <span class="learns-delta learns-delta-warn">Target &lt;1s</span>
               </div>
-              <h3 class="timeline-title">Goal &lt;1s unmet · API fix moved p95, image tweak didn't</h3>
-              <p class="timeline-desc">Compared post-deploy traces against the target threshold and down-weighted thumbnail re-encoding for future runs.</p>
-            </div>
-          </li>
+              <h3 class="learns-title">Goal &lt;1s unmet · API fix moved p95, image tweak didn't</h3>
+              <p class="learns-desc">Compared post-deploy traces against the target threshold and down-weighted thumbnail re-encoding for future runs.</p>
+            </li>
 
-          <li class="timeline-item card">
-            <div class="timeline-marker marker-positive" aria-hidden="true">✓</div>
-            <div class="timeline-content">
-              <div class="timeline-head">
+            <li class="learns-entry">
+              <div class="learns-head">
                 <span class="eyebrow-pill eyebrow-positive">RUN 2 · NEXT PICK</span>
                 <span class="delta-pill delta-positive">0.8s ✓</span>
               </div>
-              <h3 class="timeline-title">Re-ranked suggestions → shipped edge cache · 0.8s ✓</h3>
-              <p class="timeline-desc">Prioritized stale-while-revalidate edge caching for hot queries, hitting the sub-second goal and closing the loop.</p>
-            </div>
-          </li>
-        </ol>
+              <h3 class="learns-title">Re-ranked suggestions → shipped edge cache · 0.8s ✓</h3>
+              <p class="learns-desc">Prioritized stale-while-revalidate edge caching for hot queries, hitting the sub-second goal and closing the loop.</p>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <!-- 8. Built to fit your workflow -->
+    <!-- 8. Built to fit your workflow (Mock panel on TOP, heading BELOW) -->
     <section class="section" aria-labelledby="workflow-heading">
       <div class="container">
         <div class="section-header">
@@ -485,11 +764,6 @@
         <div class="workflow-surfaces">
           <!-- WebUI -->
           <article class="surface-card card">
-            <div class="surface-card-head">
-              <span class="eyebrow-pill">WEBUI</span>
-              <h3 class="surface-title">Home base for every active Loop</h3>
-              <p class="surface-desc">Inspect live metric curves, active hypotheses, and open PRs in one workspace.</p>
-            </div>
             <div class="mock-webui">
               <div class="mock-bar">
                 <span class="mock-bar-title">Active Loops · Production</span>
@@ -526,15 +800,16 @@
                 </li>
               </ul>
             </div>
+
+            <div class="surface-card-head">
+              <span class="eyebrow-pill">WEBUI</span>
+              <h3 class="surface-title">Home base for every active Loop</h3>
+              <p class="surface-desc">Inspect live metric curves, active hypotheses, and open PRs in one workspace.</p>
+            </div>
           </article>
 
           <!-- Slack -->
           <article class="surface-card card">
-            <div class="surface-card-head">
-              <span class="eyebrow-pill">SLACK</span>
-              <h3 class="surface-title">Prioritized digests in your channel</h3>
-              <p class="surface-desc">Get concise morning summaries of moved metrics and ready PRs without inbox noise.</p>
-            </div>
             <div class="mock-slack">
               <div class="slack-channel-bar">
                 <span class="slack-channel-name">#loop-digest</span>
@@ -559,15 +834,16 @@
                 </div>
               </div>
             </div>
+
+            <div class="surface-card-head">
+              <span class="eyebrow-pill">SLACK</span>
+              <h3 class="surface-title">Prioritized digests in your channel</h3>
+              <p class="surface-desc">Get concise morning summaries of moved metrics and ready PRs without inbox noise.</p>
+            </div>
           </article>
 
           <!-- CLI -->
           <article class="surface-card card">
-            <div class="surface-card-head">
-              <span class="eyebrow-pill">CLI</span>
-              <h3 class="surface-title">Run loops straight from your terminal</h3>
-              <p class="surface-desc">Pull top priorities, inspect live telemetry, and review branches locally in four steps.</p>
-            </div>
             <div class="mock-cli" aria-label="Loopwell CLI commands">
               <div class="cli-chrome" aria-hidden="true">
                 <span class="cli-dot"></span>
@@ -578,8 +854,8 @@
               <ol class="cli-list">
                 <li class="cli-row">
                   <span class="cli-step">1</span>
-                  <code class="cli-cmd">npx @loopwell/cli init</code>
-                  <button type="button" class="cli-copy-btn" data-copy-cmd="npx @loopwell/cli init" aria-label="Copy npx @loopwell/cli init">Copy</button>
+                  <code class="cli-cmd">loop init --workspace</code>
+                  <button type="button" class="cli-copy-btn" data-copy-cmd="loop init --workspace" aria-label="Copy loop init --workspace">Copy</button>
                 </li>
                 <li class="cli-row">
                   <span class="cli-step">2</span>
@@ -598,12 +874,18 @@
                 </li>
               </ol>
             </div>
+
+            <div class="surface-card-head">
+              <span class="eyebrow-pill">CLI</span>
+              <h3 class="surface-title">Run loops straight from your terminal</h3>
+              <p class="surface-desc">Pull top priorities, inspect live telemetry, and review branches locally in four steps.</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 9. One set of eyes across your whole stack -->
+    <!-- 9. One set of eyes across your whole stack (3 separate grey cards + ~20 text wordmarks strip) -->
     <section class="section" aria-labelledby="stack-heading">
       <div class="container">
         <div class="section-header">
@@ -611,49 +893,70 @@
           <p class="section-sub">Start on day one with just GitHub and your live URL. Connect analytics, error logs, and support channels.</p>
         </div>
 
-        <div class="stack-card card">
-          <div class="stack-groups">
-            <div class="stack-group">
-              <h3 class="stack-group-label">CODE &amp; CODING AGENTS</h3>
-              <ul class="wordmark-chips">
-                <li class="wordmark-chip">GITHUB</li>
-                <li class="wordmark-chip">CLAUDE CODE</li>
-                <li class="wordmark-chip">CURSOR</li>
-                <li class="wordmark-chip">ANTIGRAVITY</li>
-                <li class="wordmark-chip">MCP SERVER</li>
-              </ul>
-            </div>
+        <div class="stack-groups-grid">
+          <article class="stack-group-card">
+            <h3 class="stack-group-label">CODE &amp; CODING AGENTS</h3>
+            <ul class="wordmark-chips">
+              <li class="wordmark-chip">GITHUB</li>
+              <li class="wordmark-chip">CLAUDE CODE</li>
+              <li class="wordmark-chip">CURSOR</li>
+              <li class="wordmark-chip">ANTIGRAVITY</li>
+              <li class="wordmark-chip">MCP SERVER</li>
+            </ul>
+          </article>
 
-            <div class="stack-group">
-              <h3 class="stack-group-label">ANALYTICS &amp; WEB STANDARDS</h3>
-              <ul class="wordmark-chips">
-                <li class="wordmark-chip">SEARCH CONSOLE</li>
-                <li class="wordmark-chip">POSTHOG</li>
-                <li class="wordmark-chip">CORE VITALS</li>
-                <li class="wordmark-chip">LIGHTHOUSE</li>
-              </ul>
-            </div>
+          <article class="stack-group-card">
+            <h3 class="stack-group-label">ANALYTICS &amp; WEB STANDARDS</h3>
+            <ul class="wordmark-chips">
+              <li class="wordmark-chip">SEARCH CONSOLE</li>
+              <li class="wordmark-chip">POSTHOG</li>
+              <li class="wordmark-chip">CORE VITALS</li>
+              <li class="wordmark-chip">LIGHTHOUSE</li>
+            </ul>
+          </article>
 
-            <div class="stack-group">
-              <h3 class="stack-group-label">ERRORS, SUPPORT &amp; DOCS</h3>
-              <ul class="wordmark-chips">
-                <li class="wordmark-chip">SENTRY</li>
-                <li class="wordmark-chip">LINEAR</li>
-                <li class="wordmark-chip">INTERCOM</li>
-                <li class="wordmark-chip">GOOGLE DOCS</li>
-              </ul>
-            </div>
-          </div>
+          <article class="stack-group-card">
+            <h3 class="stack-group-label">ERRORS, SUPPORT &amp; DOCS</h3>
+            <ul class="wordmark-chips">
+              <li class="wordmark-chip">SENTRY</li>
+              <li class="wordmark-chip">LINEAR</li>
+              <li class="wordmark-chip">INTERCOM</li>
+              <li class="wordmark-chip">GOOGLE DOCS</li>
+            </ul>
+          </article>
+        </div>
 
-          <div class="stack-more-row">
-            <span class="more-integrations-pill">+200 INTEGRATIONS</span>
-          </div>
+        <ul class="wordmark-strip" aria-label="Additional ecosystem integrations">
+          <li class="wordmark-strip-item">DeskStream</li>
+          <li class="wordmark-strip-item">LedgerPulse</li>
+          <li class="wordmark-strip-item">FunnelGrid</li>
+          <li class="wordmark-strip-item">TraceVault</li>
+          <li class="wordmark-strip-item">PipelineNotes</li>
+          <li class="wordmark-strip-item">VitalsBeacon</li>
+          <li class="wordmark-strip-item">ForumPulse</li>
+          <li class="wordmark-strip-item">Patchwright</li>
+          <li class="wordmark-strip-item">MetricLoom</li>
+          <li class="wordmark-strip-item">QueryCraft</li>
+          <li class="wordmark-strip-item">DeployDock</li>
+          <li class="wordmark-strip-item">SignalHearth</li>
+          <li class="wordmark-strip-item">SprintKite</li>
+          <li class="wordmark-strip-item">RouteGauge</li>
+          <li class="wordmark-strip-item">IssueMint</li>
+          <li class="wordmark-strip-item">BranchPilot</li>
+          <li class="wordmark-strip-item">LogCanopy</li>
+          <li class="wordmark-strip-item">CohortBay</li>
+          <li class="wordmark-strip-item">ReleaseBell</li>
+          <li class="wordmark-strip-item">FlagHarbor</li>
+        </ul>
+
+        <div class="stack-more-row">
+          <span class="more-integrations-pill">+200 INTEGRATIONS</span>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 10. Footer on pale grey-to-mint gradient -->
+  <!-- 10. Footer on pale grey-to-mint gradient with huge Loopwell wordmark -->
   <footer class="site-footer" aria-label="Footer">
     <div class="container footer-inner">
       <div class="footer-brand-col">
@@ -690,6 +993,10 @@
           </ul>
         </div>
       </div>
+    </div>
+
+    <div class="footer-wordmark-wrap" aria-hidden="true">
+      <div class="footer-wordmark">Loopwell</div>
     </div>
   </footer>
 

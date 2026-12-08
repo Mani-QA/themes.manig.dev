@@ -1,149 +1,6 @@
 (() => {
   "use strict";
 
-  const EXAMPLES = [
-    {
-      id: "support",
-      label: "Cut support tickets",
-      title: "Cut support tickets",
-      description:
-        "Clusters recurring refund and billing questions into one UI fix that eliminates confusion before users reach support.",
-      sourceName: "DeskStream Queue",
-      evidence: [
-        { text: "Invoice download link hidden behind collapsed plan drawer", count: "64 tickets" },
-        { text: "Duplicate seat-proration confusion on mid-cycle upgrades", count: "41 tickets" },
-        { text: "Help article bounce rate on /billing/invoices", count: "68% exit" },
-      ],
-      fixDescription:
-        "Surface a one-click PDF invoice action directly in the billing header and display an inline proration preview before plan confirmation.",
-      prLine: "PR #418 opened — Ready for review (+84 −19)",
-      mergedLine: "Merged PR #418 — Support tickets down −22% this week",
-      tag: "SUGGESTION",
-      metricLabel: "TICKETS / ACTIVE USERS 0.12",
-      metricDelta: "-22% PER WEEK",
-    },
-    {
-      id: "payments",
-      label: "Reduce failed payments",
-      title: "Reduce failed payments",
-      description:
-        "Detects silent checkout declines by card issuer and ships targeted retry guidance with fallback payment methods.",
-      sourceName: "LedgerPulse Gateway",
-      evidence: [
-        { text: "3DS challenge modal timing out on mobile Safari sessions", count: "118 declines" },
-        { text: "Expired card retry banner missing deep link to billing update", count: "74 retries" },
-        { text: "Postal code mismatch validation firing on UK alphanumerics", count: "39 blocks" },
-      ],
-      fixDescription:
-        "Relax postal validation to ISO country patterns, extend 3DS session handoff, and add an instant wallet fallback when a card declines.",
-      prLine: "PR #431 opened — Ready for review (+112 −34)",
-      mergedLine: "Merged PR #431 — Payment recovery up +17% this week",
-      tag: "SUGGESTION",
-      metricLabel: "FAILED CHARGE RATE 1.4%",
-      metricDelta: "-17% PER WEEK",
-    },
-    {
-      id: "onboarding",
-      label: "Fix onboarding drop-off",
-      title: "Fix onboarding drop-off",
-      description:
-        "Finds where new workspaces stall during first-run setup and streamlines activation to first live result.",
-      sourceName: "FunnelGrid Analytics",
-      evidence: [
-        { text: "Step 2 repository picker requires manual webhook copy-paste", count: "46% drop" },
-        { text: "Empty dashboard state shows blank table instead of starter loop", count: "31% exit" },
-        { text: "Invite teammates modal blocks solo evaluators", count: "23% stall" },
-      ],
-      fixDescription:
-        "Replace manual webhook setup with one-click OAuth callback registration and pre-load a sandbox metric loop for immediate preview.",
-      prLine: "PR #439 opened — Ready for review (+148 −52)",
-      mergedLine: "Merged PR #439 — Day-1 activation up +24% this week",
-      tag: "SUGGESTION",
-      metricLabel: "STEP-2 COMPLETION 78%",
-      metricDelta: "+24% PER WEEK",
-    },
-    {
-      id: "errors",
-      label: "Squash top errors",
-      title: "Squash top errors",
-      description:
-        "Ranks production exceptions by affected active users, writes a regression test, and patches the root cause.",
-      sourceName: "TraceVault Telemetry",
-      evidence: [
-        { text: "TypeError reading null workspace.plan in stale tab hydration", count: "1,420 events" },
-        { text: "AbortError unhandled rejection during rapid filter switches", count: "690 events" },
-        { text: "Rate-limit 429 retry loop without jitter on export endpoint", count: "310 events" },
-      ],
-      fixDescription:
-        "Guard hydration state against expired session payloads, cancel superseded fetch controllers cleanly, and add exponential retry backoff.",
-      prLine: "PR #444 opened — Ready for review (+63 −21)",
-      mergedLine: "Merged PR #444 — Crash-free sessions at 99.94% this week",
-      tag: "SUGGESTION",
-      metricLabel: "CRASH-FREE SESSIONS 99.94%",
-      metricDelta: "-68% ERRORS",
-    },
-    {
-      id: "deals",
-      label: "Close deal blockers",
-      title: "Close deal blockers",
-      description:
-        "Synthesizes enterprise evaluation notes and ships missing security or compliance controls blocking signature.",
-      sourceName: "PipelineNotes CRM",
-      evidence: [
-        { text: "Audit log CSV export requested by 5 active security reviews", count: "5 deals" },
-        { text: "Custom session timeout selector missing in org settings", count: "3 deals" },
-        { text: "SAML metadata XML preview unavailable before enforcement", count: "3 deals" },
-      ],
-      fixDescription:
-        "Add streaming audit-log CSV export scoped by date range and expose configurable idle session timeouts in organization security settings.",
-      prLine: "PR #452 opened — Ready for review (+176 −14)",
-      mergedLine: "Merged PR #452 — 4 enterprise pilots unblocked this week",
-      tag: "SUGGESTION",
-      metricLabel: "BLOCKED PIPELINE $180K",
-      metricDelta: "-62% BLOCKERS",
-    },
-    {
-      id: "speed",
-      label: "Speed up slow pages",
-      title: "Speed up slow pages",
-      description:
-        "Profiles Core Web Vitals on high-traffic routes and eliminates render-blocking queries and oversized bundles.",
-      sourceName: "VitalsBeacon RUM",
-      evidence: [
-        { text: "/pricing loads 420KB chart library above the fold synchronously", count: "3.9s LCP" },
-        { text: "Sequential currency and catalog API calls block SSR stream", count: "1.6s TTFB" },
-        { text: "Unindexed workspace lookup triggers full scan on /dashboard", count: "890ms p95" },
-      ],
-      fixDescription:
-        "Lazy-load below-the-fold charts, parallelize SSR data loaders, and add a composite index on workspace activity timestamps.",
-      prLine: "PR #459 opened — Ready for review (+91 −47)",
-      mergedLine: "Merged PR #459 — Median LCP dropped 3.9s → 1.2s this week",
-      tag: "SUGGESTION",
-      metricLabel: "MEDIAN LCP 1.2s",
-      metricDelta: "-69% LOAD TIME",
-    },
-    {
-      id: "community",
-      label: "Ship community asks",
-      title: "Ship community asks",
-      description:
-        "Groups upvoted forum requests and Discord threads into scoped quality-of-life improvements users notice immediately.",
-      sourceName: "ForumPulse Threads",
-      evidence: [
-        { text: "Keyboard shortcut palette for switching active loops quickly", count: "92 upvotes" },
-        { text: "Shareable read-only snapshot links for weekly product reviews", count: "67 upvotes" },
-        { text: "Compact density toggle for large metric tables", count: "48 upvotes" },
-      ],
-      fixDescription:
-        "Implement a zero-dependency command palette triggered by '/' and add expiring read-only snapshot links for loop reports.",
-      prLine: "PR #465 opened — Ready for review (+134 −12)",
-      mergedLine: "Merged PR #465 — Community CSAT rose +19 pts this week",
-      tag: "SUGGESTION",
-      metricLabel: "COMMUNITY CSAT 92",
-      metricDelta: "+19 PTS",
-    },
-  ];
-
   // Ensure single hash route #/ cleanly
   function ensureHashRoute() {
     if (!window.location.hash || window.location.hash === "#") {
@@ -340,114 +197,249 @@
     });
   }
 
-  // Section 4: Make your own Loop — 7 example selector tabs
-  const exampleTablist = document.getElementById("example-tablist");
-  const examplePanel = document.getElementById("example-panel");
-  const exampleTabs = exampleTablist
-    ? Array.from(exampleTablist.querySelectorAll('[role="tab"]'))
-    : [];
+  // Section 4: Make your own Loop — Horizontal scroll-snap carousel
+  function initExampleCarousel() {
+    const track = document.getElementById("example-carousel-track");
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+    const markersNav = document.getElementById("carousel-markers");
+    const statusEl = document.getElementById("carousel-status");
+    const counterEl = document.getElementById("carousel-counter");
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
+    if (!track) return;
 
-  function renderExample(exampleId) {
-    const item = EXAMPLES.find((entry) => entry.id === exampleId) || EXAMPLES[0];
-    if (!examplePanel) return;
+    const slides = Array.from(track.querySelectorAll('[aria-roledescription="slide"]'));
+    if (slides.length === 0) return;
 
-    exampleTabs.forEach((tab) => {
-      const isSelected = tab.dataset.exampleId === item.id;
-      tab.setAttribute("aria-selected", String(isSelected));
-      tab.tabIndex = isSelected ? 0 : -1;
-      if (isSelected) {
-        examplePanel.setAttribute("aria-labelledby", tab.id);
+    const total = slides.length;
+    const markers = [];
+
+    if (markersNav) {
+      markersNav.innerHTML = "";
+      slides.forEach((slide, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "carousel-marker";
+        btn.dataset.slideIndex = String(index);
+        btn.setAttribute(
+          "aria-label",
+          slide.dataset.markerName || `Go to slide ${index + 1}`
+        );
+        if (index === 0) {
+          btn.setAttribute("aria-current", "true");
+        }
+        btn.addEventListener("click", () => {
+          goToSlide(index);
+        });
+        markersNav.appendChild(btn);
+        markers.push(btn);
+      });
+
+      markersNav.addEventListener("keydown", (event) => {
+        const currentFocusIdx = markers.indexOf(document.activeElement);
+        if (currentFocusIdx === -1) return;
+        let nextIdx = null;
+        if (event.key === "ArrowRight") nextIdx = (currentFocusIdx + 1) % total;
+        else if (event.key === "ArrowLeft") nextIdx = (currentFocusIdx - 1 + total) % total;
+        else if (event.key === "Home") nextIdx = 0;
+        else if (event.key === "End") nextIdx = total - 1;
+
+        if (nextIdx !== null) {
+          event.preventDefault();
+          markers[nextIdx].focus();
+          goToSlide(nextIdx);
+        }
+      });
+    }
+
+    let activeIndex = 0;
+    let lastSettledIndex = 0;
+    let pendingIndex = null;
+    let pendingStartScrollLeft = null;
+    let scrollRafId = null;
+    let settleTimer = null;
+
+    function getSlideScrollTarget(slide) {
+      const trackCenter = track.clientWidth / 2;
+      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      return Math.min(maxScroll, Math.max(0, slideCenter - trackCenter));
+    }
+
+    function getNearestSlideIndex() {
+      const viewportCenter = track.scrollLeft + track.clientWidth / 2;
+      let nearestIdx = 0;
+      let nearestDist = Infinity;
+
+      for (let i = 0; i < slides.length; i += 1) {
+        const slide = slides[i];
+        const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+        const dist = Math.abs(slideCenter - viewportCenter);
+        if (dist < nearestDist) {
+          nearestDist = dist;
+          nearestIdx = i;
+        }
+      }
+      return nearestIdx;
+    }
+
+    function syncIndicators(index) {
+      if (index === activeIndex && counterEl && counterEl.textContent) {
+        // Still ensure marker aria-current matches
+      }
+      activeIndex = index;
+
+      markers.forEach((marker, idx) => {
+        if (idx === index) {
+          marker.setAttribute("aria-current", "true");
+        } else {
+          marker.removeAttribute("aria-current");
+        }
+      });
+
+      if (counterEl) {
+        const currentStr = String(index + 1).padStart(2, "0");
+        const totalStr = String(total).padStart(2, "0");
+        counterEl.textContent = `${currentStr} / ${totalStr}`;
+      }
+    }
+
+    function announceSettledSlide(index) {
+      if (!statusEl) return;
+      const titleEl = slides[index].querySelector(".example-title");
+      const titleText = titleEl ? titleEl.textContent.trim() : "";
+      const label = titleText
+        ? `Slide ${index + 1} of ${total}: ${titleText}`
+        : `Slide ${index + 1} of ${total}`;
+      statusEl.textContent = label;
+    }
+
+    function handleSettled() {
+      if (
+        pendingIndex !== null &&
+        pendingStartScrollLeft !== null &&
+        Math.abs(track.scrollLeft - pendingStartScrollLeft) < 1 &&
+        getNearestSlideIndex() !== pendingIndex
+      ) {
+        // Ignore stale settle belonging to an earlier scroll before the requested scroll moves
+        return;
+      }
+
+      const settledIndex = getNearestSlideIndex();
+      pendingIndex = null;
+      pendingStartScrollLeft = null;
+      syncIndicators(settledIndex);
+
+      if (settledIndex !== lastSettledIndex) {
+        lastSettledIndex = settledIndex;
+        announceSettledSlide(settledIndex);
+      }
+    }
+
+    function goToSlide(targetIndex) {
+      const clamped = ((targetIndex % total) + total) % total;
+      const targetSlide = slides[clamped];
+      if (!targetSlide) return;
+
+      const targetLeft = getSlideScrollTarget(targetSlide);
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      pendingIndex = clamped;
+      pendingStartScrollLeft = track.scrollLeft;
+      syncIndicators(clamped);
+
+      if (Math.abs(track.scrollLeft - targetLeft) < 1) {
+        pendingIndex = null;
+        pendingStartScrollLeft = null;
+        if (clamped !== lastSettledIndex) {
+          lastSettledIndex = clamped;
+          announceSettledSlide(clamped);
+        }
+        return;
+      }
+
+      track.scrollTo({
+        left: targetLeft,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+
+      // If reduced motion or synchronous scroll completes without firing scrollend
+      if (reducedMotion) {
+        window.requestAnimationFrame(handleSettled);
+      }
+    }
+
+    function stepSlide(delta) {
+      const baseIndex = pendingIndex !== null ? pendingIndex : getNearestSlideIndex();
+      goToSlide(baseIndex + delta);
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => stepSlide(-1));
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => stepSlide(1));
+    }
+
+    // Keyboard support on the carousel track without overriding nested controls
+    track.addEventListener("keydown", (event) => {
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        target !== track &&
+        target.closest("a, button, input, select, textarea")
+      ) {
+        return;
+      }
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        stepSlide(1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        stepSlide(-1);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        goToSlide(0);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        goToSlide(total - 1);
       }
     });
 
-    const evidenceMarkup = item.evidence
-      .map(
-        (ev) => `
-        <li class="evidence-item">
-          <span>${escapeHtml(ev.text)}</span>
-          <span class="evidence-count">${escapeHtml(ev.count)}</span>
-        </li>`
-      )
-      .join("");
+    const supportsScrollEnd = "onscrollend" in window;
 
-    examplePanel.innerHTML = `
-      <div class="example-panel-head">
-        <div class="example-head-copy">
-          <span class="eyebrow-pill">${escapeHtml(item.tag)}</span>
-          <h3 class="example-title">${escapeHtml(item.title)}</h3>
-          <p class="example-desc">${escapeHtml(item.description)}</p>
-        </div>
-        <div class="example-metric-box">
-          <span class="example-metric-label">${escapeHtml(item.metricLabel)}</span>
-          <span class="example-metric-delta">${escapeHtml(item.metricDelta)}</span>
-        </div>
-      </div>
-
-      <div class="example-body-grid">
-        <div class="example-subcard">
-          <div class="subcard-meta">
-            <span class="subcard-label">EVIDENCE GATHERED</span>
-            <span class="source-chip">${escapeHtml(item.sourceName)}</span>
-          </div>
-          <ul class="evidence-list">
-            ${evidenceMarkup}
-          </ul>
-        </div>
-
-        <div class="example-subcard">
-          <div class="subcard-meta">
-            <span class="subcard-label">PROPOSED FIX &amp; OUTCOME</span>
-            <span class="eyebrow-pill">${escapeHtml(item.tag)}</span>
-          </div>
-          <p class="fix-copy">${escapeHtml(item.fixDescription)}</p>
-          <div class="pr-status-stack">
-            <div class="status-line">
-              <span class="status-bullet bullet-indigo" aria-hidden="true"></span>
-              <span>${escapeHtml(item.prLine)}</span>
-            </div>
-            <div class="status-line status-line-merged">
-              <span class="status-bullet bullet-green" aria-hidden="true"></span>
-              <span>${escapeHtml(item.mergedLine)}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  if (exampleTablist && exampleTabs.length > 0) {
-    exampleTabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => {
-        renderExample(tab.dataset.exampleId);
-      });
-
-      tab.addEventListener("keydown", (event) => {
-        let nextIndex = null;
-        if (event.key === "ArrowRight") nextIndex = (index + 1) % exampleTabs.length;
-        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + exampleTabs.length) % exampleTabs.length;
-        else if (event.key === "Home") nextIndex = 0;
-        else if (event.key === "End") nextIndex = exampleTabs.length - 1;
-
-        if (nextIndex !== null) {
-          event.preventDefault();
-          const nextTab = exampleTabs[nextIndex];
-          nextTab.focus();
-          renderExample(nextTab.dataset.exampleId);
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (pendingIndex === null && scrollRafId === null) {
+          scrollRafId = window.requestAnimationFrame(() => {
+            scrollRafId = null;
+            const nearest = getNearestSlideIndex();
+            if (nearest !== activeIndex) {
+              syncIndicators(nearest);
+            }
+          });
         }
-      });
-    });
 
-    // Render default example: Cut support tickets
-    renderExample("support");
+        if (!supportsScrollEnd) {
+          if (settleTimer) window.clearTimeout(settleTimer);
+          settleTimer = window.setTimeout(handleSettled, 150);
+        }
+      },
+      { passive: true }
+    );
+
+    if (supportsScrollEnd) {
+      track.addEventListener("scrollend", handleSettled, { passive: true });
+    }
+
+    // Initial silent sync on load
+    syncIndicators(0);
+    lastSettledIndex = 0;
   }
+
+  initExampleCarousel();
 
   // Section 6: Mock PR Review buttons
   const prActionBtns = document.querySelectorAll("[data-pr-action]");
