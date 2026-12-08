@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember UGC Kit — Free AI UGC Guide</title>
+  <meta name="description" content="A free AI UGC video guide: unlock gate, 5-step kit, hook library, and $10/$20 plans.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="page-shell">
+    <!-- 1. Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#/" class="brand-wordmark" aria-label="EMBER home">EMBER</a>
+        <a href="#" class="handle-pill" data-placeholder-link="handle">@EmberKit</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- 2. Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="hero-eyebrow">
+            <span class="free-pill">FREE</span>
+            <span class="eyebrow-mono">Free AI video guide</span>
+          </div>
+          <h1 id="hero-title" class="hero-title">Free AI UGC Kit</h1>
+          <p class="hero-lead">
+            Learn how to produce UGC-style vertical videos with a consistent AI creator who speaks directly to camera, shows your product naturally, and feels like a real person posting on their feed. Inside you get the exact prompts, the zero-cost tools, and the exact order to run them.
+          </p>
+          <p class="hero-meta">100% free. Works on your phone or a PC. No paid tools needed.</p>
+        </div>
+      </section>
+
+      <!-- 3. Unlock Area -->
+      <section class="unlock-section" aria-labelledby="unlock-step-1-heading">
+        <div class="container">
+          <div class="unlock-card" id="unlock-card">
+            <div class="unlock-step">
+              <div class="unlock-step-head">
+                <span class="unlock-kicker">STEP 01 · VERIFY</span>
+                <span class="unlock-badge" id="unlock-badge" data-state="locked">LOCKED</span>
+              </div>
+              <h2 id="unlock-step-1-heading" class="unlock-heading">1 — Drop in my post link</h2>
+              <p class="unlock-copy">
+                Open the X post, tap the share icon, choose Copy link, and paste it below to unlock the full kit.
+              </p>
+
+              <form id="unlock-form" class="unlock-form" novalidate>
+                <div class="field-group">
+                  <label for="x-post-link" class="field-label">X post link</label>
+                  <div class="input-row">
+                    <input
+                      id="x-post-link"
+                      name="xPostLink"
+                      type="url"
+                      inputmode="url"
+                      autocomplete="off"
+                      spellcheck="false"
+                      class="text-input"
+                      placeholder="https://x.com/username/status/123456…"
+                      aria-describedby="unlock-feedback"
+                      required
+                    >
+                    <button type="submit" class="btn btn-primary" id="unlock-submit">UNLOCK</button>
+                  </div>
+                </div>
+                <p id="unlock-feedback" class="unlock-feedback" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <div class="unlock-divider" aria-hidden="true"></div>
+
+            <div class="unlock-step unlock-step-two" id="unlock-step-two" data-unlocked="false">
+              <div class="unlock-step-head">
+                <span class="unlock-kicker">STEP 02 · ACCESS</span>
+              </div>
+              <h2 class="unlock-heading">2 — Grab your kit</h2>
+              <p class="unlock-copy">
+                Once your post link is checked above, open the kit to reveal the walkthrough, all five build steps, twenty hooks, and budget plans.
+              </p>
+              <div class="unlock-actions">
+                <button
+                  type="button"
+                  id="open-kit-btn"
+                  class="btn btn-primary btn-open-kit"
+                  disabled
+                  aria-expanded="false"
+                  aria-controls="kit-content"
+                >
+                  OPEN THE KIT
+                </button>
+                <span class="unlock-hint" id="open-kit-hint">Paste an X status link above to enable.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Revealed Kit Content (Sections 4 through 10) -->
+      <div id="kit-content" class="kit-content" hidden>
+        <!-- 4. Copy-the-whole-kit banner -->
+        <section class="kit-banner-section" aria-labelledby="copy-kit-heading">
+          <div class="container">
+            <div class="black-banner">
+              <div class="black-banner-text">
+                <span class="banner-kicker">ALL PROMPTS · ONE CLICK</span>
+                <h2 id="copy-kit-heading" class="banner-title">Copy the whole kit</h2>
+                <p class="banner-sub">Every prompt below as one text block.</p>
+              </div>
+              <div class="black-banner-actions">
+                <button type="button" class="btn btn-inverse" id="copy-all-btn">Copy all</button>
+                <a href="#" class="share-x-link" data-placeholder-link="share">SHARE THE KIT ON X</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Jump to a section anchor pills -->
+        <nav class="jump-section" aria-labelledby="jump-heading">
+          <div class="container">
+            <h2 id="jump-heading" class="jump-label">Jump to a section</h2>
+            <ul class="jump-pills">
+              <li><a href="#video" class="jump-pill" data-jump-target="video">Video</a></li>
+              <li><a href="#step-1" class="jump-pill" data-jump-target="step-1">Step 1</a></li>
+              <li><a href="#step-2" class="jump-pill" data-jump-target="step-2">Step 2</a></li>
+              <li><a href="#step-3" class="jump-pill" data-jump-target="step-3">Step 3</a></li>
+              <li><a href="#step-4" class="jump-pill" data-jump-target="step-4">Step 4</a></li>
+              <li><a href="#step-5" class="jump-pill" data-jump-target="step-5">Step 5</a></li>
+              <li><a href="#hooks" class="jump-pill" data-jump-target="hooks">Hooks</a></li>
+              <li><a href="#plan-10" class="jump-pill" data-jump-target="plan-10">$10 plan</a></li>
+              <li><a href="#plan-20" class="jump-pill" data-jump-target="plan-20">$20 plan</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- 6. Watch the walkthrough -->
+        <section id="video" class="kit-section" aria-labelledby="video-heading">
+          <div class="container">
+            <div class="section-head">
+              <span class="section-eyebrow">WALKTHROUGH</span>
+              <h2 id="video-heading" class="section-title">Watch the walkthrough</h2>
+              <p class="section-sub">A 45 second screen recording of the free video route used in step 4.</p>
+            </div>
+
+            <div class="video-player" id="walkthrough-player" data-playing="false" data-muted="false">
+              <div class="player-stage" id="player-stage">
+                <div class="player-badge-row">
+                  <span class="player-chip">STEP 4 DEMO</span>
+                  <span class="player-duration-badge" id="player-duration-badge">0:45</span>
+                </div>
+
+                <div class="player-center">
+                  <button
+                    type="button"
+                    class="player-big-play"
+                    id="player-stage-play"
+                    aria-label="Play walkthrough placeholder"
+                  >
+                    <svg class="icon-play" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                      <polygon points="7,5 19,12 7,19" fill="currentColor"></polygon>
+                    </svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                      <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"></rect>
+                      <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"></rect>
+                    </svg>
+                  </button>
+                  <p class="player-status-title" id="player-status-title">0:45 Walkthrough Preview</p>
+                  <p class="player-status-note" id="player-status-note">Press play to preview the walkthrough state.</p>
+                </div>
+              </div>
+
+              <div class="player-controls" role="group" aria-label="Walkthrough player controls">
+                <button
+                  type="button"
+                  class="player-ctrl-btn"
+                  id="player-play-btn"
+                  aria-label="Play walkthrough"
+                  aria-pressed="false"
+                >
+                  <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <polygon points="7,5 19,12 7,19" fill="currentColor"></polygon>
+                  </svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"></rect>
+                    <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"></rect>
+                  </svg>
+                </button>
+
+                <span class="player-time" id="player-time">0:00 / 0:45</span>
+
+                <label class="sr-only" for="player-scrubber">Seek walkthrough timeline</label>
+                <input
+                  type="range"
+                  id="player-scrubber"
+                  class="player-scrubber"
+                  min="0"
+                  max="45"
+                  step="1"
+                  value="0"
+                >
+
+                <button
+                  type="button"
+                  class="player-ctrl-btn"
+                  id="player-mute-btn"
+                  aria-label="Mute audio"
+                  aria-pressed="false"
+                >
+                  <svg class="icon-vol-on" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path>
+                    <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                  <svg class="icon-vol-off" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path>
+                    <path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  class="player-ctrl-btn"
+                  id="player-fs-btn"
+                  aria-label="Toggle fullscreen"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <ul class="bullet-list walkthrough-bullets">
+              <li>Search for the free video generator site and open its <strong>Video generator</strong> workspace.</li>
+              <li>Turn on <strong>Free mode</strong> and sign in with your Google account to unlock daily generations.</li>
+              <li>Paste a script-style prompt, click <strong>Generate</strong>, wait for the clip to finish rendering, then download the file.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 7. Make your first video in 5 steps -->
+        <section class="kit-section" aria-labelledby="steps-heading">
+          <div class="container">
+            <div class="steps-header">
+              <div>
+                <span class="section-eyebrow">WORKFLOW</span>
+                <h2 id="steps-heading" class="section-title">Make your first video in 5 steps</h2>
+              </div>
+              <div class="progress-summary" aria-live="polite">
+                <span class="progress-text" id="steps-counter">0 of 5 steps done</span>
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill" id="steps-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="steps-stack">
+              <!-- Step 1 -->
+              <article id="step-1" class="step-card" data-step="1">
+                <div class="step-top">
+                  <span class="step-num">STEP 01</span>
+                  <h3 class="step-title">Create your AI creator</h3>
+                </div>
+                <p class="step-copy">
+                  Open a free image generator — options like Gemini, Leonardo AI, or Dreamina let you test without paying upfront. Generate four candidate portraits from the prompt below, select the face that looks most approachable and realistic, and save it as your master reference image so your creator keeps the exact same likeness in every clip.
+                </p>
+
+                <div class="prompt-box">
+                  <div class="prompt-box-bar">
+                    <span class="prompt-label">PASTE INTO THE IMAGE TOOL</span>
+                    <button
+                      type="button"
+                      class="btn-copy"
+                      command="--copy"
+                      commandfor="prompt-step-1"
+                      data-prompt-title="Step 1 — PASTE INTO THE IMAGE TOOL"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                  <pre class="prompt-code" id="prompt-step-1">Candid smartphone selfie portrait of a [AGE]-year-old [GENDER] with [HAIR], wearing [CLOTHING], sitting in [LOCATION]. Shot handheld at eye level on a front-facing phone camera with soft natural window light, realistic skin texture, slight everyday background clutter, relaxed friendly expression looking straight into the lens. No studio lighting, no glossy retouching, authentic social video aesthetic, vertical 9:16 aspect ratio.</pre>
+                </div>
+
+                <label class="step-check">
+                  <input type="checkbox" class="step-checkbox" data-step-check="1">
+                  <span>Mark step 1 done</span>
+                </label>
+              </article>
+
+              <!-- Step 2 -->
+              <article id="step-2" class="step-card" data-step="2">
+                <div class="step-top">
+                  <span class="step-num">STEP 02</span>
+                  <h3 class="step-title">Write the script with Claude</h3>
+                </div>
+                <p class="step-copy">
+                  Keep your first draft under 20 seconds when read aloud. Organic UGC works because it feels like a friend sending a casual tip, never a polished broadcast commercial. Use the brief below to generate a tight script and three opening angles.
+                </p>
+
+                <div class="prompt-box">
+                  <div class="prompt-box-bar">
+                    <span class="prompt-label">SAY THIS TO CLAUDE</span>
+                    <button
+                      type="button"
+                      class="btn-copy"
+                      command="--copy"
+                      commandfor="prompt-step-2"
+                      data-prompt-title="Step 2 — SAY THIS TO CLAUDE"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                  <pre class="prompt-code" id="prompt-step-2">Write a natural 20-second vertical video script for [PRODUCT] aimed at [TARGET AUDIENCE]. Keep the spoken script to 55 words or fewer so it lands cleanly at an everyday pace. Follow this five-part flow:
+1. Hook that stops the scroll
+2. Everyday problem the viewer recognizes
+3. What I tried instead (introduce [PRODUCT] casually)
+4. Concrete, believable result
+5. Soft, low-pressure call to action
+
+Use plain spoken English — no ad buzzwords or dramatic hype. Also give me 3 distinct opening hooks to test with the same body.</pre>
+                </div>
+
+                <label class="step-check">
+                  <input type="checkbox" class="step-checkbox" data-step-check="2">
+                  <span>Mark step 2 done</span>
+                </label>
+              </article>
+
+              <!-- Step 3 -->
+              <article id="step-3" class="step-card" data-step="3">
+                <div class="step-top">
+                  <span class="step-num">STEP 03</span>
+                  <h3 class="step-title">Turn the script into a voice</h3>
+                </div>
+                <p class="step-copy">
+                  Turn your lines into clean spoken audio. ElevenLabs gives you 10,000 free characters per month (roughly 10 minutes of speech; note that its free tier is non-commercial only). TTSMaker provides a free weekly character allowance that supports commercial publishing — always check current terms before running ads. Pick an unhurried, natural voice, set speed between 1.0 and 1.05, and export an MP3 file.
+                </p>
+
+                <div class="prompt-box">
+                  <div class="prompt-box-bar">
+                    <span class="prompt-label">VOICE DIRECTION</span>
+                    <button
+                      type="button"
+                      class="btn-copy"
+                      command="--copy"
+                      commandfor="prompt-step-3"
+                      data-prompt-title="Step 3 — VOICE DIRECTION"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                  <pre class="prompt-code" id="prompt-step-3">Delivery style: relaxed, warm friend sharing an honest quick find in a quiet room. Keep speed at 1.0 to 1.05 with a short breath pause after the opening hook and right before the result. Light curiosity on questions, grounded conversational tone on the takeaway, zero broadcaster polish or over-excited sales cadence.</pre>
+                </div>
+
+                <label class="step-check">
+                  <input type="checkbox" class="step-checkbox" data-step-check="3">
+                  <span>Mark step 3 done</span>
+                </label>
+              </article>
+
+              <!-- Step 4 -->
+              <article id="step-4" class="step-card" data-step="4">
+                <div class="step-top">
+                  <span class="step-num">STEP 04</span>
+                  <h3 class="step-title">Animate and lip-sync</h3>
+                </div>
+                <p class="step-copy">
+                  Start with the free route inside the video generator site: toggle on Free mode, open the Video generator, sign in with Google, paste your prompt, and tap Generate. You get up to 100 short vertical clips a day with synced audio — typically around 8 seconds long at roughly 480p, though queues can stretch during peak hours. Keep reliable backups handy: Google Flow, Kling, or PixVerse for motion clips, and Dreamina, Hedra, or Magic Hour when lip-syncing directly from your MP3 file. Render in short segments and stitch them cleanly in the edit.
+                </p>
+
+                <div class="prompt-stack">
+                  <div class="prompt-box">
+                    <div class="prompt-box-bar">
+                      <span class="prompt-label">MOTION PROMPT</span>
+                      <button
+                        type="button"
+                        class="btn-copy"
+                        command="--copy"
+                        commandfor="prompt-step-4a"
+                        data-prompt-title="Step 4 — MOTION PROMPT"
+                      >
+                        Copy
+                      </button>
+                    </div>
+                    <pre class="prompt-code" id="prompt-step-4a">Gentle handheld smartphone camera movement. The creator maintains warm eye contact with the lens, gives a natural nod, lifts [PRODUCT] slightly toward the frame with one relaxed hand gesture, then returns to an easy posture. Natural blinking, steady daylight, zero abrupt camera zooms or face distortion.</pre>
+                  </div>
+
+                  <div class="prompt-box">
+                    <div class="prompt-box-bar">
+                      <span class="prompt-label">SCRIPT-STYLE PROMPT, AS SHOWN IN THE WALKTHROUGH</span>
+                      <button
+                        type="button"
+                        class="btn-copy"
+                        command="--copy"
+                        commandfor="prompt-step-4b"
+                        data-prompt-title="Step 4 — SCRIPT-STYLE PROMPT, AS SHOWN IN THE WALKTHROUGH"
+                      >
+                        Copy
+                      </button>
+                    </div>
+                    <pre class="prompt-code" id="prompt-step-4b">Vertical 9:16 handheld phone video of the reference creator seated near a sunlit window, speaking directly to camera with synced dialogue and natural room sound.
+Framing: chest-up selfie angle, everyday indoor background, soft daylight.
+Action: slight welcoming smile, raises [PRODUCT] briefly halfway through, finishes with a casual hand gesture.
+Spoken line: "[PASTE YOUR 8-SECOND SCRIPT SEGMENT HERE]"
+Audio: clear natural speaking voice, light indoor ambience, no music bed.</pre>
+                  </div>
+                </div>
+
+                <label class="step-check">
+                  <input type="checkbox" class="step-checkbox" data-step-check="4">
+                  <span>Mark step 4 done</span>
+                </label>
+              </article>
+
+              <!-- Step 5 -->
+              <article id="step-5" class="step-card" data-step="5">
+                <div class="step-top">
+                  <span class="step-num">STEP 05</span>
+                  <h3 class="step-title">Edit, caption, export</h3>
+                </div>
+                <p class="step-copy">
+                  Bring your generated clips, voice track, and product shots into CapCut (free) to polish the final vertical cut:
+                </p>
+
+                <ul class="bullet-list">
+                  <li>Slice out every dead pause longer than 0.5 seconds so viewers never feel a lull.</li>
+                  <li>Turn on word-highlight captions with the active spoken word highlighted in a bright accent colour.</li>
+                  <li>Insert 2–3 tight close-ups of the real product in your hands to anchor trust.</li>
+                  <li>Layer a subtle background track underneath at around 10% volume so speech stays effortless to hear.</li>
+                  <li>Export at 1080×1920 vertical resolution, watch once from start to finish, then post.</li>
+                </ul>
+
+                <label class="step-check">
+                  <input type="checkbox" class="step-checkbox" data-step-check="5">
+                  <span>Mark step 5 done</span>
+                </label>
+              </article>
+            </div>
+
+            <!-- Note: When free credits run out -->
+            <aside class="note-card" aria-labelledby="credits-note-heading">
+              <span class="note-kicker">TIP</span>
+              <h3 id="credits-note-heading" class="note-title">When free credits run out</h3>
+              <p class="note-copy">
+                Free allowances reset daily or monthly and providers adjust their caps frequently, so check current limits before starting a batch. Rotate across two or three backup tools, schedule a focused clip-generation session on refresh day, and confirm each platform's active quota before rendering a full series.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 8. Hook library -->
+        <section id="hooks" class="kit-section" aria-labelledby="hooks-heading">
+          <div class="container">
+            <div class="section-head">
+              <span class="section-eyebrow">20 HOOKS · TAP TO COPY</span>
+              <h2 id="hooks-heading" class="section-title">Hook library</h2>
+              <p class="section-sub">The first 2 seconds decide if people keep watching. Tap a hook to copy it, then swap in your product.</p>
+            </div>
+
+            <div class="hook-groups">
+              <!-- Group 1: Skincare -->
+              <div class="hook-group">
+                <h3 class="hook-group-title">Skincare</h3>
+                <div class="hook-grid">
+                  <button type="button" class="hook-btn" data-hook="I cleared half my bathroom shelf the week I switched to [product].">
+                    <span class="hook-text">I cleared half my bathroom shelf the week I switched to [product].</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="Nobody mentions why your morning routine feels tight by noon until you try [product].">
+                    <span class="hook-text">Nobody mentions why your morning routine feels tight by noon until you try [product].</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="Three minutes before a video call and my skin looked dull, so I tested [product] right here.">
+                    <span class="hook-text">Three minutes before a video call and my skin looked dull, so I tested [product] right here.</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="I assumed [product] was all internet noise until day seven in normal window light.">
+                    <span class="hook-text">I assumed [product] was all internet noise until day seven in normal window light.</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Group 2: Fashion -->
+              <div class="hook-group">
+                <h3 class="hook-group-title">Fashion</h3>
+                <div class="hook-grid">
+                  <button type="button" class="hook-btn" data-hook="This is the one piece I keep grabbing off the chair every single morning: [product].">
+                    <span class="hook-text">This is the one piece I keep grabbing off the chair every single morning: [product].</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="If you hate steaming clothes before work, look how [product] hangs straight out of a weekend bag.">
+                    <span class="hook-text">If you hate steaming clothes before work, look how [product] hangs straight out of a weekend bag.</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="I styled [product] three ways in sixty seconds and the second outfit surprised me.">
+                    <span class="hook-text">I styled [product] three ways in sixty seconds and the second outfit surprised me.</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="Honest update: I ordered [product] for one dinner and ended up wearing it four days straight.">
+                    <span class="hook-text">Honest update: I ordered [product] for one dinner and ended up wearing it four days straight.</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Group 3: Food -->
+              <div class="hook-group">
+                <h3 class="hook-group-title">Food</h3>
+                <div class="hook-grid">
+                  <button type="button" class="hook-btn" data-hook="I swapped my 3 p.m. coffee-shop pastry for [product] and actually stayed full until dinner.">
+                    <span class="hook-text">I swapped my 3 p.m. coffee-shop pastry for [product] and actually stayed full until dinner.</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="Five minutes, one bowl, and [product] — this is my laziest weeknight win.">
+                    <span class="hook-text">Five minutes, one bowl, and [product] — this is my laziest weeknight win.</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="I had my picky roommate blind-taste [product] before telling them the main ingredient.">
+                    <span class="hook-text">I had my picky roommate blind-taste [product] before telling them the main ingredient.</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="If your weekday pantry snacks taste like dry cardboard, put [product] on your list.">
+                    <span class="hook-text">If your weekday pantry snacks taste like dry cardboard, put [product] on your list.</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Group 4: Gadgets -->
+              <div class="hook-group">
+                <h3 class="hook-group-title">Gadgets</h3>
+                <div class="hook-grid">
+                  <button type="button" class="hook-btn" data-hook="I replaced four tangled desk cables with one tiny switch to [product].">
+                    <span class="hook-text">I replaced four tangled desk cables with one tiny switch to [product].</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="Watch how much cleaner my carry-on packs since I swapped my old charger for [product].">
+                    <span class="hook-text">Watch how much cleaner my carry-on packs since I swapped my old charger for [product].</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="I almost scrolled past [product], and now it is the first thing I plug in every morning.">
+                    <span class="hook-text">I almost scrolled past [product], and now it is the first thing I plug in every morning.</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="Here is the quiet little desk upgrade nobody notices until they borrow my [product].">
+                    <span class="hook-text">Here is the quiet little desk upgrade nobody notices until they borrow my [product].</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Group 5: Fitness -->
+              <div class="hook-group">
+                <h3 class="hook-group-title">Fitness</h3>
+                <div class="hook-grid">
+                  <button type="button" class="hook-btn" data-hook="My twenty-minute living-room session felt completely different once I started using [product].">
+                    <span class="hook-text">My twenty-minute living-room session felt completely different once I started using [product].</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="If you keep skipping workouts by Thursday, this quick routine with [product] might save your streak.">
+                    <span class="hook-text">If you keep skipping workouts by Thursday, this quick routine with [product] might save your streak.</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="I tracked my soreness for two weeks after adding [product] — here is what actually changed.">
+                    <span class="hook-text">I tracked my soreness for two weeks after adding [product] — here is what actually changed.</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                  <button type="button" class="hook-btn" data-hook="Zero gym commute needed: just a yoga mat, fifteen minutes, and [product].">
+                    <span class="hook-text">Zero gym commute needed: just a yoga mat, fifteen minutes, and [product].</span>
+                    <span class="hook-action" aria-hidden="true">Copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Got about $10 to spend? -->
+        <section id="plan-10" class="kit-section" aria-labelledby="plan-10-heading">
+          <div class="container">
+            <div class="plan-card">
+              <span class="section-eyebrow">SMALL BUDGET · $10</span>
+              <h2 id="plan-10-heading" class="section-title">Got about $10 to spend?</h2>
+              <p class="section-sub">Don't spread $10 across five tools. Spend it where the free plan hurts you most and keep everything else free.</p>
+
+              <ul class="bullet-list">
+                <li>Choose one single upgrade — put it toward video generation if clip limits stop you first, or voice generation if you want longer, cleaner audio.</li>
+                <li>Pay for one month only and batch your whole run of clips while the upgrade is active.</li>
+                <li>Prepare before subscribing: lock 5–8 finished scripts and select your reference portraits so paid credits go straight into final renders.</li>
+                <li>Keep cutting, B-roll assembly, and word-highlight captions free inside CapCut.</li>
+                <li>Double-check current plan pricing and credit allowances right before you check out.</li>
+              </ul>
+
+              <div class="prompt-box">
+                <div class="prompt-box-bar">
+                  <span class="prompt-label">SAY THIS TO CLAUDE</span>
+                  <button
+                    type="button"
+                    class="btn-copy"
+                    command="--copy"
+                    commandfor="prompt-plan-10"
+                    data-prompt-title="$10 Plan — SAY THIS TO CLAUDE"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <pre class="prompt-code" id="prompt-plan-10">I have a $10 one-month budget to speed up my AI UGC workflow for [PRODUCT]. Right now my biggest friction point on free plans is [DESCRIBE BOTTLENECK: e.g. video render queues, short clip lengths, or voice limits], and I want to publish [NUMBER] short vertical videos this month. Tell me which single upgrade will help the most while keeping every other tool free, and build a focused batching plan so I get maximum output from one month of credits.</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. Got about $20 to spend? -->
+        <section id="plan-20" class="kit-section" aria-labelledby="plan-20-heading">
+          <div class="container">
+            <div class="plan-card">
+              <span class="section-eyebrow">GROWTH BUDGET · $20</span>
+              <h2 id="plan-20-heading" class="section-title">Got about $20 to spend?</h2>
+              <p class="section-sub">$20 lets you fix two weak spots or buy one stronger plan.</p>
+
+              <ul class="bullet-list">
+                <li>Either split the budget across video plus voice, or put the full $20 into one stronger tier for longer continuous clips and higher limits.</li>
+                <li>Look for tiers that include clean, watermark-free exports so clips feel native in feeds.</li>
+                <li>Batch one to two full weeks of finished videos in a single focused sitting.</li>
+                <li>Run a simple head-to-head test: post one paid-tier clip and one free-tier clip using the same hook, then compare views and hold rate.</li>
+                <li>Track what actually improves performance and drop any tool that does not earn its spot.</li>
+              </ul>
+
+              <div class="prompt-box">
+                <div class="prompt-box-bar">
+                  <span class="prompt-label">SAY THIS TO CLAUDE</span>
+                  <button
+                    type="button"
+                    class="btn-copy"
+                    command="--copy"
+                    commandfor="prompt-plan-20"
+                    data-prompt-title="$20 Plan — SAY THIS TO CLAUDE"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <pre class="prompt-code" id="prompt-plan-20">I have a $20 monthly budget for my AI UGC workflow promoting [PRODUCT] to [TARGET AUDIENCE]. Compare splitting $20 across a video tool and a voice tool versus putting all $20 into one stronger video plan with longer clips and watermark removal. Recommend the better option for publishing [NUMBER] videos in the next 14 days, and lay out a practical 2-week batching and testing schedule.</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- 11. Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <p class="footer-disclosure">
+          Disclose AI. TikTok, Instagram, YouTube and X all have rules for AI-generated content, and ads usually need a label. Turn on the AI-content label when you post, and never make claims about a product that you haven't verified. Also read each tool's terms: some free plans don't allow commercial use, and free videos often carry a watermark.
+        </p>
+        <div class="footer-meta">
+          <span>© 2026 EMBER</span>
+          <span>FREE TO SHARE</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Accessible Toast Notification Region -->
+  <div class="toast-region" role="region" aria-label="Notifications">
+    <div id="toast" class="toast" popover="manual">
+      <span id="toast-message" class="toast-message"></span>
+      <button
+        type="button"
+        id="toast-close"
+        class="toast-close"
+        popovertarget="toast"
+        popovertargetaction="hide"
+        aria-label="Dismiss notification"
+      >
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Screen reader fallback live region for browsers without ariaNotify() -->
+  <p class="sr-only">Screen reader notifications</p>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

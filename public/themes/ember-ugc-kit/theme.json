@@ -1,0 +1,19 @@
+{
+  "slug": "ember-ugc-kit",
+  "name": "Ember UGC Kit",
+  "description": "A free AI UGC video guide: unlock gate, 5-step kit, hook library, and $10/$20 plans.",
+  "category": "Documentation",
+  "tags": [
+    "guide",
+    "ugc",
+    "prompts",
+    "monochrome",
+    "minimal",
+    "interactive",
+    "no dependencies"
+  ],
+  "preview": "themes/ember-ugc-kit/img/preview.png",
+  "path": "themes/ember-ugc-kit/",
+  "sourceNote": "Original self-contained AI UGC guide theme for fictional brand Ember UGC Kit (EMBER) built with semantic HTML, CSS custom properties, inline SVG controls, and vanilla JavaScript. All copy, prompts, hooks, walkthrough placeholder player, and unlock workflow are original placeholder content with zero external URLs.",
+  "createdAt": "2026-12-08"
+}
