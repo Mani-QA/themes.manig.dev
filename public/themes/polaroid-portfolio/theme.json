@@ -1,0 +1,11 @@
+{
+  "slug": "polaroid-portfolio",
+  "name": "Polaroid Portfolio",
+  "description": "A warm dark editorial developer portfolio featuring a live IST clock and time-aware hero greeting, an interactive tilted polaroid photo stack, colored-stage browser-mock project cards with Behind the Build accordions and live mini-demos, a 30-day commit bar chart, and an oversized serif contact footer.",
+  "category": "Portfolio",
+  "tags": ["portfolio", "developer", "dark-mode", "polaroid", "editorial", "interactive"],
+  "preview": "themes/polaroid-portfolio/img/preview.png",
+  "path": "themes/polaroid-portfolio/",
+  "sourceNote": "Original self-contained developer portfolio theme with an invented persona (Aarav Rao), five fictional projects with inline browser-mock UI sketches and interactive mini-demos, five illustrated polaroid snapshots, a 30-day commit activity chart, and example.com placeholder domains. All names, artwork, copy, and data are original placeholder content.",
+  "createdAt": "2026-12-12"
+}

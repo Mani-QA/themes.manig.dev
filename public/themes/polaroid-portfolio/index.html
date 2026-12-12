@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aarav Rao — Polaroid Portfolio</title>
+  <meta name="description" content="Personal portfolio of Aarav Rao, an AI developer building local-first utilities, calm design kits, and fast web tools.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="Aarav Rao, back to top">
+        <span class="brand-script" aria-hidden="true">ar</span><span class="brand-dot" aria-hidden="true">.</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact <span class="nav-arrow" aria-hidden="true">&#8599;</span></a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open navigation menu"
+      >
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="container mobile-nav" aria-label="Mobile navigation">
+        <a href="#work" class="mobile-nav-link">Work</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#contact" class="mobile-nav-link">Contact <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="section hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-status">
+            <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"></circle>
+              <line x1="12" y1="2.5" x2="12" y2="5.2"></line>
+              <line x1="12" y1="18.8" x2="12" y2="21.5"></line>
+              <line x1="2.5" y1="12" x2="5.2" y2="12"></line>
+              <line x1="18.8" y1="12" x2="21.5" y2="12"></line>
+              <line x1="5.3" y1="5.3" x2="7.2" y2="7.2"></line>
+              <line x1="16.8" y1="16.8" x2="18.7" y2="18.7"></line>
+              <line x1="18.7" y1="5.3" x2="16.8" y2="7.2"></line>
+              <line x1="7.2" y1="16.8" x2="5.3" y2="18.7"></line>
+            </svg>
+            <span class="mono-meta" id="live-clock">Bengaluru, India &#183; 08:30 IST</span>
+          </p>
+
+          <h1 class="hero-title" id="hero-heading">
+            <span id="hero-greeting">Morning!</span> I&#8217;m <span class="hero-name-wrap"><em class="hero-name">Aarav<svg class="hero-underline" viewBox="0 0 210 18" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M4 13.5C58 6.5 144 4.5 206 10.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"></path></svg></em>.</span>
+          </h1>
+
+          <div class="hero-lead">
+            <p class="hero-role">Your friendly neighbourhood AI developer.</p>
+            <p class="hero-rotator" id="hero-rotator" aria-live="polite">
+              I build quiet tools that turn repetitive errands into single keystrokes.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn-pill">
+              <span>View my work</span>
+              <span class="btn-arrow" aria-hidden="true">&#8595;</span>
+            </a>
+
+            <span class="actions-divider" aria-hidden="true"></span>
+
+            <div class="hero-socials" aria-label="Quick links">
+              <a href="#contact" class="icon-link" data-demo-note="GitHub profile placeholder (example.com)" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.4a9.6 9.6 0 0 0-3.03 18.7c.48.09.66-.21.66-.46v-1.64c-2.68.58-3.25-1.14-3.25-1.14-.44-1.11-1.07-1.41-1.07-1.41-.87-.6.07-.59.07-.59.96.07 1.47.99 1.47.99.86 1.47 2.25 1.05 2.8.8.09-.62.34-1.05.61-1.29-2.14-.24-4.39-1.07-4.39-4.76 0-1.05.38-1.91.99-2.59-.1-.24-.43-1.22.09-2.55 0 0 .81-.26 2.64.99a9.2 9.2 0 0 1 4.82 0c1.83-1.25 2.64-.99 2.64-.99.52 1.33.19 2.31.09 2.55.62.68.99 1.54.99 2.59 0 3.7-2.25 4.52-4.4 4.75.35.3.66.89.66 1.8v2.67c0 .26.18.56.67.46A9.6 9.6 0 0 0 12 2.4Z"></path>
+                </svg>
+              </a>
+              <a href="#contact" class="icon-link" data-demo-note="LinkedIn profile placeholder (example.com)" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                  <path d="M6.4 8.7H3.5V19h2.9V8.7ZM5 4.1a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM19.9 13.1c0-3.2-1.7-4.7-4-4.7-1.8 0-2.7 1-3.1 1.7V8.7H10V19h2.9v-5.5c0-1.4.3-2.8 2-2.8 1.7 0 1.8 1.6 1.8 2.9V19h2.9v-5.9h.3Z"></path>
+                </svg>
+              </a>
+              <a href="#contact" class="icon-link" aria-label="Jump to email">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5.5" width="18" height="13" rx="2"></rect>
+                  <path d="m4.2 7 7.8 5.6L19.8 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-polaroids">
+          <div class="polaroid-stage">
+            <div class="polaroid-deck" id="polaroid-deck" role="group" aria-label="Polaroid photo stack, click to flip through 5 snapshots">
+              <!-- Card 1 -->
+              <button type="button" class="polaroid-card" data-card-index="0" aria-label="Polaroid 1 of 5: Desk at dawn, May 2026. Activate to flip to next card.">
+                <span class="polaroid-photo polaroid-photo--dawn" aria-hidden="true">
+                  <svg viewBox="0 0 280 280" class="polaroid-svg">
+                    <defs>
+                      <linearGradient id="skyDawn" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#3c4f6b"></stop>
+                        <stop offset="55%" stop-color="#c97b63"></stop>
+                        <stop offset="100%" stop-color="#f2c48d"></stop>
+                      </linearGradient>
+                    </defs>
+                    <rect width="280" height="280" fill="url(#skyDawn)"></rect>
+                    <circle cx="204" cy="96" r="34" fill="#fbe3b5" opacity="0.9"></circle>
+                    <rect x="0" y="182" width="280" height="98" fill="#2b2421"></rect>
+                    <rect x="0" y="176" width="280" height="10" fill="#463933"></rect>
+                    <!-- Laptop silhouette -->
+                    <rect x="46" y="118" width="112" height="72" rx="6" fill="#202124" stroke="#605650" stroke-width="2"></rect>
+                    <rect x="54" y="126" width="96" height="54" rx="2" fill="#2e3947"></rect>
+                    <rect x="64" y="138" width="52" height="5" rx="2.5" fill="#f08a5d"></rect>
+                    <rect x="64" y="149" width="72" height="4" rx="2" fill="#d9d2c5" opacity="0.7"></rect>
+                    <rect x="64" y="159" width="44" height="4" rx="2" fill="#d9d2c5" opacity="0.45"></rect>
+                    <path d="M32 190h140l10 10H22l10-10Z" fill="#3a3633"></path>
+                    <!-- Coffee mug + steam -->
+                    <rect x="192" y="156" width="38" height="40" rx="5" fill="#f4efe4"></rect>
+                    <path d="M230 165c11 0 11 20 0 20" fill="none" stroke="#f4efe4" stroke-width="5"></path>
+                    <path d="M204 146c-5-8 5-14 0-22M217 144c-5-8 5-14 0-22" fill="none" stroke="#fff6e8" stroke-width="2.5" stroke-linecap="round" opacity="0.75"></path>
+                    <!-- Window frame overlay -->
+                    <line x1="140" y1="0" x2="140" y2="176" stroke="#2b2421" stroke-width="4" opacity="0.35"></line>
+                  </svg>
+                </span>
+                <span class="polaroid-foot">
+                  <span class="polaroid-caption">Desk at dawn</span>
+                  <span class="polaroid-meta">
+                    <span>May &#8217;26</span>
+                    <span>01 / 05</span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Card 2 -->
+              <button type="button" class="polaroid-card" data-card-index="1" aria-label="Polaroid 2 of 5: Nandi hills ridge, March 2026. Activate to flip to next card.">
+                <span class="polaroid-photo polaroid-photo--ridge" aria-hidden="true">
+                  <svg viewBox="0 0 280 280" class="polaroid-svg">
+                    <defs>
+                      <linearGradient id="skyRidge" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#22354a"></stop>
+                        <stop offset="60%" stop-color="#5a768e"></stop>
+                        <stop offset="100%" stop-color="#dfad82"></stop>
+                      </linearGradient>
+                    </defs>
+                    <rect width="280" height="280" fill="url(#skyRidge)"></rect>
+                    <circle cx="96" cy="84" r="24" fill="#fde3b8" opacity="0.92"></circle>
+                    <path d="M0 170 L68 118 L138 158 L212 108 L280 156 L280 280 L0 280 Z" fill="#3b5367"></path>
+                    <path d="M0 202 L86 154 L168 192 L242 146 L280 176 L280 280 L0 280 Z" fill="#283a49"></path>
+                    <path d="M0 230 Q140 198 280 228 L280 280 L0 280 Z" fill="#1a242d"></path>
+                    <path d="M126 280 C138 242 174 238 186 218" fill="none" stroke="#f08a5d" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"></path>
+                  </svg>
+                </span>
+                <span class="polaroid-foot">
+                  <span class="polaroid-caption">Nandi hills ridge</span>
+                  <span class="polaroid-meta">
+                    <span>Mar &#8217;26</span>
+                    <span>02 / 05</span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Card 3 -->
+              <button type="button" class="polaroid-card" data-card-index="2" aria-label="Polaroid 3 of 5: Filter coffee ritual, January 2026. Activate to flip to next card.">
+                <span class="polaroid-photo polaroid-photo--coffee" aria-hidden="true">
+                  <svg viewBox="0 0 280 280" class="polaroid-svg">
+                    <defs>
+                      <linearGradient id="cafeBg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#5d3627"></stop>
+                        <stop offset="100%" stop-color="#2c1d18"></stop>
+                      </linearGradient>
+                    </defs>
+                    <rect width="280" height="280" fill="url(#cafeBg)"></rect>
+                    <circle cx="140" cy="144" r="88" fill="#8b5338" opacity="0.28"></circle>
+                    <ellipse cx="140" cy="212" rx="74" ry="18" fill="#1b120e" opacity="0.65"></ellipse>
+                    <!-- Brass davara & tumbler -->
+                    <path d="M98 188 h84 l-10 26 h-64 Z" fill="#d9a15b"></path>
+                    <path d="M108 118 h64 l-7 72 h-50 Z" fill="#e8ba77"></path>
+                    <ellipse cx="140" cy="118" rx="32" ry="7" fill="#5b3421"></ellipse>
+                    <ellipse cx="140" cy="118" rx="26" ry="4.5" fill="#d5b38c" opacity="0.85"></ellipse>
+                    <path d="M126 98 c-6-12 6-22 0-34 M142 94 c-6-12 6-22 0-34 M158 100 c-6-12 6-22 0-34" fill="none" stroke="#f7e7cf" stroke-width="2.6" stroke-linecap="round" opacity="0.72"></path>
+                  </svg>
+                </span>
+                <span class="polaroid-foot">
+                  <span class="polaroid-caption">Filter coffee ritual</span>
+                  <span class="polaroid-meta">
+                    <span>Jan &#8217;26</span>
+                    <span>03 / 05</span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Card 4 -->
+              <button type="button" class="polaroid-card" data-card-index="3" aria-label="Polaroid 4 of 5: Demo night slides, November 2025. Activate to flip to next card.">
+                <span class="polaroid-photo polaroid-photo--stage" aria-hidden="true">
+                  <svg viewBox="0 0 280 280" class="polaroid-svg">
+                    <defs>
+                      <linearGradient id="stageBg" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#222334"></stop>
+                        <stop offset="100%" stop-color="#141418"></stop>
+                      </linearGradient>
+                    </defs>
+                    <rect width="280" height="280" fill="url(#stageBg)"></rect>
+                    <polygon points="140,0 24,220 256,220" fill="#6f73b5" opacity="0.14"></polygon>
+                    <rect x="44" y="54" width="192" height="122" rx="8" fill="#f3efe6"></rect>
+                    <rect x="64" y="76" width="84" height="10" rx="5" fill="#2d3047"></rect>
+                    <rect x="64" y="96" width="152" height="6" rx="3" fill="#b7b1a6"></rect>
+                    <rect x="64" y="114" width="128" height="22" rx="11" fill="#f08a5d"></rect>
+                    <rect x="64" y="148" width="96" height="6" rx="3" fill="#cfc9be"></rect>
+                    <!-- Audience silhouettes -->
+                    <circle cx="62" cy="236" r="24" fill="#101012"></circle>
+                    <circle cx="140" cy="244" r="28" fill="#101012"></circle>
+                    <circle cx="218" cy="238" r="24" fill="#101012"></circle>
+                  </svg>
+                </span>
+                <span class="polaroid-foot">
+                  <span class="polaroid-caption">Demo night slides</span>
+                  <span class="polaroid-meta">
+                    <span>Nov &#8217;25</span>
+                    <span>04 / 05</span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Card 5 -->
+              <button type="button" class="polaroid-card" data-card-index="4" aria-label="Polaroid 5 of 5: Sketchbook margins, September 2025. Activate to flip to next card.">
+                <span class="polaroid-photo polaroid-photo--sketch" aria-hidden="true">
+                  <svg viewBox="0 0 280 280" class="polaroid-svg">
+                    <rect width="280" height="280" fill="#ebe3d2"></rect>
+                    <g stroke="#d2c7b1" stroke-width="1">
+                      <line x1="0" y1="56" x2="280" y2="56"></line>
+                      <line x1="0" y1="112" x2="280" y2="112"></line>
+                      <line x1="0" y1="168" x2="280" y2="168"></line>
+                      <line x1="0" y1="224" x2="280" y2="224"></line>
+                      <line x1="70" y1="0" x2="70" y2="280"></line>
+                      <line x1="140" y1="0" x2="140" y2="280"></line>
+                      <line x1="210" y1="0" x2="210" y2="280"></line>
+                    </g>
+                    <rect x="44" y="48" width="144" height="94" rx="8" fill="none" stroke="#2d2a26" stroke-width="2.4"></rect>
+                    <rect x="60" y="68" width="58" height="44" rx="4" fill="#f08a5d" opacity="0.82"></rect>
+                    <line x1="130" y1="76" x2="174" y2="76" stroke="#2d2a26" stroke-width="3" stroke-linecap="round"></line>
+                    <line x1="130" y1="90" x2="168" y2="90" stroke="#6c655c" stroke-width="2.5" stroke-linecap="round"></line>
+                    <line x1="130" y1="104" x2="158" y2="104" stroke="#6c655c" stroke-width="2.5" stroke-linecap="round"></line>
+                    <path d="M90 154 C112 192 162 198 214 176" fill="none" stroke="#f08a5d" stroke-width="3" stroke-linecap="round"></path>
+                    <circle cx="214" cy="176" r="18" fill="none" stroke="#2d2a26" stroke-width="2.4" stroke-dasharray="5 4"></circle>
+                    <!-- Pen -->
+                    <path d="M174 236 L246 190 L254 202 L182 248 L164 248 Z" fill="#232220"></path>
+                  </svg>
+                </span>
+                <span class="polaroid-foot">
+                  <span class="polaroid-caption">Sketchbook margins</span>
+                  <span class="polaroid-meta">
+                    <span>Sep &#8217;25</span>
+                    <span>05 / 05</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <div class="flip-hint" aria-hidden="true">
+              <span class="hand-note">Flip through</span>
+              <svg class="curly-arrow" viewBox="0 0 64 42" width="56" height="36" fill="none">
+                <path d="M4 34 C22 34 32 24 27 16 C23 10 15 16 20 22 C26 29 44 20 56 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                <path d="M47 6 L57 6 L55 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <p class="sr-only" id="polaroid-status" aria-live="polite">Showing photo 1 of 5: Desk at dawn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section class="section work-section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-heading">
+          <svg class="asterisk-icon" viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="14" y1="3" x2="14" y2="25"></line>
+            <line x1="3" y1="14" x2="25" y2="14"></line>
+            <line x1="6.2" y1="6.2" x2="21.8" y2="21.8"></line>
+            <line x1="21.8" y1="6.2" x2="6.2" y2="21.8"></line>
+          </svg>
+          <h2 id="work-heading">Selected work</h2>
+        </div>
+
+        <div class="work-grid">
+          <!-- Project 1: Slipbox -->
+          <article class="work-card">
+            <div class="work-stage work-stage--slate">
+              <div class="browser-mock">
+                <div class="browser-bar">
+                  <span class="browser-dot" aria-hidden="true"></span>
+                  <span class="browser-url">slipbox.example.com</span>
+                </div>
+                <div class="browser-body mock-slipbox" aria-hidden="true">
+                  <div class="mock-searchbar">
+                    <span class="mock-search-dot"></span>
+                    <span class="mock-search-text">&#8220;receipt cafe invoice&#8221;</span>
+                    <span class="mock-kbd">&#8984;K</span>
+                  </div>
+                  <div class="mock-cards-row">
+                    <div class="mock-mini-card">
+                      <span class="mock-pill mock-pill--coral">OCR match</span>
+                      <span class="mock-line mock-line--lg"></span>
+                      <span class="mock-line mock-line--sm"></span>
+                    </div>
+                    <div class="mock-mini-card">
+                      <span class="mock-pill">Note</span>
+                      <span class="mock-line mock-line--md"></span>
+                      <span class="mock-line mock-line--sm"></span>
+                    </div>
+                  </div>
+                  <div class="mock-footer-strip">
+                    <span>418 items indexed locally</span>
+                    <span>14 ms</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="work-meta mono-meta">Mac app &#183; 2026</p>
+            <h3 class="work-title">
+              <a href="#work" class="work-title-link" data-demo-note="Slipbox lives at slipbox.example.com (placeholder)">
+                Slipbox <span class="title-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </h3>
+            <p class="work-desc">
+              A private local library for screenshots, receipts, and code notes on your Mac. Find any saved clip by searching for a phrase you half-remember seeing in it.
+            </p>
+            <div class="work-links">
+              <a href="#work" class="text-link" data-demo-note="Demo link: slipbox.example.com">
+                <span>Visit site</span><span class="link-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+              <a href="#work" class="text-link text-link--icon" data-demo-note="Source repository placeholder for Slipbox">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.4a9.6 9.6 0 0 0-3.03 18.7c.48.09.66-.21.66-.46v-1.64c-2.68.58-3.25-1.14-3.25-1.14-.44-1.11-1.07-1.41-1.07-1.41-.87-.6.07-.59.07-.59.96.07 1.47.99 1.47.99.86 1.47 2.25 1.05 2.8.8.09-.62.34-1.05.61-1.29-2.14-.24-4.39-1.07-4.39-4.76 0-1.05.38-1.91.99-2.59-.1-.24-.43-1.22.09-2.55 0 0 .81-.26 2.64.99a9.2 9.2 0 0 1 4.82 0c1.83-1.25 2.64-.99 2.64-.99.52 1.33.19 2.31.09 2.55.62.68.99 1.54.99 2.59 0 3.7-2.25 4.52-4.4 4.75.35.3.66.89.66 1.8v2.67c0 .26.18.56.67.46A9.6 9.6 0 0 0 12 2.4Z"></path>
+                </svg>
+                <span>Source</span>
+              </a>
+            </div>
+
+            <details class="build-accordion">
+              <summary class="build-summary">
+                <span>Behind the build</span>
+                <span class="plus-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="build-content">
+                <dl class="build-facts">
+                  <div class="build-fact-row">
+                    <dt>Platform</dt>
+                    <dd>macOS 14+ (Swift, Vision OCR &amp; SQLite)</dd>
+                  </div>
+                  <div class="build-fact-row">
+                    <dt>Access</dt>
+                    <dd>Offline desktop build, zero cloud telemetry</dd>
+                  </div>
+                </dl>
+                <div class="build-notes">
+                  <p><strong>The problem:</strong> Screenshots and snippets pile up in untitled folders, making them vanish the moment you need them in a meeting.</p>
+                  <p><strong>The approach:</strong> Built a lightweight background watcher that runs Apple Vision OCR locally and indexes every word into FTS5 for sub-20ms lookup.</p>
+                  <p><strong>Trade-off:</strong> Deliberately omitted hosted sync so nothing leaves your disk; cross-machine sync relies on placing the vault inside your own folder sync.</p>
+                </div>
+              </div>
+            </details>
+
+            <details class="demo-accordion">
+              <summary class="demo-summary">
+                <span class="demo-label">Search the vault</span>
+                <span class="demo-right">
+                  <span class="demo-hint">Try Slipbox</span>
+                  <span class="plus-icon plus-icon--coral" aria-hidden="true">+</span>
+                </span>
+              </summary>
+              <div class="demo-panel" data-demo="slipbox">
+                <label class="sr-only" for="slipbox-query">Search sample notes</label>
+                <input type="search" id="slipbox-query" class="demo-input" placeholder="Try &ldquo;coffee&rdquo;, &ldquo;postgres&rdquo;, or &ldquo;flight&rdquo;...">
+                <ul class="demo-list" id="slipbox-results"></ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- Project 2: Kala UI -->
+          <article class="work-card">
+            <div class="work-stage work-stage--terracotta">
+              <div class="browser-mock">
+                <div class="browser-bar">
+                  <span class="browser-dot" aria-hidden="true"></span>
+                  <span class="browser-url">kala.example.com</span>
+                </div>
+                <div class="browser-body mock-kala" aria-hidden="true">
+                  <div class="mock-kala-top">
+                    <span class="mock-swatch mock-swatch--coral"></span>
+                    <span class="mock-swatch mock-swatch--cream"></span>
+                    <span class="mock-swatch mock-swatch--sage"></span>
+                    <span class="mock-badge-pill">28 primitives</span>
+                  </div>
+                  <div class="mock-kala-grid">
+                    <div class="mock-tile">
+                      <span class="mock-toggle"></span>
+                      <span class="mock-line mock-line--sm"></span>
+                    </div>
+                    <div class="mock-tile">
+                      <span class="mock-btn-mini">Copy CSS</span>
+                    </div>
+                  </div>
+                  <div class="mock-code-bar">
+                    <code>--radius-card: 16px;</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="work-meta mono-meta">Component library &#183; 2026</p>
+            <h3 class="work-title">
+              <a href="#work" class="work-title-link" data-demo-note="Kala UI lives at kala.example.com (placeholder)">
+                Kala UI <span class="title-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </h3>
+            <p class="work-desc">
+              An open-source kit of tactile interface primitives for web builders and AI prototypes. Preview states live, then paste clean CSS directly into your project.
+            </p>
+            <div class="work-links">
+              <a href="#work" class="text-link" data-demo-note="Demo link: kala.example.com">
+                <span>Visit site</span><span class="link-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+              <a href="#work" class="text-link text-link--icon" data-demo-note="Source repository placeholder for Kala UI">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.4a9.6 9.6 0 0 0-3.03 18.7c.48.09.66-.21.66-.46v-1.64c-2.68.58-3.25-1.14-3.25-1.14-.44-1.11-1.07-1.41-1.07-1.41-.87-.6.07-.59.07-.59.96.07 1.47.99 1.47.99.86 1.47 2.25 1.05 2.8.8.09-.62.34-1.05.61-1.29-2.14-.24-4.39-1.07-4.39-4.76 0-1.05.38-1.91.99-2.59-.1-.24-.43-1.22.09-2.55 0 0 .81-.26 2.64.99a9.2 9.2 0 0 1 4.82 0c1.83-1.25 2.64-.99 2.64-.99.52 1.33.19 2.31.09 2.55.62.68.99 1.54.99 2.59 0 3.7-2.25 4.52-4.4 4.75.35.3.66.89.66 1.8v2.67c0 .26.18.56.67.46A9.6 9.6 0 0 0 12 2.4Z"></path>
+                </svg>
+                <span>Source</span>
+              </a>
+            </div>
+
+            <details class="build-accordion">
+              <summary class="build-summary">
+                <span>Behind the build</span>
+                <span class="plus-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="build-content">
+                <dl class="build-facts">
+                  <div class="build-fact-row">
+                    <dt>Platform</dt>
+                    <dd>HTML5, Modern CSS &amp; Vanilla JS</dd>
+                  </div>
+                  <div class="build-fact-row">
+                    <dt>Access</dt>
+                    <dd>Open source (MIT), copy-paste ready</dd>
+                  </div>
+                </dl>
+                <div class="build-notes">
+                  <p><strong>The problem:</strong> Reaching for a heavy UI package on a weekend prototype brings dozens of transitive dependencies and generic gray defaults.</p>
+                  <p><strong>The approach:</strong> Authored 28 self-contained components around native dialogs, details, and CSS variables so every token is readable in one file.</p>
+                  <p><strong>Trade-off:</strong> Copy-paste ownership means no automatic minor-version upgrades, keeping each consuming codebase completely decoupled.</p>
+                </div>
+              </div>
+            </details>
+
+            <details class="demo-accordion">
+              <summary class="demo-summary">
+                <span class="demo-label">Compose a token badge</span>
+                <span class="demo-right">
+                  <span class="demo-hint">Try Kala UI</span>
+                  <span class="plus-icon plus-icon--coral" aria-hidden="true">+</span>
+                </span>
+              </summary>
+              <div class="demo-panel" data-demo="kala">
+                <div class="demo-controls" role="group" aria-label="Choose accent color">
+                  <button type="button" class="demo-chip is-active" data-kala-tone="#f08a5d" data-kala-name="Coral">Coral</button>
+                  <button type="button" class="demo-chip" data-kala-tone="#6fb396" data-kala-name="Sage">Sage</button>
+                  <button type="button" class="demo-chip" data-kala-tone="#d9a45b" data-kala-name="Ochre">Ochre</button>
+                </div>
+                <div class="kala-preview" id="kala-preview">
+                  <span class="kala-badge" id="kala-badge">Ready to ship</span>
+                  <code class="kala-code" id="kala-code">--accent: #f08a5d;</code>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <!-- Project 3: Bazaar Atlas -->
+          <article class="work-card">
+            <div class="work-stage work-stage--brown">
+              <div class="browser-mock">
+                <div class="browser-bar">
+                  <span class="browser-dot" aria-hidden="true"></span>
+                  <span class="browser-url">atlas.example.com</span>
+                </div>
+                <div class="browser-body mock-atlas" aria-hidden="true">
+                  <div class="mock-atlas-head">
+                    <span class="mock-serif-mini">Field Index &#183; 42 Presses</span>
+                    <span class="mock-lang-pills">EN / KN</span>
+                  </div>
+                  <div class="mock-atlas-rows">
+                    <div class="mock-atlas-row"><span>01</span><span>Chikpet Letterpress</span><span>1964</span></div>
+                    <div class="mock-atlas-row"><span>02</span><span>Malleshwaram Bindery</span><span>1978</span></div>
+                    <div class="mock-atlas-row"><span>03</span><span>Deccan Woodblock Co.</span><span>1983</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="work-meta mono-meta">Website &amp; Archive &#183; 2026</p>
+            <h3 class="work-title">
+              <a href="#work" class="work-title-link" data-demo-note="Bazaar Atlas lives at atlas.example.com (placeholder)">
+                Bazaar Atlas <span class="title-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </h3>
+            <p class="work-desc">
+              A bilingual field archive for independent printmakers and bookbinders across southern India. Readers can explore 42 studio profiles with transliterated notes.
+            </p>
+            <div class="work-links">
+              <a href="#work" class="text-link" data-demo-note="Demo link: atlas.example.com">
+                <span>View project</span><span class="link-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+
+            <details class="build-accordion">
+              <summary class="build-summary">
+                <span>Behind the build</span>
+                <span class="plus-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="build-content">
+                <dl class="build-facts">
+                  <div class="build-fact-row">
+                    <dt>Platform</dt>
+                    <dd>Static Archive &amp; JSON Index</dd>
+                  </div>
+                  <div class="build-fact-row">
+                    <dt>Access</dt>
+                    <dd>Public community directory</dd>
+                  </div>
+                </dl>
+                <div class="build-notes">
+                  <p><strong>The problem:</strong> Family-run presses and hand-binders rarely appear in map listings, and community interviews lived in scattered PDFs.</p>
+                  <p><strong>The approach:</strong> Organized oral histories into a compact static archive with instant script toggling that loads quickly even on patchy mobile data.</p>
+                  <p><strong>Trade-off:</strong> Kept submissions editorial rather than crowdsourced live, avoiding moderation overhead while preserving accurate workshop histories.</p>
+                </div>
+              </div>
+            </details>
+
+            <details class="demo-accordion">
+              <summary class="demo-summary">
+                <span class="demo-label">Browse the field notes</span>
+                <span class="demo-right">
+                  <span class="demo-hint">Switch scripts</span>
+                  <span class="plus-icon plus-icon--coral" aria-hidden="true">+</span>
+                </span>
+              </summary>
+              <div class="demo-panel" data-demo="atlas">
+                <div class="demo-controls" role="group" aria-label="Choose script">
+                  <button type="button" class="demo-chip is-active" data-atlas-lang="en">English</button>
+                  <button type="button" class="demo-chip" data-atlas-lang="tr">Transliterated</button>
+                </div>
+                <ul class="demo-list" id="atlas-list"></ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- Project 4: WattLedger -->
+          <article class="work-card">
+            <div class="work-stage work-stage--teal">
+              <div class="browser-mock">
+                <div class="browser-bar">
+                  <span class="browser-dot" aria-hidden="true"></span>
+                  <span class="browser-url">wattledger.example.com</span>
+                </div>
+                <div class="browser-body mock-watt" aria-hidden="true">
+                  <div class="mock-watt-card">
+                    <span class="mock-watt-label">Est. 2-year total</span>
+                    <span class="mock-watt-price">$1,420</span>
+                    <span class="mock-watt-sub">Includes tariff &amp; import duty across 18 cities</span>
+                  </div>
+                  <div class="mock-watt-bars">
+                    <span style="width: 78%"></span>
+                    <span style="width: 56%"></span>
+                    <span style="width: 92%"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="work-meta mono-meta">Product &#183; 2025</p>
+            <h3 class="work-title">
+              <a href="#work" class="work-title-link" data-demo-note="WattLedger lives at wattledger.example.com (placeholder)">
+                WattLedger <span class="title-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </h3>
+            <p class="work-desc">
+              See what the same workstation, inverter, or studio monitor actually costs to buy and run across 18 cities. Normalizes local power tariffs into one currency.
+            </p>
+            <div class="work-links">
+              <a href="#work" class="text-link" data-demo-note="Demo link: wattledger.example.com">
+                <span>View project</span><span class="link-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+
+            <details class="build-accordion">
+              <summary class="build-summary">
+                <span>Behind the build</span>
+                <span class="plus-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="build-content">
+                <dl class="build-facts">
+                  <div class="build-fact-row">
+                    <dt>Platform</dt>
+                    <dd>Client-side Web Calculator</dd>
+                  </div>
+                  <div class="build-fact-row">
+                    <dt>Access</dt>
+                    <dd>Free public comparator</dd>
+                  </div>
+                </dl>
+                <div class="build-notes">
+                  <p><strong>The problem:</strong> Retail prices conceal steep regional gaps in import tax, warranty coverage, and residential kilowatt-hour tariffs.</p>
+                  <p><strong>The approach:</strong> Structured quarterly tariff tables and hardware baselines into a fast client-side comparison matrix with currency conversion.</p>
+                  <p><strong>Trade-off:</strong> Uses curated weekly price snapshots instead of brittle live scrapers, favoring trustworthy baselines over minute-by-minute noise.</p>
+                </div>
+              </div>
+            </details>
+
+            <details class="demo-accordion">
+              <summary class="demo-summary">
+                <span class="demo-label">Compare regional totals</span>
+                <span class="demo-right">
+                  <span class="demo-hint">Four cities</span>
+                  <span class="plus-icon plus-icon--coral" aria-hidden="true">+</span>
+                </span>
+              </summary>
+              <div class="demo-panel" data-demo="watt">
+                <div class="demo-controls" role="group" aria-label="Select city">
+                  <button type="button" class="demo-chip is-active" data-watt-city="bengaluru">Bengaluru</button>
+                  <button type="button" class="demo-chip" data-watt-city="tokyo">Tokyo</button>
+                  <button type="button" class="demo-chip" data-watt-city="berlin">Berlin</button>
+                  <button type="button" class="demo-chip" data-watt-city="austin">Austin</button>
+                </div>
+                <div class="watt-readout" id="watt-readout"></div>
+              </div>
+            </details>
+          </article>
+
+          <!-- Project 5: Full-Width Card (SchemaMint) -->
+          <article class="work-card work-card--wide">
+            <div class="work-stage work-stage--purple">
+              <div class="browser-mock browser-mock--wide">
+                <div class="browser-bar">
+                  <span class="browser-dot" aria-hidden="true"></span>
+                  <span class="browser-url">schemamint.example.com</span>
+                </div>
+                <div class="browser-body mock-schema" aria-hidden="true">
+                  <div class="mock-schema-pane">
+                    <span class="mock-pane-label">INPUT JSON</span>
+                    <pre class="mock-pre">{
+  "id": "ord_942",
+  "paid": true,
+  "items": [{ "sku": "K-12", "qty": 2 }]
+}</pre>
+                  </div>
+                  <div class="mock-schema-pane mock-schema-pane--out">
+                    <span class="mock-pane-label">GENERATED TYPES</span>
+                    <pre class="mock-pre">export interface OrderPayload {
+  id: string;
+  paid: boolean;
+  items: Array&lt;{ sku: string; qty: number }&gt;;
+}</pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="work-meta mono-meta">Open source &#183; 2025</p>
+            <h3 class="work-title">
+              <a href="#work" class="work-title-link" data-demo-note="SchemaMint lives at schemamint.example.com (placeholder)">
+                SchemaMint <span class="title-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </h3>
+            <p class="work-desc">
+              Built to remove a repetitive ten-minute chore when wiring up third-party APIs. Paste any raw JSON payload and get strict TypeScript interfaces right in your browser.
+            </p>
+            <div class="work-links">
+              <a href="#work" class="text-link" data-demo-note="Demo link: schemamint.example.com">
+                <span>Visit site</span><span class="link-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+              <a href="#work" class="text-link text-link--icon" data-demo-note="Source repository placeholder for SchemaMint">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.4a9.6 9.6 0 0 0-3.03 18.7c.48.09.66-.21.66-.46v-1.64c-2.68.58-3.25-1.14-3.25-1.14-.44-1.11-1.07-1.41-1.07-1.41-.87-.6.07-.59.07-.59.96.07 1.47.99 1.47.99.86 1.47 2.25 1.05 2.8.8.09-.62.34-1.05.61-1.29-2.14-.24-4.39-1.07-4.39-4.76 0-1.05.38-1.91.99-2.59-.1-.24-.43-1.22.09-2.55 0 0 .81-.26 2.64.99a9.2 9.2 0 0 1 4.82 0c1.83-1.25 2.64-.99 2.64-.99.52 1.33.19 2.31.09 2.55.62.68.99 1.54.99 2.59 0 3.7-2.25 4.52-4.4 4.75.35.3.66.89.66 1.8v2.67c0 .26.18.56.67.46A9.6 9.6 0 0 0 12 2.4Z"></path>
+                </svg>
+                <span>Source</span>
+              </a>
+            </div>
+
+            <details class="build-accordion">
+              <summary class="build-summary">
+                <span>Behind the build</span>
+                <span class="plus-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="build-content">
+                <dl class="build-facts">
+                  <div class="build-fact-row">
+                    <dt>Platform</dt>
+                    <dd>Zero-backend Browser Utility</dd>
+                  </div>
+                  <div class="build-fact-row">
+                    <dt>Access</dt>
+                    <dd>Open source (MIT)</dd>
+                  </div>
+                </dl>
+                <div class="build-notes">
+                  <p><strong>The problem:</strong> Hand-typing interfaces for undocumented webhook responses introduces subtle optionality bugs whenever nested payloads drift.</p>
+                  <p><strong>The approach:</strong> Wrote a pure JavaScript structural inferrer that walks nested arrays and objects in under 5ms, emitting clean TypeScript declarations.</p>
+                  <p><strong>Trade-off:</strong> Everything runs strictly client-side with no cloud persistence, which keeps sensitive payloads private while keeping share links compact.</p>
+                </div>
+              </div>
+            </details>
+
+            <details class="demo-accordion">
+              <summary class="demo-summary">
+                <span class="demo-label">Try SchemaMint</span>
+                <span class="demo-right">
+                  <span class="demo-hint">Live in your browser</span>
+                  <span class="plus-icon plus-icon--coral" aria-hidden="true">+</span>
+                </span>
+              </summary>
+              <div class="demo-panel demo-panel--wide" data-demo="schemamint">
+                <div class="demo-controls" role="group" aria-label="Load sample JSON">
+                  <button type="button" class="demo-chip is-active" data-schema-preset="profile">Profile payload</button>
+                  <button type="button" class="demo-chip" data-schema-preset="release">Release payload</button>
+                </div>
+                <div class="schema-split">
+                  <div>
+                    <label class="demo-field-label" for="schema-input">JSON input</label>
+                    <textarea id="schema-input" class="demo-textarea" rows="5" spellcheck="false"></textarea>
+                  </div>
+                  <div>
+                    <span class="demo-field-label">TypeScript output</span>
+                    <pre class="demo-output" id="schema-output"></pre>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- More projects (7) -->
+        <details class="more-accordion">
+          <summary class="more-summary">
+            <span class="more-title">More projects <span class="mono-meta more-count">(7)</span></span>
+            <span class="plus-icon" aria-hidden="true">+</span>
+          </summary>
+          <ul class="more-list">
+            <li class="more-item">
+              <span class="more-name">Loomdiff</span>
+              <span class="more-desc">Visual layout regression checker for static sites that runs in a single terminal pass.</span>
+              <span class="mono-meta more-year">2026</span>
+            </li>
+            <li class="more-item">
+              <span class="more-name">ChaiTimer</span>
+              <span class="more-desc">Minimal menubar Pomodoro and tea-steep timer with synthesized warm bell chimes.</span>
+              <span class="mono-meta more-year">2025</span>
+            </li>
+            <li class="more-item">
+              <span class="more-name">TallyDeck</span>
+              <span class="more-desc">Keyboard-first expense splitter for weekend road trips and shared studio equipment.</span>
+              <span class="mono-meta more-year">2025</span>
+            </li>
+            <li class="more-item">
+              <span class="more-name">Inkwell RSS</span>
+              <span class="more-desc">Calm morning digest reader that bundles subscribed blogs into one printable broadsheet.</span>
+              <span class="mono-meta more-year">2024</span>
+            </li>
+            <li class="more-item">
+              <span class="more-name">GridNote</span>
+              <span class="more-desc">Local-first markdown outliner with spatial card pinning and plain-file backups.</span>
+              <span class="mono-meta more-year">2024</span>
+            </li>
+            <li class="more-item">
+              <span class="more-name">FontProbe</span>
+              <span class="more-desc">Tiny bookmarklet for inspecting rendered line-height, tracking, and fallback stacks.</span>
+              <span class="mono-meta more-year">2023</span>
+            </li>
+            <li class="more-item">
+              <span class="more-name">MonsoonLog</span>
+              <span class="more-desc">Micro weather journal pairing daily rainfall bars with short personal field notes.</span>
+              <span class="mono-meta more-year">2023</span>
+            </li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section class="section about-section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-heading">
+          <svg class="asterisk-icon" viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="14" y1="3" x2="14" y2="25"></line>
+            <line x1="3" y1="14" x2="25" y2="14"></line>
+            <line x1="6.2" y1="6.2" x2="21.8" y2="21.8"></line>
+            <line x1="21.8" y1="6.2" x2="6.2" y2="21.8"></line>
+          </svg>
+          <h2 id="about-heading">About me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="about-lead">
+              I&#8217;m Aarav Rao. I&#8217;ve been building software since 2018, usually because I caught myself repeating the same tedious errand twice.
+            </p>
+            <p>
+              I could always remember a phrase from a saved receipt or note, never the filename I gave it. So I built <a href="#work" class="inline-link">Slipbox</a> to let me search my own archive by memory.
+            </p>
+            <p>
+              Sometimes the spark belongs to the neighborhood. A group of independent letterpress studios needed a calm bilingual catalog to share their craft, which grew into <a href="#work" class="inline-link">Bazaar Atlas</a>.
+            </p>
+            <p>
+              These days I&#8217;m a staff product engineer at <a href="#contact" class="inline-link" data-demo-note="Northwind Labs (fictional studio placeholder)">Northwind Labs</a>, focusing on local-first AI tools and fast web interfaces.
+            </p>
+          </div>
+
+          <figure class="about-media">
+            <div class="media-frame media-frame--talk">
+              <svg viewBox="0 0 560 350" class="scene-svg" role="img" aria-label="Illustration of a developer demoing RouteCraft on a bright projector screen at a community meetup">
+                <defs>
+                  <linearGradient id="talkRoom" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#222520"></stop>
+                    <stop offset="100%" stop-color="#151714"></stop>
+                  </linearGradient>
+                  <linearGradient id="screenGlow" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f7f4ec"></stop>
+                    <stop offset="100%" stop-color="#e5dfd3"></stop>
+                  </linearGradient>
+                  <linearGradient id="ctaGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#5d78c4"></stop>
+                    <stop offset="100%" stop-color="#8c71c7"></stop>
+                  </linearGradient>
+                </defs>
+                <rect width="560" height="350" fill="url(#talkRoom)"></rect>
+                <!-- Foliage wall hint left & bottom -->
+                <g fill="#2b3a29" opacity="0.65">
+                  <circle cx="38" cy="70" r="34"></circle>
+                  <circle cx="72" cy="118" r="28"></circle>
+                  <circle cx="42" cy="182" r="38"></circle>
+                  <circle cx="48" cy="264" r="44"></circle>
+                  <circle cx="520" cy="274" r="46"></circle>
+                </g>
+                <!-- Projector screen -->
+                <rect x="112" y="14" width="424" height="248" rx="6" fill="url(#screenGlow)"></rect>
+                <text x="324" y="64" text-anchor="middle" fill="#4f63b6" font-family="Georgia, serif" font-size="24" font-weight="700">RouteCraft</text>
+                <text x="324" y="84" text-anchor="middle" fill="#827c72" font-family="system-ui, sans-serif" font-size="11">Offline Weekend Itinerary Assistant</text>
+                <rect x="210" y="114" width="228" height="26" rx="13" fill="url(#ctaGrad)"></rect>
+                <text x="324" y="131" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">PLAN SCENIC ROUTE &#8594;</text>
+                <rect x="248" y="160" width="152" height="8" rx="4" fill="#d4cdc0"></rect>
+                <rect x="272" y="178" width="104" height="6" rx="3" fill="#ddd7cb"></rect>
+                <!-- Speaker + lectern -->
+                <circle cx="136" cy="132" r="22" fill="#2c2724"></circle>
+                <path d="M98 242 C98 184 114 162 138 162 C164 162 178 184 178 242 Z" fill="#252423"></path>
+                <text x="138" y="212" text-anchor="middle" fill="#e8e2d5" font-family="system-ui, sans-serif" font-size="16" font-weight="700">08</text>
+                <rect x="116" y="240" width="96" height="8" rx="3" fill="#dcd6ca"></rect>
+                <rect x="158" y="248" width="12" height="90" fill="#a8a196"></rect>
+                <!-- Laptop on lectern -->
+                <polygon points="150,240 198,240 208,214 162,214" fill="#8d8a84"></polygon>
+                <!-- Foreground audience silhouettes -->
+                <ellipse cx="98" cy="340" rx="54" ry="44" fill="#181816"></ellipse>
+                <ellipse cx="386" cy="348" rx="68" ry="42" fill="#181816"></ellipse>
+              </svg>
+            </div>
+            <figcaption class="media-caption">Demoing RouteCraft, an offline trip planner</figcaption>
+          </figure>
+        </div>
+
+        <!-- GitHub Activity Strip -->
+        <div class="github-activity">
+          <div class="activity-summary">
+            <p class="mono-meta activity-eyebrow">GITHUB ACTIVITY</p>
+            <p class="activity-count">107 commits</p>
+            <p class="activity-sub">
+              Across <a href="#work" class="inline-link">Slipbox</a> and <a href="#work" class="inline-link">Kala UI</a>
+            </p>
+          </div>
+
+          <div class="activity-chart-wrap">
+            <div
+              class="activity-chart"
+              id="activity-chart"
+              role="img"
+              aria-label="30-day commit bar chart totaling 107 commits from 12 Nov 2026 to 11 Dec 2026"
+            ></div>
+            <div class="activity-dates">
+              <span class="mono-meta">12 Nov 2026</span>
+              <span class="mono-meta activity-hover-note" id="activity-hover-note" aria-live="polite"></span>
+              <span class="mono-meta">11 Dec 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outside Work -->
+    <section class="section outside-section" id="outside" aria-labelledby="outside-heading">
+      <div class="container">
+        <div class="section-heading">
+          <svg class="asterisk-icon" viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="14" y1="3" x2="14" y2="25"></line>
+            <line x1="3" y1="14" x2="25" y2="14"></line>
+            <line x1="6.2" y1="6.2" x2="21.8" y2="21.8"></line>
+            <line x1="21.8" y1="6.2" x2="6.2" y2="21.8"></line>
+          </svg>
+          <h2 id="outside-heading">Outside work</h2>
+        </div>
+
+        <div class="outside-grid">
+          <figure class="outside-card">
+            <div class="media-frame media-frame--wide">
+              <svg viewBox="0 0 680 460" class="scene-svg" role="img" aria-label="Sunset illustration of a touring motorcycle parked beside a lakeside ridge road">
+                <defs>
+                  <linearGradient id="sunsetSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f2a25c"></stop>
+                    <stop offset="48%" stop-color="#e39e6d"></stop>
+                    <stop offset="100%" stop-color="#9e7f76"></stop>
+                  </linearGradient>
+                  <linearGradient id="lakeWater" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#cfa58a"></stop>
+                    <stop offset="100%" stop-color="#6e5c55"></stop>
+                  </linearGradient>
+                </defs>
+                <rect width="680" height="460" fill="url(#sunsetSky)"></rect>
+                <!-- Glowing low sun -->
+                <circle cx="302" cy="54" r="32" fill="#fff4cf" opacity="0.92"></circle>
+                <circle cx="302" cy="54" r="68" fill="#ffd99a" opacity="0.28"></circle>
+                <!-- Layered ridges -->
+                <path d="M0 218 L156 126 L296 154 L478 88 L680 186 L680 250 L0 250 Z" fill="#9a7565" opacity="0.72"></path>
+                <path d="M0 242 L210 188 L420 226 L680 174 L680 264 L0 264 Z" fill="#7c6055" opacity="0.82"></path>
+                <!-- Lake -->
+                <rect x="0" y="252" width="680" height="72" fill="url(#lakeWater)"></rect>
+                <line x1="258" y1="274" x2="346" y2="274" stroke="#f8d8a8" stroke-width="3" opacity="0.65"></line>
+                <line x1="274" y1="290" x2="332" y2="290" stroke="#f8d8a8" stroke-width="2" opacity="0.45"></line>
+                <!-- Stone ledge & gravel pull-off -->
+                <rect x="0" y="316" width="680" height="62" fill="#5e544e"></rect>
+                <rect x="0" y="378" width="680" height="82" fill="#3a332f"></rect>
+                <!-- Stylized cruiser motorcycle silhouette -->
+                <g fill="none" stroke="#1f1c1a" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="242" cy="368" r="46" stroke-width="11" fill="#2c2725" fill-opacity="0.35"></circle>
+                  <circle cx="426" cy="368" r="44" stroke-width="11" fill="#2c2725" fill-opacity="0.35"></circle>
+                  <circle cx="242" cy="368" r="14" stroke="#7d7269" stroke-width="4"></circle>
+                  <circle cx="426" cy="368" r="14" stroke="#7d7269" stroke-width="4"></circle>
+                  <!-- Frame & tank -->
+                  <path d="M242 368 L294 294 L396 312 L426 368" stroke-width="9"></path>
+                  <path d="M274 282 C292 260 338 262 356 290 L282 298 Z" fill="#463830" stroke="#1f1c1a" stroke-width="5"></path>
+                  <path d="M348 298 L412 296 L422 312 L346 314 Z" fill="#2b2522" stroke="#1f1c1a" stroke-width="4"></path>
+                  <!-- Fork & headlamp -->
+                  <line x1="242" y1="368" x2="272" y2="246" stroke-width="8"></line>
+                  <line x1="250" y1="252" x2="294" y2="242" stroke-width="6"></line>
+                  <circle cx="248" cy="272" r="11" fill="#e6cfa7" stroke="#1f1c1a" stroke-width="4"></circle>
+                  <!-- Exhaust -->
+                  <line x1="316" y1="372" x2="462" y2="364" stroke="#857b72" stroke-width="7"></line>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="outside-caption">
+              When I&#8217;m away from the keyboard, I&#8217;m usually riding out past the city hills. Quiet dawn roads are where I do my clearest thinking.
+            </figcaption>
+          </figure>
+
+          <figure class="outside-card">
+            <div class="media-frame media-frame--narrow" id="billiards-card">
+              <svg viewBox="0 0 360 460" class="scene-svg" role="img" aria-label="Green felt billiards table illustration with cue balls under warm hall lighting">
+                <defs>
+                  <linearGradient id="hallWall" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3c4246"></stop>
+                    <stop offset="100%" stop-color="#1d2224"></stop>
+                  </linearGradient>
+                  <linearGradient id="feltGreen" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#58b947"></stop>
+                    <stop offset="55%" stop-color="#3b9a34"></stop>
+                    <stop offset="100%" stop-color="#1d5b20"></stop>
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="460" fill="url(#hallWall)"></rect>
+                <!-- Overhead table lamp -->
+                <polygon points="108,0 252,0 290,56 70,56" fill="#e5e8df" opacity="0.9"></polygon>
+                <ellipse cx="180" cy="56" rx="110" ry="12" fill="#ffffff" opacity="0.45"></ellipse>
+                <!-- Rail & green baize perspective -->
+                <polygon points="0,164 360,164 360,460 0,460" fill="url(#feltGreen)"></polygon>
+                <rect x="0" y="154" width="360" height="14" fill="#2c241f"></rect>
+                <!-- Pocket shadow foreground -->
+                <path d="M240 460 Q290 360 360 388 L360 460 Z" fill="#112412" opacity="0.72"></path>
+                <!-- Billiard balls -->
+                <g class="pool-ball-group">
+                  <circle cx="96" cy="182" r="14" fill="#d94f3d"></circle>
+                  <circle cx="134" cy="180" r="14" fill="#e8c24a"></circle>
+                  <circle cx="242" cy="186" r="13" fill="#466fc7"></circle>
+                  <g class="cue-target-ball">
+                    <circle cx="184" cy="242" r="26" fill="#243a6e"></circle>
+                    <ellipse cx="176" cy="232" rx="9" ry="6" fill="#ffffff" opacity="0.75"></ellipse>
+                    <circle cx="188" cy="246" r="9" fill="#f7f4ec"></circle>
+                    <text x="188" y="250" text-anchor="middle" fill="#181816" font-family="system-ui, sans-serif" font-size="11" font-weight="700">2</text>
+                  </g>
+                </g>
+                <!-- Wooden cue tip -->
+                <line x1="12" y1="322" x2="146" y2="256" stroke="#d5b182" stroke-width="7" stroke-linecap="round" class="pool-cue"></line>
+                <line x1="138" y1="260" x2="148" y2="255" stroke="#53a4d9" stroke-width="7" stroke-linecap="round"></line>
+              </svg>
+
+              <button
+                type="button"
+                class="play-pill-btn"
+                id="clip-play-btn"
+                aria-pressed="false"
+                aria-label="Play billiards clip preview"
+              >
+                <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <polygon points="7,5 19,12 7,19"></polygon>
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                  <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+                </svg>
+              </button>
+            </div>
+            <figcaption class="outside-caption">
+              I love a good frame of billiards. My opponents usually ask for a rematch.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-cta">
+        <div class="say-hello-wrap" aria-hidden="true">
+          <span class="say-hello-text">Say hello</span>
+          <svg class="say-hello-arrow" viewBox="0 0 64 46" width="54" height="38" fill="none">
+            <path d="M4 12 C26 6 42 18 32 28 C24 34 18 24 26 19 C35 14 48 22 50 38" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
+            <path d="M42 32 L50 40 L56 30" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+
+        <a href="#contact" class="footer-email" id="footer-email" aria-label="Copy email address hello@example.com">
+          <span class="footer-email-text">hello@example.com</span>
+          <span class="footer-email-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+
+        <button type="button" class="copy-email-btn" id="copy-email-btn">
+          <svg class="copy-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copy-email-label">Copy email</span>
+        </button>
+
+        <nav class="footer-socials" aria-label="Social links">
+          <a href="#contact" class="social-link" data-demo-note="Instagram placeholder (example.com)">Instagram <span aria-hidden="true">&#8599;</span></a>
+          <a href="#contact" class="social-link" data-demo-note="X profile placeholder (example.com)">X <span aria-hidden="true">&#8599;</span></a>
+          <a href="#contact" class="social-link" data-demo-note="LinkedIn placeholder (example.com)">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+          <a href="#contact" class="social-link" data-demo-note="GitHub placeholder (example.com)">GitHub <span aria-hidden="true">&#8599;</span></a>
+          <a href="#contact" class="social-link" data-demo-note="Telegram placeholder (example.com)">Telegram <span aria-hidden="true">&#8599;</span></a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <a href="#top" class="brand-mark brand-mark--sm" aria-label="Aarav Rao, back to top">
+          <span class="brand-script" aria-hidden="true">ar</span><span class="brand-dot" aria-hidden="true">.</span>
+        </a>
+        <p class="footer-copy">&#169; 2026 Aarav Rao</p>
+        <a href="#top" class="back-to-top">Back to top <span aria-hidden="true">&#8593;</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="status-toast" id="status-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
