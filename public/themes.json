@@ -1,13 +1,33 @@
 {
-  "count": 22,
+  "count": 23,
   "categories": [
     "Archive",
     "Directory",
     "Documentation",
+    "Editorial/Newsletter",
     "Portfolio",
     "Storefront"
   ],
   "themes": [
+    {
+      "slug": "signal-ledger",
+      "name": "Signal Ledger",
+      "description": "A warm cream broadsheet editorial newsletter theme featuring a centered geometric monogram masthead, weekly synthesis bar, 2fr/1fr hero with a CSS starfield horizon visual and 'The Week in 60 Seconds' ranked briefing panel, five numbered Confirmed picks with expandable notes, a latest daily edition grid, explore cards, earlier editions list, and a validated 5-minute briefing signup with dark reading mode.",
+      "category": "Editorial/Newsletter",
+      "tags": [
+        "editorial",
+        "newsletter",
+        "broadsheet",
+        "serif",
+        "dark-mode",
+        "weekly-digest",
+        "no-dependencies"
+      ],
+      "preview": "themes/signal-ledger/img/preview.png",
+      "path": "themes/signal-ledger/",
+      "sourceNote": "Original self-contained editorial newsletter theme for fictional publication Signal Ledger covering invented companies and products (Northbeam Aurora, Helios Labs Forge 2.4, Vectorly Mesh, Cinder AI Foundry 32B, Orbitworks Relay v2, Paperplane Canvas, Lumenfield Prism, Kestrel Cloud, Marigold Labs, Trellis Data, and Quartzline). All branding, artwork, metrics, dates, and copy are original placeholder content with zero external URLs.",
+      "createdAt": "2026-12-14"
+    },
     {
       "slug": "polaroid-portfolio",
       "name": "Polaroid Portfolio",

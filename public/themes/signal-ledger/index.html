@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("signal-ledger-color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (err) {
+      /* Ignore storage access restrictions */
+    }
+  </script>
+  <title>Signal Ledger — Weekly Technology Releases, Written Up and Sourced</title>
+  <meta name="description" content="The week's major technology releases, written up and sourced. Issue 48: 1 to 5 December 2026 covering 74 verified launches.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container top-bar">
+      <div class="top-bar-left">
+        <a
+          href="#edition-nov-23"
+          class="pill-button pill-outline back-edition-pill"
+          data-highlight-target="edition-nov-23"
+          aria-label="Previous weekly edition: 23 to 27 Nov"
+        >
+          <span class="back-arrow" aria-hidden="true">&#8592;</span>
+          <span class="back-edition-label">23 to 27 Nov</span>
+        </a>
+      </div>
+
+      <nav class="top-bar-right" aria-label="Primary navigation">
+        <a href="#ranked-picks" class="nav-link nav-desktop-only">Weekly</a>
+        <a href="#earlier-editions" class="nav-link nav-keep-mobile">Archive</a>
+        <a href="#explore" class="nav-link nav-desktop-only">About</a>
+
+        <a href="#newsletter" class="pill-button pill-accent join-list-pill" data-focus-email="true">
+          <svg class="icon-svg" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="15" height="11" rx="2"></rect>
+            <path d="M3.2 5.6L10 10.6l6.8-5"></path>
+          </svg>
+          <span>Join list</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-circle nav-desktop-only"
+          id="rss-button"
+          aria-label="Copy RSS feed address"
+          title="Copy RSS feed address"
+        >
+          <svg class="icon-svg" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="5.2" cy="14.8" r="1.3" fill="currentColor" stroke="none"></circle>
+            <path d="M4.2 9.8a6 6 0 0 1 6 6"></path>
+            <path d="M4.2 5.2a10.6 10.6 0 0 1 10.6 10.6"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-circle theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Switch light and dark reading mode"
+        >
+          <span class="theme-option theme-option-to-dark">
+            <svg class="icon-svg" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15.8 12.2A6.5 6.5 0 0 1 7.8 4.2a6.6 6.6 0 1 0 8 8Z"></path>
+            </svg>
+            <span class="visually-hidden">Switch to dark theme</span>
+          </span>
+          <span class="theme-option theme-option-to-light">
+            <svg class="icon-svg" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.4"></circle>
+              <line x1="10" y1="2.4" x2="10" y2="4.4"></line>
+              <line x1="10" y1="15.6" x2="10" y2="17.6"></line>
+              <line x1="2.4" y1="10" x2="4.4" y2="10"></line>
+              <line x1="15.6" y1="10" x2="17.6" y2="10"></line>
+              <line x1="4.6" y1="4.6" x2="6" y2="6"></line>
+              <line x1="14" y1="14" x2="15.4" y2="15.4"></line>
+              <line x1="15.4" y1="4.6" x2="14" y2="6"></line>
+              <line x1="6" y1="14" x2="4.6" y2="15.4"></line>
+            </svg>
+            <span class="visually-hidden">Switch to light theme</span>
+          </span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="container masthead">
+      <a href="#top" class="masthead-link" aria-label="Signal Ledger home">
+        <span class="monogram-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
+            <polygon points="14,7 38,7 34,15 10,15" fill="currentColor"></polygon>
+            <polygon points="10,15 21,15 38,33 27,33" fill="var(--accent)"></polygon>
+            <polygon points="10,33 34,33 38,41 14,41" fill="currentColor"></polygon>
+            <polygon points="10,15 21,15 21,23 10,23" fill="currentColor" opacity="0.22"></polygon>
+            <polygon points="27,25 38,25 38,33 27,33" fill="currentColor" opacity="0.22"></polygon>
+            <line x1="10" y1="15" x2="34" y2="15" stroke="var(--bg)" stroke-width="1.2"></line>
+            <line x1="14" y1="33" x2="38" y2="33" stroke="var(--bg)" stroke-width="1.2"></line>
+          </svg>
+        </span>
+        <span class="masthead-wordmark">Signal Ledger</span>
+      </a>
+      <p class="masthead-tagline">The week's major technology releases, written up and sourced.</p>
+    </div>
+
+    <div class="weekly-bar-wrap">
+      <div class="container weekly-bar">
+        <p class="weekly-bar-meta">
+          <strong class="weekly-bar-lead">Weekly</strong>
+          <span class="meta-dot" aria-hidden="true">&middot;</span>
+          <span>1 to 5 December 2026</span>
+          <span class="meta-dot" aria-hidden="true">&middot;</span>
+          <span>74 launches across 5 days</span>
+          <span class="meta-dot meta-dot-trailing" aria-hidden="true">&middot;</span>
+        </p>
+        <a href="#ranked-picks" class="pill-button pill-outline weekly-bar-cta">
+          Read full weekly synthesis (11 min) <span aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero section -->
+    <section class="section hero-section" aria-labelledby="hero-headline">
+      <div class="container hero-grid">
+        <article class="hero-lead">
+          <div class="eyebrow-row">
+            <span class="pill-tag pill-tag-accent">Weekly &middot; 1 to 5 Dec</span>
+            <span class="meta-tag">Model</span>
+            <span class="meta-tag">Northbeam</span>
+          </div>
+
+          <h1 class="hero-headline" id="hero-headline">
+            Northbeam opens Aurora, a model built to verify work
+          </h1>
+
+          <p class="hero-standfirst">
+            Northbeam released its flagship reasoning model alongside open verification traces, anchoring a 74-launch week shaped by faster inference, edge retrieval, and local tooling.
+          </p>
+
+          <figure class="hero-visual-figure">
+            <div class="hero-visual" role="img" aria-label="Deep navy starfield horizon arc framing the serif wordmark Aurora">
+              <div class="starfield-sky" aria-hidden="true"></div>
+              <div class="starfield-orbit" aria-hidden="true"></div>
+              <div class="starfield-arc" aria-hidden="true"></div>
+              <span class="hero-visual-word">Aurora</span>
+              <span class="hero-visual-edition" aria-hidden="true">NORTHBEAM &middot; SERIES III</span>
+            </div>
+            <figcaption class="hero-caption">Image: Northbeam</figcaption>
+          </figure>
+        </article>
+
+        <aside class="hero-sidebar" aria-label="The week in 60 seconds">
+          <div class="sidebar-utility">
+            <button type="button" class="pill-button pill-outline share-button" id="share-button">
+              <svg class="icon-svg" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="14.5" cy="4.8" r="2.2"></circle>
+                <circle cx="5.5" cy="10" r="2.2"></circle>
+                <circle cx="14.5" cy="15.2" r="2.2"></circle>
+                <line x1="7.4" y1="8.9" x2="12.6" y2="5.9"></line>
+                <line x1="7.4" y1="11.1" x2="12.6" y2="14.1"></line>
+              </svg>
+              <span class="share-button-label">Share</span>
+            </button>
+          </div>
+
+          <div class="briefing-panel">
+            <div class="briefing-header">
+              <span class="briefing-kicker">The week in 60 seconds</span>
+              <span class="briefing-count">74 launches</span>
+            </div>
+            <p class="briefing-subhead">Top 7 launches of the week</p>
+
+            <ol class="top-launches" id="top-launches-list">
+              <li class="top-launch-item is-active" data-launch-index="1">
+                <a href="#pick-01" class="top-launch-link" aria-current="true">
+                  <span class="launch-rank">01</span>
+                  <span class="launch-copy">
+                    <strong>Northbeam</strong> ships Aurora with verifiable step traces and 46% lower median latency on multi-file audits.
+                  </span>
+                </a>
+              </li>
+              <li class="top-launch-item" data-launch-index="2">
+                <a href="#pick-02" class="top-launch-link">
+                  <span class="launch-rank">02</span>
+                  <span class="launch-copy">
+                    <strong>Helios Labs</strong> releases Forge 2.4, cutting photonic cluster scheduling overhead across 64-node racks by 38%.
+                  </span>
+                </a>
+              </li>
+              <li class="top-launch-item" data-launch-index="3">
+                <a href="#pick-03" class="top-launch-link">
+                  <span class="launch-rank">03</span>
+                  <span class="launch-copy">
+                    <strong>Vectorly</strong> debuts Mesh, a zero-copy edge retrieval index serving hybrid semantic queries under 12 milliseconds.
+                  </span>
+                </a>
+              </li>
+              <li class="top-launch-item" data-launch-index="4">
+                <a href="#pick-04" class="top-launch-link">
+                  <span class="launch-rank">04</span>
+                  <span class="launch-copy">
+                    <strong>Cinder AI</strong> opens Foundry 32B under a permissive license with deterministic patch replay for continuous integration.
+                  </span>
+                </a>
+              </li>
+              <li class="top-launch-item" data-launch-index="5">
+                <a href="#pick-05" class="top-launch-link">
+                  <span class="launch-rank">05</span>
+                  <span class="launch-copy">
+                    <strong>Orbitworks</strong> rolls out Relay v2, unifying low-earth telemetry queues with policy-checked routing failover.
+                  </span>
+                </a>
+              </li>
+              <li class="top-launch-item" data-launch-index="6">
+                <a href="#daily-paperplane" class="top-launch-link">
+                  <span class="launch-rank">06</span>
+                  <span class="launch-copy">
+                    <strong>Paperplane</strong> introduces Canvas, a local-first research notebook with live citation graphs and plain-text diffs.
+                  </span>
+                </a>
+              </li>
+              <li class="top-launch-item" data-launch-index="7">
+                <a href="#daily-lumenfield" class="top-launch-link">
+                  <span class="launch-rank">07</span>
+                  <span class="launch-copy">
+                    <strong>Lumenfield</strong> previews Prism, a real-time spatial audio and lighting synthesizer running on single-slot workstation GPUs.
+                  </span>
+                </a>
+              </li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Ranked Picks section -->
+    <section class="section ranked-picks-section" id="ranked-picks" aria-labelledby="ranked-picks-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Weekly synthesis</p>
+            <h2 class="section-heading" id="ranked-picks-heading">Ranked picks of the week</h2>
+          </div>
+          <p class="section-aside">5 lead write-ups &middot; Primary sourced</p>
+        </div>
+
+        <ol class="ranked-list">
+          <li class="story-card" id="pick-01" data-pick-index="1">
+            <div class="story-rank" aria-hidden="true">01</div>
+            <div class="story-body">
+              <div class="story-meta">
+                <span class="meta-tag">Model</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span class="meta-company">Northbeam</span>
+                <span class="status-pill status-confirmed">
+                  <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.2 6.3L4.8 8.8L9.8 3.4"></path>
+                  </svg>
+                  Confirmed
+                </span>
+              </div>
+
+              <h3 class="story-headline">
+                Northbeam Aurora pairs long-horizon planning with inspectable proof traces
+              </h3>
+
+              <p class="story-summary">
+                Rather than hiding chain-of-thought behind opaque billing tokens, Aurora emits a structured verification ledger that external test runners can replay step by step. Early enterprise partners report a 46% drop in review turnaround across large-scale code migrations and regulatory document checks.
+              </p>
+
+              <div class="story-footer">
+                <details class="story-disclosure">
+                  <summary class="story-read-trigger">
+                    <span class="trigger-open-label">Read full story (2 min)</span>
+                    <span class="trigger-close-label">Hide briefing note</span>
+                    <span class="trigger-arrow" aria-hidden="true">&#8594;</span>
+                  </summary>
+                  <div class="story-drawer">
+                    <p>
+                      Northbeam published a 42-page technical report alongside the API release on Thursday morning. The key architectural shift is a decoupled verifier head trained on deterministic compiler and unit-test verdicts rather than human preference rankings alone.
+                    </p>
+                    <dl class="story-specs">
+                      <div>
+                        <dt>Context window</dt>
+                        <dd>512K tokens (exact trace replay)</dd>
+                      </div>
+                      <div>
+                        <dt>Availability</dt>
+                        <dd>API GA &middot; Dedicated region pods</dd>
+                      </div>
+                      <div>
+                        <dt>Verification check</dt>
+                        <dd>Reproduced on 4 public suites</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </details>
+                <p class="story-source">Source: Northbeam Technical Report &middot; 4 Dec 2026</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="story-card" id="pick-02" data-pick-index="2">
+            <div class="story-rank" aria-hidden="true">02</div>
+            <div class="story-body">
+              <div class="story-meta">
+                <span class="meta-tag">Infrastructure</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span class="meta-company">Helios Labs</span>
+                <span class="status-pill status-confirmed">
+                  <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.2 6.3L4.8 8.8L9.8 3.4"></path>
+                  </svg>
+                  Confirmed
+                </span>
+              </div>
+
+              <h3 class="story-headline">
+                Helios Labs Forge 2.4 trims multi-node cluster scheduling overhead by 38%
+              </h3>
+
+              <p class="story-summary">
+                Forge 2.4 introduces a static graph planner for optical interconnect topologies, removing the tail-latency jitter that has stalled speculative decoding across rack boundaries. The runtime ships as a drop-in container image with live power-draw telemetry per batch.
+              </p>
+
+              <div class="story-footer">
+                <details class="story-disclosure">
+                  <summary class="story-read-trigger">
+                    <span class="trigger-open-label">Read full story (2 min)</span>
+                    <span class="trigger-close-label">Hide briefing note</span>
+                    <span class="trigger-arrow" aria-hidden="true">&#8594;</span>
+                  </summary>
+                  <div class="story-drawer">
+                    <p>
+                      Helios Labs released reproducible rack benchmarks across 16-node and 64-node fabrics. Operators running mixed prefill-and-decode pools saw the steepest gains, cutting idle interconnect cycles during burst traffic without altering model weights.
+                    </p>
+                    <dl class="story-specs">
+                      <div>
+                        <dt>Measured gain</dt>
+                        <dd>-38% p99 scheduling overhead</dd>
+                      </div>
+                      <div>
+                        <dt>License</dt>
+                        <dd>Apache-2.0 runtime / Commercial planner</dd>
+                      </div>
+                      <div>
+                        <dt>Verification check</dt>
+                        <dd>Changelog &amp; kernel trace verified</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </details>
+                <p class="story-source">Source: Helios Labs Release Notes &middot; 3 Dec 2026</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="story-card" id="pick-03" data-pick-index="3">
+            <div class="story-rank" aria-hidden="true">03</div>
+            <div class="story-body">
+              <div class="story-meta">
+                <span class="meta-tag">Retrieval</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span class="meta-company">Vectorly</span>
+                <span class="status-pill status-confirmed">
+                  <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.2 6.3L4.8 8.8L9.8 3.4"></path>
+                  </svg>
+                  Confirmed
+                </span>
+              </div>
+
+              <h3 class="story-headline">
+                Vectorly Mesh brings zero-copy hybrid search to single-file edge snapshots
+              </h3>
+
+              <p class="story-summary">
+                Instead of provisioning a separate cluster for dense vectors and BM25 lexical indices, Vectorly Mesh packs both into a memory-mapped archive that syncs over standard object storage. Cold starts drop below 40 milliseconds with predictable sub-12ms query times on commodity SSDs.
+              </p>
+
+              <div class="story-footer">
+                <details class="story-disclosure">
+                  <summary class="story-read-trigger">
+                    <span class="trigger-open-label">Read full story (2 min)</span>
+                    <span class="trigger-close-label">Hide briefing note</span>
+                    <span class="trigger-arrow" aria-hidden="true">&#8594;</span>
+                  </summary>
+                  <div class="story-drawer">
+                    <p>
+                      Mesh targets documentation portals, desktop knowledge bases, and air-gapped industrial deployments where running a stateful search service is overkill. Incremental segment updates append cleanly without rewriting prior index pages.
+                    </p>
+                    <dl class="story-specs">
+                      <div>
+                        <dt>Query latency</dt>
+                        <dd>11.4ms median @ 10M passages</dd>
+                      </div>
+                      <div>
+                        <dt>Footprint</dt>
+                        <dd>Single 2.1MB Rust binary</dd>
+                      </div>
+                      <div>
+                        <dt>Verification check</dt>
+                        <dd>Artifact hash &amp; docs inspected</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </details>
+                <p class="story-source">Source: Vectorly Engineering Dispatch &middot; 2 Dec 2026</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="story-card" id="pick-04" data-pick-index="4">
+            <div class="story-rank" aria-hidden="true">04</div>
+            <div class="story-body">
+              <div class="story-meta">
+                <span class="meta-tag">Devtools</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span class="meta-company">Cinder AI</span>
+                <span class="status-pill status-confirmed">
+                  <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.2 6.3L4.8 8.8L9.8 3.4"></path>
+                  </svg>
+                  Confirmed
+                </span>
+              </div>
+
+              <h3 class="story-headline">
+                Cinder AI open-sources Foundry 32B for deterministic CI patch verification
+              </h3>
+
+              <p class="story-summary">
+                Cinder AI published full model weights, quantization scripts, and an evaluation harness built specifically for repository-level bug fixes. Foundry 32B fits on a single 48GB workstation card and emits reproducible diffs under fixed sampling seeds.
+              </p>
+
+              <div class="story-footer">
+                <details class="story-disclosure">
+                  <summary class="story-read-trigger">
+                    <span class="trigger-open-label">Read full story (2 min)</span>
+                    <span class="trigger-close-label">Hide briefing note</span>
+                    <span class="trigger-arrow" aria-hidden="true">&#8594;</span>
+                  </summary>
+                  <div class="story-drawer">
+                    <p>
+                      By constraining tool invocation schemas at the grammar layer, Foundry avoids malformed patch hunks that plague general-purpose models in unattended pipelines. The release includes audited training data cards and permissive commercial weights.
+                    </p>
+                    <dl class="story-specs">
+                      <div>
+                        <dt>Parameters</dt>
+                        <dd>32B dense &middot; 4-bit GGUF &amp; FP8</dd>
+                      </div>
+                      <div>
+                        <dt>License</dt>
+                        <dd>MIT weights &amp; eval harness</dd>
+                      </div>
+                      <div>
+                        <dt>Verification check</dt>
+                        <dd>Weights manifest confirmed</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </details>
+                <p class="story-source">Source: Cinder AI Model Card &middot; 4 Dec 2026</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="story-card" id="pick-05" data-pick-index="5">
+            <div class="story-rank" aria-hidden="true">05</div>
+            <div class="story-body">
+              <div class="story-meta">
+                <span class="meta-tag">Networking</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span class="meta-company">Orbitworks</span>
+                <span class="status-pill status-confirmed">
+                  <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.2 6.3L4.8 8.8L9.8 3.4"></path>
+                  </svg>
+                  Confirmed
+                </span>
+              </div>
+
+              <h3 class="story-headline">
+                Orbitworks Relay v2 unifies satellite telemetry buffers with policy failover
+              </h3>
+
+              <p class="story-summary">
+                Designed for maritime fleets, remote substations, and autonomous field sensors, Relay v2 compresses bursty telemetry frames and switches links without dropping ordered sequence state. Hardware gateways receive over-the-air policy bundles signed by offline root keys.
+              </p>
+
+              <div class="story-footer">
+                <details class="story-disclosure">
+                  <summary class="story-read-trigger">
+                    <span class="trigger-open-label">Read full story (2 min)</span>
+                    <span class="trigger-close-label">Hide briefing note</span>
+                    <span class="trigger-arrow" aria-hidden="true">&#8594;</span>
+                  </summary>
+                  <div class="story-drawer">
+                    <p>
+                      Orbitworks demonstrated live handoff between terrestrial cellular, Ka-band uplinks, and local mesh relays with zero duplicate frame commits. Documentation includes a formal state-machine specification for regulated energy operators.
+                    </p>
+                    <dl class="story-specs">
+                      <div>
+                        <dt>Failover window</dt>
+                        <dd>&lt; 180ms stateful link handoff</dd>
+                      </div>
+                      <div>
+                        <dt>Security</dt>
+                        <dd>Ed25519 offline-signed policy bundles</dd>
+                      </div>
+                      <div>
+                        <dt>Verification check</dt>
+                        <dd>Field trial summary verified</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </details>
+                <p class="story-source">Source: Orbitworks Architecture Brief &middot; 1 Dec 2026</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Latest Daily Edition band -->
+    <section class="section daily-band" id="daily-edition" aria-labelledby="daily-edition-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Daily ledger</p>
+            <h2 class="section-heading" id="daily-edition-heading">Latest daily edition</h2>
+          </div>
+          <p class="section-aside">Friday, 5 December 2026 &middot; 16 launches</p>
+        </div>
+
+        <div class="daily-grid">
+          <article class="daily-card" id="daily-paperplane" data-launch-card="6">
+            <div class="daily-card-meta">
+              <span class="meta-tag">Workspace</span>
+              <span class="meta-company">Paperplane</span>
+            </div>
+            <h3 class="daily-card-title">Paperplane Canvas adds live citation graphs and local Git diffs</h3>
+            <p class="daily-card-copy">
+              Research teams can annotate PDFs offline while exporting clean Markdown dossiers with immutable anchor hashes.
+            </p>
+            <p class="daily-card-source">Source: Paperplane Changelog &middot; 5 Dec</p>
+          </article>
+
+          <article class="daily-card" id="daily-lumenfield" data-launch-card="7">
+            <div class="daily-card-meta">
+              <span class="meta-tag">Media</span>
+              <span class="meta-company">Lumenfield</span>
+            </div>
+            <h3 class="daily-card-title">Lumenfield Prism previews real-time acoustic and lighting synthesis</h3>
+            <p class="daily-card-copy">
+              Single-GPU scene previews now model room reflections alongside volumetric lighting at 48 frames per second.
+            </p>
+            <p class="daily-card-source">Source: Lumenfield Studio Notes &middot; 5 Dec</p>
+          </article>
+
+          <article class="daily-card">
+            <div class="daily-card-meta">
+              <span class="meta-tag">Cloud</span>
+              <span class="meta-company">Kestrel Cloud</span>
+            </div>
+            <h3 class="daily-card-title">Kestrel Cloud ships ephemeral SQLite replicas for preview branches</h3>
+            <p class="daily-card-copy">
+              Pull requests spin up copy-on-write database snapshots in under two seconds and tear down automatically on merge.
+            </p>
+            <p class="daily-card-source">Source: Kestrel Release Log &middot; 5 Dec</p>
+          </article>
+
+          <article class="daily-card">
+            <div class="daily-card-meta">
+              <span class="meta-tag">Evaluation</span>
+              <span class="meta-company">Marigold Labs</span>
+            </div>
+            <h3 class="daily-card-title">Marigold Labs publishes Verity Bench for multilingual legal reasoning</h3>
+            <p class="daily-card-copy">
+              The open dataset spans nine jurisdictions and pairs statutory excerpts with adversarial citation-check tasks.
+            </p>
+            <p class="daily-card-source">Source: Marigold Research Note &middot; 5 Dec</p>
+          </article>
+
+          <article class="daily-card">
+            <div class="daily-card-meta">
+              <span class="meta-tag">Data</span>
+              <span class="meta-company">Trellis Data</span>
+            </div>
+            <h3 class="daily-card-title">Trellis Data 4.1 adds columnar lineage inspection in the CLI</h3>
+            <p class="daily-card-copy">
+              Analytics engineers can trace breaking schema shifts across 400+ warehouse tables without a hosted control plane.
+            </p>
+            <p class="daily-card-source">Source: Trellis Docs Update &middot; 5 Dec</p>
+          </article>
+
+          <article class="daily-card">
+            <div class="daily-card-meta">
+              <span class="meta-tag">Hardware</span>
+              <span class="meta-company">Quartzline</span>
+            </div>
+            <h3 class="daily-card-title">Quartzline opens firmware SDK for ultra-low-power voice wake nodes</h3>
+            <p class="daily-card-copy">
+              The C99 toolchain compiles custom keyword models under 96KB SRAM for battery-backed industrial headsets.
+            </p>
+            <p class="daily-card-source">Source: Quartzline Hardware Bulletin &middot; 5 Dec</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore section -->
+    <section class="section explore-section" id="explore" aria-labelledby="explore-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Reference desk</p>
+            <h2 class="section-heading" id="explore-heading">Explore Signal Ledger</h2>
+          </div>
+          <p class="section-aside">Archive, method &amp; masthead</p>
+        </div>
+
+        <div class="explore-grid">
+          <a href="#earlier-editions" class="explore-card">
+            <span class="explore-label">01 &middot; Index</span>
+            <h3 class="explore-title">Weekly archive</h3>
+            <p class="explore-copy">
+              Browse all 48 weekly syntheses from 2026, indexed by model family, infrastructure layer, and release date.
+            </p>
+            <span class="explore-cta">48 weekly issues <span aria-hidden="true">&#8594;</span></span>
+          </a>
+
+          <a href="#ranked-picks" class="explore-card">
+            <span class="explore-label">02 &middot; Standards</span>
+            <h3 class="explore-title">Styles of coverage</h3>
+            <p class="explore-copy">
+              How we separate primary-sourced releases from rumor, reproduce benchmarks, and mark entries as Confirmed.
+            </p>
+            <span class="explore-cta">Editorial policy <span aria-hidden="true">&#8594;</span></span>
+          </a>
+
+          <a href="#newsletter" class="explore-card">
+            <span class="explore-label">03 &middot; Colophon</span>
+            <h3 class="explore-title">About</h3>
+            <p class="explore-copy">
+              An independent weekly technology ledger written, verified, and edited without sponsored placements or embargoes.
+            </p>
+            <span class="explore-cta">Read the masthead <span aria-hidden="true">&#8594;</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Earlier daily editions -->
+    <section class="section archive-section" id="earlier-editions" aria-labelledby="earlier-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Backlist</p>
+            <h2 class="section-heading" id="earlier-heading">Earlier daily editions</h2>
+          </div>
+          <p class="section-aside">Recent dispatches &amp; prior week</p>
+        </div>
+
+        <ol class="edition-list">
+          <li class="edition-row">
+            <a href="#pick-01" class="edition-link">
+              <span class="edition-date">Thu, 4 Dec 2026</span>
+              <span class="edition-summary">Northbeam Aurora verification traces, Cinder Foundry 32B weights</span>
+              <span class="edition-count">18 launches</span>
+              <span class="edition-arrow" aria-hidden="true">&#8594;</span>
+            </a>
+          </li>
+          <li class="edition-row">
+            <a href="#pick-02" class="edition-link">
+              <span class="edition-date">Wed, 3 Dec 2026</span>
+              <span class="edition-summary">Helios Labs Forge 2.4 optical planner, Bramble actuator firmware</span>
+              <span class="edition-count">15 launches</span>
+              <span class="edition-arrow" aria-hidden="true">&#8594;</span>
+            </a>
+          </li>
+          <li class="edition-row">
+            <a href="#pick-03" class="edition-link">
+              <span class="edition-date">Tue, 2 Dec 2026</span>
+              <span class="edition-summary">Vectorly Mesh edge snapshots, Slateway distributed lock manager</span>
+              <span class="edition-count">14 launches</span>
+              <span class="edition-arrow" aria-hidden="true">&#8594;</span>
+            </a>
+          </li>
+          <li class="edition-row">
+            <a href="#pick-05" class="edition-link">
+              <span class="edition-date">Mon, 1 Dec 2026</span>
+              <span class="edition-summary">Orbitworks Relay v2 telemetry handoff, Kestrel cold-tier quotas</span>
+              <span class="edition-count">11 launches</span>
+              <span class="edition-arrow" aria-hidden="true">&#8594;</span>
+            </a>
+          </li>
+          <li class="edition-row edition-row-weekly" id="edition-nov-23">
+            <a href="#ranked-picks" class="edition-link">
+              <span class="edition-date">23 to 27 Nov 2026</span>
+              <span class="edition-summary">Previous weekly synthesis: compiler-assisted agents and local audio models</span>
+              <span class="edition-count">68 launches</span>
+              <span class="edition-arrow" aria-hidden="true">&#8594;</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Newsletter signup -->
+    <section class="section newsletter-section" id="newsletter" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <div class="newsletter-panel">
+          <div class="newsletter-copy">
+            <p class="section-kicker">Saturday morning dispatch</p>
+            <h2 class="newsletter-heading" id="newsletter-heading">Get the 5-minute briefing</h2>
+            <p class="newsletter-lead">
+              Every Saturday at 07:00 UTC: the seven technology releases worth reading, stripped of hype and backed by primary documentation.
+            </p>
+          </div>
+
+          <div class="newsletter-form-wrap">
+            <form class="newsletter-form" id="newsletter-form" novalidate>
+              <div class="newsletter-field">
+                <label for="newsletter-email" class="field-label">Email address</label>
+                <span id="newsletter-hint" class="field-hint">Format: reader@domain.example &middot; Unsubscribe in one click.</span>
+                <div class="newsletter-controls">
+                  <input
+                    type="email"
+                    id="newsletter-email"
+                    name="email"
+                    class="newsletter-input"
+                    placeholder="you@domain.example"
+                    autocomplete="email"
+                    required
+                    aria-describedby="newsletter-hint"
+                    aria-invalid="false"
+                    data-error="newsletter-error"
+                  >
+                  <button type="submit" class="pill-button pill-accent newsletter-submit">
+                    Subscribe
+                  </button>
+                </div>
+                <div id="newsletter-error" class="field-error">
+                  <span role="img" aria-label="Error">&#9888;</span> Enter an email address in the format you@example.com.
+                </div>
+              </div>
+            </form>
+
+            <div class="newsletter-success" id="newsletter-success" hidden>
+              <p class="newsletter-success-badge">
+                <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.2 6.3L4.8 8.8L9.8 3.4"></path>
+                </svg>
+                Subscribed to the weekly briefing
+              </p>
+              <p class="newsletter-success-text">
+                Saturday's 5-minute dispatch is queued for <strong id="newsletter-confirmed-email"></strong>. (Static demo confirmation — no email was transmitted.)
+              </p>
+              <button type="button" class="text-link-button" id="newsletter-reset">
+                Use a different address
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-colophon">
+          <a href="#top" class="footer-brand">Signal Ledger</a>
+          <p class="footer-blurb">
+            The week's major technology releases, written up and sourced. Published every weekday with a Saturday synthesis.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3 class="footer-heading">Read</h3>
+          <ul class="footer-links">
+            <li><a href="#ranked-picks">Weekly synthesis</a></li>
+            <li><a href="#daily-edition">Latest daily edition</a></li>
+            <li><a href="#earlier-editions">Earlier daily editions</a></li>
+            <li><a href="#edition-nov-23">23 to 27 Nov issue</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3 class="footer-heading">About</h3>
+          <ul class="footer-links">
+            <li><a href="#explore">Styles of coverage</a></li>
+            <li><a href="#explore">Verification ledger</a></li>
+            <li><a href="#explore">Editorial independence</a></li>
+            <li><a href="#top">Corrections policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3 class="footer-heading">Follow</h3>
+          <ul class="footer-links">
+            <li><a href="#newsletter" data-focus-email="true">5-minute briefing</a></li>
+            <li><button type="button" class="footer-link-button" id="footer-rss-button">RSS feed (copy URL)</button></li>
+            <li><button type="button" class="footer-link-button" id="footer-share-button">Share this edition</button></li>
+            <li><a href="#top">Back to top &#8593;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-smallprint">
+          &copy; 2026 Signal Ledger. All companies, products, metrics, and dates shown in this edition are original fictional placeholder entries.
+        </p>
+        <p class="footer-stamp">Vol. IV &middot; Issue 48 &middot; 1 to 5 Dec 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="status-toast" id="status-toast" role="status" aria-live="polite" hidden></div>
+  <div class="visually-hidden" id="sr-announcer" aria-live="polite"></div>
+</body>
+</html>
