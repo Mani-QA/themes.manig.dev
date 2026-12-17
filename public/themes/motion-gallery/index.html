@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>motiongallery — Curated Motion Design for Modern Websites</title>
+  <meta name="description" content="Explore handpicked interactive websites, kinetic interfaces, and fluid web motion drops curated daily.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#gallery-section">Skip to gallery</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="#top" class="brand" aria-label="motiongallery home">
+          <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="mg-brand-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFB088" />
+                <stop offset="50%" stop-color="#F472B6" />
+                <stop offset="100%" stop-color="#A78BFA" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#mg-brand-grad)" fill-opacity="0.16" stroke="url(#mg-brand-grad)" stroke-width="1.5" />
+            <path d="M8.5 7.75L16.75 12L8.5 16.25V7.75Z" fill="url(#mg-brand-grad)" />
+            <circle cx="17.25" cy="6.75" r="1.5" fill="#FFB088" />
+          </svg>
+          <span class="brand-wordmark">motiongallery</span>
+        </a>
+
+        <nav class="nav-primary" aria-label="Primary sections">
+          <button type="button" class="nav-link is-active" data-section="sites" aria-current="page">Sites</button>
+          <button type="button" class="nav-link" data-section="dashboards">Dashboards</button>
+          <button type="button" class="icon-btn search-trigger" id="search-toggle" aria-label="Search motion sites" aria-expanded="false" aria-controls="search-panel">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.75" />
+              <path d="M13.8 13.8L17.5 17.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <nav class="nav-right" aria-label="Directory and resources">
+        <a href="#gallery-section" class="nav-link" data-filter-shortcut="AI products">MCP</a>
+        <a href="#gallery-section" class="nav-link nav-link--badged" data-filter-shortcut="Hero sections">
+          <span>Backgrounds</span>
+          <span class="nav-badge nav-badge--top">TOP</span>
+        </a>
+        <a href="#gallery-section" class="nav-link" data-filter-shortcut="Portfolios">Academy</a>
+        <a href="#gallery-section" class="nav-link nav-link--badged" data-filter-shortcut="Agency & creative">
+          <span>Studio</span>
+          <span class="nav-badge nav-badge--new">NEW</span>
+        </a>
+        <a href="#gallery-section" class="nav-link" data-filter-shortcut="3D & interactive">3D</a>
+        <a href="#footer" class="nav-link">Affiliate</a>
+        <button type="button" class="nav-link" data-open-modal="submit">Submit</button>
+        <a href="#footer" class="nav-link">Contact</a>
+        <button type="button" class="nav-signup-btn" data-open-modal="signup">Sign up</button>
+      </nav>
+
+      <div class="nav-mobile-actions">
+        <button type="button" class="icon-btn" id="mobile-search-toggle" aria-label="Search motion sites" aria-expanded="false" aria-controls="search-panel">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.75" />
+            <path d="M13.8 13.8L17.5 17.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn hamburger-btn" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon-hamburger" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 5.5H16.5M3.5 10H16.5M3.5 14.5H16.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Panel -->
+    <div class="search-panel" id="search-panel" hidden>
+      <div class="search-panel-inner">
+        <label class="sr-only" for="gallery-search">Search motion sites by name</label>
+        <svg class="search-panel-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.75" />
+          <path d="M13.8 13.8L17.5 17.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+        <input
+          type="search"
+          id="gallery-search"
+          class="search-input"
+          placeholder="Search motion drops by name (e.g. Aetheris, Kinetix, Voltaic)..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="button" class="search-clear-btn" id="search-clear" aria-label="Clear search" hidden>Clear</button>
+        <button type="button" class="search-close-btn" id="search-close" aria-label="Close search bar">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" hidden>
+      <div class="mobile-drawer-section">
+        <button type="button" class="mobile-nav-item is-active" data-section="sites">Sites</button>
+        <button type="button" class="mobile-nav-item" data-section="dashboards">Dashboards</button>
+      </div>
+      <div class="mobile-drawer-divider" aria-hidden="true"></div>
+      <div class="mobile-drawer-grid">
+        <a href="#gallery-section" class="mobile-nav-link" data-filter-shortcut="AI products">MCP</a>
+        <a href="#gallery-section" class="mobile-nav-link" data-filter-shortcut="Hero sections">Backgrounds <span class="nav-badge nav-badge--top">TOP</span></a>
+        <a href="#gallery-section" class="mobile-nav-link" data-filter-shortcut="Portfolios">Academy</a>
+        <a href="#gallery-section" class="mobile-nav-link" data-filter-shortcut="Agency & creative">Studio <span class="nav-badge nav-badge--new">NEW</span></a>
+        <a href="#gallery-section" class="mobile-nav-link" data-filter-shortcut="3D & interactive">3D</a>
+        <a href="#footer" class="mobile-nav-link">Affiliate</a>
+        <button type="button" class="mobile-nav-link" data-open-modal="submit">Submit</button>
+        <a href="#footer" class="mobile-nav-link">Contact</a>
+      </div>
+      <button type="button" class="mobile-signup-btn" data-open-modal="signup">Sign up free</button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Compact Centered Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="eyebrow-pill">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>FRESH DROPS EVERYDAY</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-heading">
+          <span class="hero-line">CURATED MOTION</span>
+          <span class="hero-line">FOR MODERN <span class="hero-shimmer">WEBSITES</span></span>
+        </h1>
+
+        <p class="hero-subtext">
+          Discover standout interactive launches, kinetic interfaces, and fluid web choreography—captured in crisp motion loops for designers and engineers.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#gallery-section" class="hero-cta">
+            <span>Explore Curated Library</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Toolbar + Gallery -->
+    <section class="gallery-section" id="gallery-section" aria-label="Motion gallery">
+      <div class="toolbar">
+        <!-- Sort Pills -->
+        <div class="sort-group" role="group" aria-label="Sort gallery items">
+          <button type="button" class="sort-pill" data-sort="featured" aria-pressed="false">Featured</button>
+          <button type="button" class="sort-pill" data-sort="popular" aria-pressed="false">Popular</button>
+          <button type="button" class="sort-pill is-active" data-sort="recent" aria-pressed="true">Recent</button>
+        </div>
+
+        <!-- Scrollable Category Pills Rail -->
+        <div class="category-rail-wrap">
+          <button type="button" class="rail-chevron rail-chevron--prev" id="rail-prev" aria-label="Scroll categories left" hidden>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="category-rail" id="category-rail" role="tablist" aria-label="Filter by category">
+            <button type="button" class="cat-pill is-active" role="tab" aria-selected="true" data-category="All">All</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="Real estate">Real estate</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="Food & drink">Food &amp; drink</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="Portfolios">Portfolios</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="3D & interactive">3D &amp; interactive</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="Stores & fashion">Stores &amp; fashion</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="Cars & industry">Cars &amp; industry</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="SaaS & tech">SaaS &amp; tech</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="Finance & crypto">Finance &amp; crypto</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="Agency & creative">Agency &amp; creative</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="AI products">AI products</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="Health & wellness">Health &amp; wellness</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="Travel & hotels">Travel &amp; hotels</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="Landing pages">Landing pages</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="Hero sections">Hero sections</button>
+            <button type="button" class="cat-pill" role="tab" aria-selected="false" data-category="Sections">Sections</button>
+          </div>
+
+          <div class="rail-fade rail-fade--left" id="rail-fade-left" aria-hidden="true"></div>
+          <div class="rail-fade rail-fade--right" id="rail-fade-right" aria-hidden="true"></div>
+
+          <button type="button" class="rail-chevron rail-chevron--next" id="rail-next" aria-label="Scroll categories right">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Pricing Dropdown Pill -->
+        <div class="pricing-dropdown" id="pricing-dropdown">
+          <button
+            type="button"
+            class="pricing-trigger"
+            id="pricing-trigger"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="pricing-menu"
+          >
+            <span id="pricing-label">Pricing</span>
+            <svg class="pricing-chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="pricing-menu" id="pricing-menu" role="menu" aria-labelledby="pricing-trigger" hidden>
+            <button type="button" class="pricing-option is-selected" role="menuitemradio" aria-checked="true" data-pricing="all">
+              <span>All pricing</span>
+              <span class="option-check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="pricing-option" role="menuitemradio" aria-checked="false" data-pricing="free">
+              <span>Free drops</span>
+              <span class="option-check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="pricing-option" role="menuitemradio" aria-checked="false" data-pricing="pro">
+              <span>Pro crown</span>
+              <span class="option-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accessible Live Status & Active Search Feedback -->
+      <div class="gallery-status-bar" id="gallery-status-bar" hidden>
+        <p class="status-text" id="gallery-status-text" role="status" aria-live="polite"></p>
+        <button type="button" class="reset-filters-btn" id="reset-filters-btn">Reset filters</button>
+      </div>
+
+      <!-- Gallery Grid (5 cols desktop, 2 mobile, 12px gutters, 24px side padding) -->
+      <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="empty-title">No motion drops match that filter.</p>
+        <p class="empty-copy">Try clearing your search query or switching back to All categories.</p>
+        <button type="button" class="load-more-btn" id="empty-reset-btn">Show all drops</button>
+      </div>
+
+      <!-- Infinite-Scroll Feel: Load More -->
+      <div class="load-more-wrap" id="load-more-wrap">
+        <p class="load-more-meta" id="load-more-meta">Showing 20 of 35 curated drops</p>
+        <button type="button" class="load-more-btn" id="load-more-btn">
+          <span>Load more drops</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3.5V12.5M8 12.5L4 8.5M8 12.5L12 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Centered Stack Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#mg-brand-grad)" fill-opacity="0.18" stroke="url(#mg-brand-grad)" stroke-width="1.5" />
+          <path d="M8.5 7.75L16.75 12L8.5 16.25V7.75Z" fill="url(#mg-brand-grad)" />
+        </svg>
+        <span>motiongallery</span>
+      </div>
+      <h2 class="footer-heading">Crafted motion inspiration, updated every morning.</h2>
+      <p class="footer-copy">
+        An independent directory cataloging fluid web transitions, WebGL scenes, and tactile micro-interactions across modern digital products.
+      </p>
+      <p class="footer-copyright">© 2026 motiongallery. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#top">Sites</a>
+        <a href="#gallery-section" data-section-jump="dashboards">Dashboards</a>
+        <a href="#gallery-section" data-filter-shortcut="Hero sections">Backgrounds</a>
+        <a href="#gallery-section" data-filter-shortcut="Agency & creative">Studio</a>
+        <a href="#gallery-section" data-filter-shortcut="Portfolios">Academy</a>
+        <button type="button" class="footer-link-btn" data-open-modal="submit">Submit</button>
+        <a href="#footer">Privacy</a>
+        <a href="#footer">Terms</a>
+        <a href="#footer">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Fixed Bottom Promotional Bar -->
+  <aside class="promo-bar" id="promo-bar" aria-label="Pro pass limited-time offer">
+    <div class="promo-bar-inner">
+      <div class="promo-left">
+        <span class="promo-offer-pill">PRO PASS · 40% OFF</span>
+        <span class="promo-copy">Unlock animated source kits, 3D shaders &amp; full breakdowns</span>
+      </div>
+      <div class="promo-right">
+        <div class="promo-countdown-wrap" aria-label="Offer ends in">
+          <span class="promo-countdown-label">Ends in</span>
+          <time class="promo-countdown" id="promo-countdown" datetime="PT04H18M52S">04:18:52</time>
+        </div>
+        <button type="button" class="promo-cta" id="promo-cta" data-open-modal="signup">Claim Pro</button>
+        <button type="button" class="promo-close" id="promo-close" aria-label="Dismiss promotional banner">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Card Preview Lightbox Dialog -->
+  <dialog class="modal-dialog preview-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <h2 class="dialog-title" id="preview-dialog-title">Drop Preview</h2>
+        <p class="dialog-subtitle" id="preview-dialog-category"></p>
+      </div>
+      <div class="dialog-head-actions">
+        <button type="button" class="dialog-like-btn" id="preview-dialog-like" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 17.2L8.65 15.97C3.85 11.62 1 9.04 1 5.88C1 3.3 3.02 1.3 5.6 1.3C7.05 1.3 8.45 1.98 9.35 3.05L10 3.82L10.65 3.05C11.55 1.98 12.95 1.3 14.4 1.3C16.98 1.3 19 3.3 19 5.88C19 9.04 16.15 11.62 11.35 15.98L10 17.2Z" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+          <span id="preview-dialog-likes-count">0</span>
+        </button>
+        <button type="button" class="icon-btn dialog-close-btn" id="preview-dialog-close" aria-label="Close preview">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="preview-dialog-media">
+      <img id="preview-dialog-img" src="img/preview-01.webp" alt="" width="480" height="360">
+      <span class="badge-pro" id="preview-dialog-pro" hidden>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.2 11.8L1.4 4.8L5.2 7.5L8 3.2L10.8 7.5L14.6 4.8L13.8 11.8H2.2Z" fill="#F5C451" />
+        </svg>
+        <span>PRO</span>
+      </span>
+    </div>
+    <p class="preview-dialog-note" id="preview-dialog-note"></p>
+  </dialog>
+
+  <!-- Lightweight Account / Submit Dialog -->
+  <dialog class="modal-dialog action-dialog" id="action-dialog" aria-labelledby="action-dialog-title">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="action-dialog-title">Join motiongallery</h2>
+      <button type="button" class="icon-btn dialog-close-btn" id="action-dialog-close" aria-label="Close dialog">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <p class="dialog-copy" id="action-dialog-copy">Save liked motion drops, unlock Pro breakdowns, and receive daily kinetic web releases.</p>
+    <form class="dialog-form" id="action-dialog-form" novalidate>
+      <label class="field-label" for="action-email" id="action-field-label">Work email</label>
+      <input type="email" id="action-email" class="dialog-input" placeholder="you@studio.design" required>
+      <p class="form-feedback" id="action-form-feedback" role="status" aria-live="polite"></p>
+      <button type="submit" class="dialog-submit-btn" id="action-submit-btn">Continue</button>
+    </form>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

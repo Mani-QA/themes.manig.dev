@@ -1,14 +1,35 @@
 {
-  "count": 23,
+  "count": 24,
   "categories": [
     "Archive",
     "Directory",
     "Documentation",
     "Editorial/Newsletter",
+    "Gallery/Marketplace",
     "Portfolio",
     "Storefront"
   ],
   "themes": [
+    {
+      "slug": "motion-gallery",
+      "name": "Motion Gallery",
+      "description": "A pitch-dark motion design gallery and curated web showcase theme featuring a 64px sticky navigation bar with micro-badges and expandable search, a compact centered hero with a peach-pink-lavender shimmering headline, a multi-control filter toolbar (Featured/Popular/Recent sort, horizontally scrolling category rail with fade and chevron controls, and Pricing dropdown), a 5-column desktop / 2-column mobile 4:3 animated WebP gallery with Pro crown badges, hover like toggles, load-more pagination, native preview modals, and a dismissible dark-violet countdown promo bar.",
+      "category": "Gallery/Marketplace",
+      "tags": [
+        "gallery",
+        "marketplace",
+        "dark-mode",
+        "motion",
+        "animated-webp",
+        "filterable",
+        "responsive",
+        "no-dependencies"
+      ],
+      "preview": "themes/motion-gallery/img/preview.png",
+      "path": "themes/motion-gallery/",
+      "sourceNote": "Original self-contained motion showcase gallery theme for fictional directory motiongallery featuring invented projects (Aetheris Neural, Kinetix Prism, PulseGrid Cloud, Sora Lin Studio, Veltro Vault, Nocturne Works, Atelier Solis, Voltaic GT, Monolith Estates, Kuro Matcha, Lumina Breath, Solstice Villas, PrismOS Launch, Nova Synth, Bento Modular, SynthFlow Agent, MetricCore HQ, Helix Sculpt, Forma Bureau, Kairo Motion, plus 15 load-more batch drops). All branding, animated and static WebP previews, copy, and interactions are original placeholder content with zero external URLs.",
+      "createdAt": "2026-12-17"
+    },
     {
       "slug": "signal-ledger",
       "name": "Signal Ledger",
